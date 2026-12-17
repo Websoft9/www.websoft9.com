@@ -76,4 +76,7 @@ cms/.wrangler/
 cms/media/
 cms/next-env.d.ts
 cms/.dev.vars
+cms/.cms-start.state
 cms/AGENTS.md
+
+cms/*.tsbuildinfo

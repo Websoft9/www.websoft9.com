@@ -17,7 +17,7 @@
     "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "npm run deploy:database && npm run deploy:app",
+    "deploy": "npm run deploy:app && npm run deploy:database",
     "deploy:database": "cross-env NODE_ENV=production PAYLOAD_SECRET=ignore PAYLOAD_CLOUDFLARE_REMOTE=true CLOUDFLARE_ENV=pro payload migrate && wrangler d1 execute D1 --command 'PRAGMA optimize' --env=pro --remote",
     "deploy:app": "cross-env CLOUDFLARE_ENV=pro opennextjs-cloudflare build --env=pro && cross-env CLOUDFLARE_ENV=pro opennextjs-cloudflare deploy --env=pro",
     "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint ."

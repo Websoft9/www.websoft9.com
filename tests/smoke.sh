@@ -25,6 +25,8 @@ check .secrets/contentful.env.example
 check .secrets/espocrm.env.example
 check .secrets/github.env.example
 check .secrets/cms.env.example
+check scripts/cms-start.sh
+check scripts/cms-stop.sh
 check cms/package.json
 check cms/wrangler.jsonc
 check cms/next.config.ts

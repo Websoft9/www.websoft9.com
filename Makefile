@@ -6,7 +6,7 @@ NAME ?=
 FORCE ?= 0
 
 .PHONY: help install develop build serve clean test connector connectors lint \
-	cms-install cms-env cms-dev cms-build cms-start cms-preview cms-lint \
+	cms-install cms-env cms-dev cms-build cms-start cms-stop cms-preview cms-lint \
 	cms-types cms-migrate cms-migrate-create
 
 CMS_ENV := set -a && . $(CURDIR)/.secrets/.env.cms && set +a
@@ -52,9 +52,12 @@ cms-build: ## Build Payload CMS locally
 	cp .secrets/.env.cms cms/.dev.vars
 	cd cms && $(CMS_ENV) && npm run build
 
-cms-start: ## Start local Next.js server after build
+cms-start: ## Start local Next.js server after build (port 9001+)
 	$(CMS_REQUIRED)
-	cd cms && $(CMS_ENV) && npm run start
+	@bash scripts/cms-start.sh
+
+cms-stop: ## Stop local CMS server started by cms-start
+	@bash scripts/cms-stop.sh
 
 cms-preview: ## Build and preview the Worker locally
 	$(CMS_REQUIRED)

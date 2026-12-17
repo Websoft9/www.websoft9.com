@@ -23,18 +23,25 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET || 'build-placeholder' }}
+      PAYLOAD_SECRET: build-placeholder
       CLOUDFLARE_ENV: pro
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '24.22.3'
           cache: npm
           cache-dependency-path: cms/package-lock.json
+
+      - name: Validate required secrets
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Missing GitHub secrets CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID"
+            exit 1
+          fi
 
       - name: Install dependencies
         run: npm ci
@@ -42,5 +49,25 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Apply D1 migrations and deploy Worker
-        run: npm run deploy
+      - name: Validate Cloudflare configuration
+        run: |
+          if grep -Eq 'REPLACE[-_]WITH[-_]PRO' wrangler.jsonc; then
+            echo "Missing production configuration in cms/wrangler.jsonc: fill in env.pro.name and env.pro.d1_databases[0].database_id"
+            exit 1
+          fi
+
+      - name: Deploy Worker
+        run: npm run deploy:app
+
+      - name: Ensure Worker PAYLOAD_SECRET
+        run: |
+          if npx wrangler secret list --env pro --format json | grep -q '"name": *"PAYLOAD_SECRET"'; then
+            echo "PAYLOAD_SECRET already configured on Worker"
+          else
+            SECRET=$(openssl rand -hex 32)
+            printf '%s\n' "$SECRET" | npx wrangler secret put PAYLOAD_SECRET --env pro
+            echo "Generated and configured PAYLOAD_SECRET on Worker"
+          fi
+
+      - name: Apply D1 migrations
+        run: npm run deploy:database

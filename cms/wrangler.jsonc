@@ -30,19 +30,19 @@
   },
   "env": {
     "pro": {
-      "name": "websoft9-cms-pro",
+      "name": "mainsite",
       "d1_databases": [
         {
           "binding": "D1",
-          "database_id": "REPLACE_WITH_PRO_D1_DATABASE_ID",
-          "database_name": "websoft9-cms-pro",
+          "database_id": "420e1db0-affa-4443-9052-6a41cce57c10",
+          "database_name": "mainsite",
           "remote": true
         }
       ],
       "r2_buckets": [
         {
           "binding": "R2",
-          "bucket_name": "websoft9-cms-pro-media"
+          "bucket_name": "mainsite"
         }
       ],
       "vars": {
