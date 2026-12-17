@@ -68,3 +68,12 @@ yarn-error.log
 .yarn-integrity
 
 source/public/
+
+# Payload CMS / Next.js / Cloudflare
+cms/.next/
+cms/.open-next/
+cms/.wrangler/
+cms/media/
+cms/next-env.d.ts
+cms/.dev.vars
+cms/AGENTS.md

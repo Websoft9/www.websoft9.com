@@ -1,0 +1,55 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "websoft9-cms-dev",
+  "compatibility_date": "2026-11-17",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "D1",
+      "database_id": "LOCAL_DEV_D1_ID",
+      "database_name": "websoft9-cms-dev",
+      "remote": true
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "R2",
+      "bucket_name": "websoft9-cms-dev-media"
+    }
+  ],
+  "vars": {
+    "CMS_ENV": "dev"
+  },
+  "env": {
+    "pro": {
+      "name": "websoft9-cms-pro",
+      "d1_databases": [
+        {
+          "binding": "D1",
+          "database_id": "REPLACE_WITH_PRO_D1_DATABASE_ID",
+          "database_name": "websoft9-cms-pro",
+          "remote": true
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "R2",
+          "bucket_name": "websoft9-cms-pro-media"
+        }
+      ],
+      "vars": {
+        "CMS_ENV": "pro"
+      }
+      // Add the production custom domain after the DNS zone is on Cloudflare:
+      // "routes": [{ "pattern": "cms.websoft9.com", "custom_domain": true }]
+    }
+  }
+}
