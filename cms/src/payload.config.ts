@@ -8,6 +8,7 @@ import { CloudflareContext, getCloudflareContext } from '@opennextjs/cloudflare'
 import { GetPlatformProxyOptions } from 'wrangler'
 import { r2Storage } from '@payloadcms/storage-r2'
 
+import { createRemoteD1Binding } from './cloudflareD1Http'
 import { Catalogs } from './collections/Catalogs'
 import { Media } from './collections/Media'
 import { Products } from './collections/Products'
@@ -43,10 +44,15 @@ const cloudflareLogger = {
 // In the deployed Worker, and in preview, OpenNext provides the bindings. Anywhere else, like
 // `next dev`, `payload build` and the Payload CLI, they come from wrangler.
 const isWorkerd = typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers'
+const useRemoteD1Http = !isWorkerd && process.env.PAYLOAD_CLOUDFLARE_REMOTE === 'true'
 
-const cloudflare = isWorkerd
-  ? await getCloudflareContext({ async: true })
-  : await getCloudflareContextFromWrangler()
+const cloudflare = useRemoteD1Http
+  ? null
+  : isWorkerd
+    ? await getCloudflareContext({ async: true })
+    : await getCloudflareContextFromWrangler()
+
+const d1Binding = useRemoteD1Http ? createRemoteD1Binding() : cloudflare!.env.D1
 
 export default buildConfig({
   admin: {
@@ -76,11 +82,11 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
-  db: sqliteD1Adapter({ binding: cloudflare.env.D1 }),
+  db: sqliteD1Adapter({ binding: d1Binding }),
   logger: isProduction ? cloudflareLogger : undefined,
   storage: [
     r2Storage({
-      bucket: cloudflare.env.R2,
+      bucket: cloudflare?.env.R2 as R2Bucket,
       collections: { media: true },
     }),
   ],

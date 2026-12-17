@@ -15,8 +15,7 @@
     {
       "binding": "D1",
       "database_id": "LOCAL_DEV_D1_ID",
-      "database_name": "websoft9-cms-dev",
-      "remote": true
+      "database_name": "websoft9-cms-dev"
     }
   ],
   "r2_buckets": [
@@ -35,8 +34,7 @@
         {
           "binding": "D1",
           "database_id": "420e1db0-affa-4443-9052-6a41cce57c10",
-          "database_name": "mainsite",
-          "remote": true
+          "database_name": "mainsite"
         }
       ],
       "r2_buckets": [
