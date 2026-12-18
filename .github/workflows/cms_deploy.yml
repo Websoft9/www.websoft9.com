@@ -23,6 +23,7 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      ORG_ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
       PAYLOAD_SECRET: build-placeholder
       CLOUDFLARE_ENV: pro
     steps:
@@ -58,18 +59,27 @@ jobs:
 
       - name: Verify Cloudflare access
         run: |
-          api() {
-            echo "== $1"
-            curl -sS -w '\nHTTP %{http_code}\n' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-              "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID$1"
+          check() {
+            label="$1"
+            token="$2"
+            echo "===== $label ====="
+            echo "-- token verify"
+            curl -sS -H "Authorization: Bearer $token" \
+              https://api.cloudflare.com/client/v4/user/tokens/verify
+            echo
+            echo "-- worker service"
+            curl -sS -w '\nHTTP %{http_code}\n' -H "Authorization: Bearer $token" \
+              "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/services/mainsite"
+            echo "-- d1"
+            curl -sS -w '\nHTTP %{http_code}\n' -H "Authorization: Bearer $token" \
+              "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database"
+            echo "-- r2"
+            curl -sS -w '\nHTTP %{http_code}\n' -H "Authorization: Bearer $token" \
+              "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/r2/buckets"
             echo
           }
-          api "/workers/services/mainsite"
-          api "/workers/services/definitely-missing-worker-check"
-          api "/workers/scripts"
-          api "/workers/subdomain"
-          api "/d1/database"
-          api "/r2/buckets"
+          check "CLOUDFLARE_API_TOKEN" "$CLOUDFLARE_API_TOKEN"
+          check "ACCESS_TOKEN" "$ORG_ACCESS_TOKEN"
           exit 1
 
       - name: Deploy Worker
