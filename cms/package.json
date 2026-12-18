@@ -7,6 +7,7 @@
   "scripts": {
     "contentful:import": "node --import tsx scripts/import-contentful.mjs",
     "content:review": "node --import tsx scripts/govern-content.mjs",
+    "admin:create": "node --import tsx scripts/create-admin.mjs",
     "media:cache": "node scripts/cache-media.mjs",
     "media:store": "node scripts/store-media.mjs",
     "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" payload build",

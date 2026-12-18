@@ -27,6 +27,7 @@ check config/connectors/contentful.env
 check config/connectors/espocrm.env
 check config/connectors/github.env
 check config/connectors/cms.env
+check config/connectors/cloudflare.env
 check scripts/export-contentful.mjs
 check config/contentful/index.json
 check config/contentful/content-types/product.json
@@ -54,6 +55,9 @@ check cms/src/data/catalog.ts
 check "cms/src/app/(frontend)/demo-a/page.tsx"
 check "cms/src/app/(frontend)/demo-b/page.tsx"
 check .github/workflows/cms_deploy.yml
+check .github/workflows/cms_seed.yml
+check cms/scripts/create-admin.mjs
+check cms/scripts/export-seed.mjs
 
 # Verify `make connector NAME=all` creates env files from all templates in isolation
 tmp="$(mktemp -d)"

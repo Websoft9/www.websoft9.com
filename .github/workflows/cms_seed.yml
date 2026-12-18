@@ -1,0 +1,98 @@
+name: Seed CMS production data
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: cms-pro-seed
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: ./cms
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PAYLOAD_SECRET: ci-local-seed
+      PAYLOAD_LOG_LEVEL: warn
+      CMS_ENV: dev
+      ADMIN_EMAIL: help@websoft9.cc
+      ADMIN_PASSWORD: ${{ secrets.CMS_ADMIN_PASSWORD }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: cms/package-lock.json
+
+      - name: Validate required secrets
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$ADMIN_PASSWORD" ]; then
+            echo "Missing GitHub secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID or CMS_ADMIN_PASSWORD"
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prepare local seed environment
+        run: printf 'PAYLOAD_SECRET=%s\nPAYLOAD_LOG_LEVEL=warn\nCMS_ENV=dev\n' "$PAYLOAD_SECRET" > .dev.vars
+
+      - name: Apply local migrations
+        run: npm run migrate
+
+      - name: Import historical Contentful snapshot
+        run: npm run contentful:import -- --apply
+
+      - name: Apply editorial review seeds
+        run: npm run content:review
+
+      - name: Create local admin user
+        run: npm run admin:create
+
+      - name: Verify local snapshot
+        run: npm run contentful:import -- --verify
+
+      - name: Export local content seed
+        run: node scripts/export-seed.mjs .wrangler/seed.sql
+
+      - name: Check production database is empty
+        run: |
+          npx wrangler d1 execute D1 --remote --env=pro --json \
+            --command "SELECT (SELECT count(*) FROM pages) AS pages, (SELECT count(*) FROM products) AS products, (SELECT count(*) FROM users) AS users" \
+            > .wrangler/remote-before.json
+          node - <<'NODE'
+          const fs = require('node:fs')
+          const [row] = JSON.parse(fs.readFileSync('.wrangler/remote-before.json', 'utf8'))[0].results
+          if (row.pages || row.products || row.users) {
+            console.error('Production D1 already has content; refusing to overwrite.', row)
+            process.exit(1)
+          }
+          console.log('Production D1 content tables are empty')
+          NODE
+
+      - name: Import content seed into production D1
+        run: npx wrangler d1 execute D1 --remote --env=pro --file=.wrangler/seed.sql --yes
+
+      - name: Verify production content
+        run: |
+          npx wrangler d1 execute D1 --remote --env=pro --json \
+            --command "SELECT (SELECT count(*) FROM pages) AS pages, (SELECT count(*) FROM products) AS products, (SELECT count(*) FROM services) AS services, (SELECT count(*) FROM resources) AS resources, (SELECT count(*) FROM assets) AS assets, (SELECT count(*) FROM content_reviews) AS reviews, (SELECT count(*) FROM users) AS users" \
+            > .wrangler/remote-after.json
+          node - <<'NODE'
+          const fs = require('node:fs')
+          const [row] = JSON.parse(fs.readFileSync('.wrangler/remote-after.json', 'utf8'))[0].results
+          console.log('Production content counts:', row)
+          if (!row.pages || !row.products || !row.services || !row.resources || !row.assets || !row.users) {
+            console.error('Production seed verification failed')
+            process.exit(1)
+          }
+          NODE
