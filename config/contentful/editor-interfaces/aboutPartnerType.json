@@ -1,0 +1,90 @@
+{
+  "sys": {
+    "id": "default",
+    "type": "EditorInterface",
+    "space": {
+      "sys": {
+        "id": "ffrhttfighww",
+        "type": "Link",
+        "linkType": "Space"
+      }
+    },
+    "version": 7,
+    "createdAt": "2022-09-19T02:18:29.952Z",
+    "createdBy": {
+      "sys": {
+        "id": "5jBv2rateVgqaNkoYWHqVo",
+        "type": "Link",
+        "linkType": "User"
+      }
+    },
+    "updatedAt": "2022-10-31T06:26:23.966Z",
+    "updatedBy": {
+      "sys": {
+        "id": "5jBv2rateVgqaNkoYWHqVo",
+        "type": "Link",
+        "linkType": "User"
+      }
+    },
+    "contentType": {
+      "sys": {
+        "id": "aboutPartnerType",
+        "type": "Link",
+        "linkType": "ContentType"
+      }
+    },
+    "environment": {
+      "sys": {
+        "id": "master",
+        "type": "Link",
+        "linkType": "Environment"
+      }
+    }
+  },
+  "sidebar": [
+    {
+      "widgetId": "4kJlo5koeq6SSrirCFQAeJ",
+      "widgetNamespace": "app"
+    },
+    {
+      "widgetId": "publication-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "widgetId": "content-preview-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "widgetId": "incoming-links-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "widgetId": "translation-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "widgetId": "versions-widget",
+      "widgetNamespace": "sidebar-builtin"
+    }
+  ],
+  "controls": [
+    {
+      "fieldId": "key",
+      "settings": {
+        "trackingFieldId": "title"
+      },
+      "widgetId": "slugEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "title",
+      "widgetId": "singleLine",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "description",
+      "widgetId": "singleLine",
+      "widgetNamespace": "builtin"
+    }
+  ]
+}

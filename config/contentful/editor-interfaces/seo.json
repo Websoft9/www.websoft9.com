@@ -1,0 +1,96 @@
+{
+  "sys": {
+    "id": "default",
+    "type": "EditorInterface",
+    "space": {
+      "sys": {
+        "id": "ffrhttfighww",
+        "type": "Link",
+        "linkType": "Space"
+      }
+    },
+    "version": 19,
+    "createdAt": "2021-06-28T09:28:57.253Z",
+    "createdBy": {
+      "sys": {
+        "id": "0PgmsmbcfXKbpHig3mOpiL",
+        "type": "Link",
+        "linkType": "User"
+      }
+    },
+    "updatedAt": "2024-01-12T00:40:40.830Z",
+    "updatedBy": {
+      "sys": {
+        "id": "0PgmsmbcfXKbpHig3mOpiL",
+        "type": "Link",
+        "linkType": "User"
+      }
+    },
+    "contentType": {
+      "sys": {
+        "id": "seo",
+        "type": "Link",
+        "linkType": "ContentType"
+      }
+    },
+    "environment": {
+      "sys": {
+        "id": "master",
+        "type": "Link",
+        "linkType": "Environment"
+      }
+    }
+  },
+  "sidebar": [
+    {
+      "settings": {},
+      "widgetId": "4kJlo5koeq6SSrirCFQAeJ",
+      "widgetNamespace": "app"
+    },
+    {
+      "settings": {},
+      "widgetId": "publication-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "content-preview-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "incoming-links-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "translation-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "versions-widget",
+      "widgetNamespace": "sidebar-builtin"
+    }
+  ],
+  "controls": [
+    {
+      "fieldId": "name",
+      "widgetId": "singleLine",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "keyword",
+      "settings": {
+        "trackingFieldId": "name"
+      },
+      "widgetId": "slugEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "type",
+      "widgetId": "tagEditor",
+      "widgetNamespace": "builtin"
+    }
+  ]
+}

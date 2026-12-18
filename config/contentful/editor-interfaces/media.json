@@ -1,0 +1,121 @@
+{
+  "sys": {
+    "id": "default",
+    "type": "EditorInterface",
+    "space": {
+      "sys": {
+        "id": "ffrhttfighww",
+        "type": "Link",
+        "linkType": "Space"
+      }
+    },
+    "version": 87,
+    "createdAt": "2021-07-17T02:05:29.974Z",
+    "createdBy": {
+      "sys": {
+        "id": "0PgmsmbcfXKbpHig3mOpiL",
+        "type": "Link",
+        "linkType": "User"
+      }
+    },
+    "updatedAt": "2023-08-18T07:20:06.667Z",
+    "updatedBy": {
+      "sys": {
+        "id": "0PgmsmbcfXKbpHig3mOpiL",
+        "type": "Link",
+        "linkType": "User"
+      }
+    },
+    "contentType": {
+      "sys": {
+        "id": "media",
+        "type": "Link",
+        "linkType": "ContentType"
+      }
+    },
+    "environment": {
+      "sys": {
+        "id": "master",
+        "type": "Link",
+        "linkType": "Environment"
+      }
+    }
+  },
+  "editors": [
+    {
+      "settings": {},
+      "widgetId": "default-editor",
+      "widgetNamespace": "editor-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "tags-editor",
+      "widgetNamespace": "editor-builtin"
+    }
+  ],
+  "sidebar": [
+    {
+      "settings": {},
+      "widgetId": "4kJlo5koeq6SSrirCFQAeJ",
+      "widgetNamespace": "app"
+    },
+    {
+      "settings": {},
+      "widgetId": "publication-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "content-preview-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "incoming-links-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "translation-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "versions-widget",
+      "widgetNamespace": "sidebar-builtin"
+    }
+  ],
+  "controls": [
+    {
+      "fieldId": "title",
+      "widgetId": "singleLine",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "slug",
+      "settings": {
+        "trackingFieldId": "title"
+      },
+      "widgetId": "slugEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "imageurl",
+      "settings": {
+        "helpText": "如果中英文图片相同，只需要填写英文数据(中文可以为空)，否则都需要填写"
+      },
+      "widgetId": "urlEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "description",
+      "widgetId": "markdown",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "type",
+      "widgetId": "checkbox",
+      "widgetNamespace": "builtin"
+    }
+  ]
+}

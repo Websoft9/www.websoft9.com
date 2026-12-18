@@ -19,22 +19,58 @@ check Makefile
 check specs/README.md
 check specs/business-brief.md
 check specs/architecture.md
+check specs/content-model.md
+check tests/cms-locales.mjs
 check specs/prd.md
 check tests/README.md
-check .secrets/contentful.env.example
-check .secrets/espocrm.env.example
-check .secrets/github.env.example
-check .secrets/cms.env.example
-check scripts/cms-start.sh
-check scripts/cms-stop.sh
+check .secrets/contentful.env
+check .secrets/espocrm.env
+check .secrets/github.env
+check .secrets/cms.env
+check scripts/export-contentful.mjs
+check config/contentful/index.json
+check config/contentful/content-types/product.json
 check cms/package.json
+check cms/scripts/contentful-model.mjs
+check cms/scripts/import-contentful.mjs
+check cms/scripts/govern-content.mjs
+check cms/scripts/store-media.mjs
+check cms/src/collections/Reviews.ts
+check cms/src/data/site.ts
+check 'cms/src/app/(site)/[lang]/[[...path]]/page.tsx'
+check tests/site-routes.mjs
+if [ -d cms/node_modules/tsx ]; then
+  (cd cms && node --import tsx ../tests/contentful-import.mjs)
+fi
 check cms/wrangler.jsonc
 check cms/next.config.ts
 check cms/open-next.config.ts
 check cms/src/payload.config.ts
 check cms/src/collections/Products.ts
 check cms/src/collections/Resources.ts
+check cms/src/collections/Directory.ts
+check cms/src/collections/Publishing.ts
+check cms/src/data/catalog.ts
+check "cms/src/app/(frontend)/demo-a/page.tsx"
+check "cms/src/app/(frontend)/demo-b/page.tsx"
 check .github/workflows/cms_deploy.yml
+
+# Verify `make connector NAME=all` creates env files from all templates in isolation
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+cp Makefile "$tmp/Makefile"
+mkdir -p "$tmp/.secrets"
+cp .secrets/*.env "$tmp/.secrets/"
+if make -C "$tmp" connector NAME=all >/dev/null; then
+  echo "ok   make connector NAME=all"
+else
+  echo "FAIL make connector NAME=all"
+  fail=1
+fi
+for template in "$tmp"/.secrets/*.env; do
+  name="$(basename "$template" .env)"
+  check "$tmp/.secrets/.env.$name"
+done
 
 if [ "$fail" -ne 0 ]; then
   exit 1

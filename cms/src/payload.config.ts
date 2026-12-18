@@ -9,11 +9,7 @@ import { GetPlatformProxyOptions } from 'wrangler'
 import { r2Storage } from '@payloadcms/storage-r2'
 
 import { createRemoteD1Binding } from './cloudflareD1Http'
-import { Catalogs } from './collections/Catalogs'
-import { Media } from './collections/Media'
-import { Products } from './collections/Products'
-import { Resources } from './collections/Resources'
-import { Services } from './collections/Services'
+import { collections, localization } from './collections'
 import { Users } from './collections/Users'
 
 const filename = fileURLToPath(import.meta.url)
@@ -68,16 +64,9 @@ export default buildConfig({
   auth: {
     passwordHashIterations: 100000,
   },
-  collections: [Users, Media, Catalogs, Products, Services, Resources],
+  collections,
   editor: lexicalEditor(),
-  localization: {
-    locales: [
-      { label: 'English', code: 'en-US' },
-      { label: '简体中文', code: 'zh-CN' },
-    ],
-    defaultLocale: 'en-US',
-    fallback: true,
-  },
+  localization,
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),

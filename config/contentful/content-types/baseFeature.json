@@ -1,0 +1,154 @@
+{
+  "sys": {
+    "space": {
+      "sys": {
+        "type": "Link",
+        "linkType": "Space",
+        "id": "ffrhttfighww"
+      }
+    },
+    "id": "baseFeature",
+    "type": "ContentType",
+    "createdAt": "2022-07-18T07:30:03.041Z",
+    "updatedAt": "2022-10-18T08:50:45.624Z",
+    "environment": {
+      "sys": {
+        "id": "master",
+        "type": "Link",
+        "linkType": "Environment"
+      }
+    },
+    "publishedVersion": 107,
+    "publishedAt": "2022-10-18T08:50:45.624Z",
+    "firstPublishedAt": "2022-07-18T07:30:04.020Z",
+    "createdBy": {
+      "sys": {
+        "type": "Link",
+        "linkType": "User",
+        "id": "0PgmsmbcfXKbpHig3mOpiL"
+      }
+    },
+    "updatedBy": {
+      "sys": {
+        "type": "Link",
+        "linkType": "User",
+        "id": "0PgmsmbcfXKbpHig3mOpiL"
+      }
+    },
+    "publishedCounter": 54,
+    "version": 108,
+    "publishedBy": {
+      "sys": {
+        "type": "Link",
+        "linkType": "User",
+        "id": "0PgmsmbcfXKbpHig3mOpiL"
+      }
+    },
+    "urn": "crn:contentful:::content:spaces/ffrhttfighww/environments/master/content_types/baseFeature"
+  },
+  "displayField": "title",
+  "name": "Base_Feature",
+  "description": "特征库",
+  "fields": [
+    {
+      "id": "type",
+      "name": "Type",
+      "type": "Array",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false,
+      "items": {
+        "type": "Symbol",
+        "validations": [
+          {
+            "in": [
+              "FAQ",
+              "Gallery",
+              "ROI",
+              "Pricing",
+              "Menu",
+              "Product",
+              "Company",
+              "Partner",
+              "Contact",
+              "HR",
+              "PaaS"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "title",
+      "name": "Title",
+      "type": "Symbol",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "slug",
+      "name": "Slug",
+      "type": "Symbol",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "subtitle",
+      "name": "Subtitle",
+      "type": "Symbol",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "description",
+      "name": "Description",
+      "type": "Text",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "icon",
+      "name": "Icon",
+      "type": "Symbol",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "image",
+      "name": "Image",
+      "type": "Symbol",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "link",
+      "name": "Link",
+      "type": "Object",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    }
+  ]
+}

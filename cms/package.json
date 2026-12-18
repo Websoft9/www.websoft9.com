@@ -5,6 +5,10 @@
   "description": "Websoft9 CMS built with Payload 4 on Cloudflare Workers, D1 and R2",
   "type": "module",
   "scripts": {
+    "contentful:import": "node --import tsx scripts/import-contentful.mjs",
+    "content:review": "node --import tsx scripts/govern-content.mjs",
+    "media:cache": "node scripts/cache-media.mjs",
+    "media:store": "node scripts/store-media.mjs",
     "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" payload build",
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
     "devsafe": "rm -rf .next && rm -rf .open-next && cross-env NODE_OPTIONS=--no-deprecation next dev",
@@ -32,10 +36,12 @@
     "cross-env": "10.1.0",
     "dotenv": "16.4.7",
     "graphql": "^16.8.1",
+    "mdast-util-from-markdown": "^2.0.3",
     "next": "16.5.2",
     "payload": "4.0.0-beta.15",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@types/node": "24.12.3",

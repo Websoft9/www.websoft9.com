@@ -6,11 +6,12 @@ NAME ?=
 FORCE ?= 0
 
 .PHONY: help install develop build serve clean test connector connectors lint \
-	cms-install cms-env cms-dev cms-build cms-start cms-stop cms-preview cms-lint \
-	cms-types cms-migrate cms-migrate-create
+	cms-install cms-env cms-dev cms-build cms-start cms-preview cms-lint \
+	cms-types cms-migrate cms-migrate-create contentful-export
 
 CMS_ENV := set -a && . $(CURDIR)/.secrets/.env.cms && set +a
 CMS_REQUIRED := @test -f .secrets/.env.cms || (echo "Missing .secrets/.env.cms; run: make connector NAME=cms"; exit 1)
+FIND_FREE_PORT = node -e 'const net=require("net");(async()=>{for(let p=$(1);p<=9999;p++){const ok=await new Promise(r=>{const s=net.createServer();s.once("error",()=>r(false));s.listen(p,"0.0.0.0",()=>s.close(()=>r(true)));});if(ok){process.stdout.write(String(p));return}}process.exit(1)})()'
 
 ##@ Help
 help: ## Show available commands
@@ -42,22 +43,24 @@ cms-env: ## Sync .secrets/.env.cms to cms/.dev.vars for local Wrangler
 	$(CMS_REQUIRED)
 	cp .secrets/.env.cms cms/.dev.vars
 
-cms-dev: ## Start Payload CMS locally with Wrangler local D1/R2
+cms-dev: ## Start CMS dev server with local D1/R2 (port 9001+, public)
 	$(CMS_REQUIRED)
 	cp .secrets/.env.cms cms/.dev.vars
-	cd cms && $(CMS_ENV) && npm run dev
+	cd cms && $(CMS_ENV) && PORT=$$($(call FIND_FREE_PORT,9001)) && \
+		echo "Starting CMS dev server on http://0.0.0.0:$$PORT" && \
+		npm run dev -- -p "$$PORT" -H 0.0.0.0
 
 cms-build: ## Build Payload CMS locally
 	$(CMS_REQUIRED)
 	cp .secrets/.env.cms cms/.dev.vars
 	cd cms && $(CMS_ENV) && npm run build
 
-cms-start: ## Start local Next.js server after build (port 9001+)
+cms-start: ## Serve production build on first free port from 9001 (run cms-build first)
 	$(CMS_REQUIRED)
-	@bash scripts/cms-start.sh
-
-cms-stop: ## Stop local CMS server started by cms-start
-	@bash scripts/cms-stop.sh
+	cp .secrets/.env.cms cms/.dev.vars
+	cd cms && $(CMS_ENV) && PORT=$$($(call FIND_FREE_PORT,9001)) && \
+		echo "Starting CMS server on http://0.0.0.0:$$PORT" && \
+		npm run start -- -p "$$PORT" -H 0.0.0.0
 
 cms-preview: ## Build and preview the Worker locally
 	$(CMS_REQUIRED)
@@ -82,6 +85,10 @@ cms-migrate-create: ## Create a new migration from schema changes
 	cp .secrets/.env.cms cms/.dev.vars
 	cd cms && $(CMS_ENV) && npm run migrate:create
 
+contentful-export: ## Export Contentful models (config/) and data (data/.worker)
+	@test -f .secrets/.env.contentful || (echo "Missing .secrets/.env.contentful; run: make connector NAME=contentful"; exit 1)
+	node scripts/export-contentful.mjs
+
 ##@ Quality
 test: ## Run checks in tests/
 	bash tests/smoke.sh
@@ -91,38 +98,53 @@ lint: ## Run ESLint checks
 
 ##@ Connectors
 connectors: ## List available external app connectors
-	@for f in .secrets/*.env.example; do \
-		name=$$(basename "$$f" .env.example); \
+	@for f in .secrets/*.env; do \
+		[ -e "$$f" ] || continue; \
+		name=$$(basename "$$f" .env); \
 		if [ -f ".secrets/.env.$$name" ]; then state="created (.secrets/.env.$$name)"; else state="not created"; fi; \
 		printf "  %-12s %s\n" "$$name" "$$state"; \
 	done
 
-connector: ## Create connector env file: make connector NAME=contentful
-	@if [ -z "$(NAME)" ]; then \
-		echo "Usage: make connector NAME=<connector>"; \
-		echo "Available connectors:"; \
-		for f in .secrets/*.env.example; do \
-			printf "  %s\n" "$$(basename "$$f" .env.example)"; \
+connector: ## Create connector env file(s): make connector NAME=contentful|all
+	@set -e; \
+	list_connectors() { \
+		for f in .secrets/*.env; do \
+			[ -e "$$f" ] || continue; \
+			basename "$$f" .env; \
 		done; \
-		exit 1; \
-	fi
-	@template=".secrets/$(NAME).env.example"; \
-	target=".secrets/.env.$(NAME)"; \
-	if [ ! -f "$$template" ]; then \
-		echo "Unknown connector: $(NAME)"; \
+	}; \
+	create_one() { \
+		name="$$1"; \
+		template=".secrets/$$name.env"; \
+		target=".secrets/.env.$$name"; \
+		if [ ! -f "$$template" ]; then \
+			echo "Unknown connector: $$name"; \
+			echo "Available connectors:"; \
+			list_connectors | sed 's/^/  /'; \
+			exit 1; \
+		fi; \
+		if [ -f "$$target" ] && [ "$(FORCE)" != "1" ]; then \
+			echo "Already exists: $$target (use FORCE=1 to overwrite)"; \
+			return 0; \
+		fi; \
+		cp "$$template" "$$target"; \
+		echo "Created $$target"; \
+	}; \
+	if [ -z "$(NAME)" ]; then \
+		echo "Usage: make connector NAME=<connector|all>"; \
 		echo "Available connectors:"; \
-		for f in .secrets/*.env.example; do \
-			printf "  %s\n" "$$(basename "$$f" .env.example)"; \
-		done; \
+		list_connectors | sed 's/^/  /'; \
 		exit 1; \
 	fi; \
-	if [ -f "$$target" ] && [ "$(FORCE)" != "1" ]; then \
-		echo "Already exists: $$target (use FORCE=1 to overwrite)"; \
-		exit 0; \
+	if [ "$(NAME)" = "all" ]; then \
+		for f in .secrets/*.env; do \
+			[ -e "$$f" ] || continue; \
+			create_one "$$(basename "$$f" .env)"; \
+		done; \
+	else \
+		create_one "$(NAME)"; \
 	fi; \
-	cp "$$template" "$$target"; \
-	echo "Created $$target"; \
-	echo "Fill in the environment variables. This file is ignored by .gitignore; do not commit it."
+	echo "Fill in the environment variables. These files are ignored by .gitignore; do not commit them."
 
 ##@ Cleanup
 clean: ## Remove Gatsby cache and build output

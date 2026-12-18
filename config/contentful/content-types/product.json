@@ -1,0 +1,701 @@
+{
+  "sys": {
+    "space": {
+      "sys": {
+        "type": "Link",
+        "linkType": "Space",
+        "id": "ffrhttfighww"
+      }
+    },
+    "id": "product",
+    "type": "ContentType",
+    "createdAt": "2021-04-12T06:55:36.380Z",
+    "updatedAt": "2026-12-09T07:51:11.496Z",
+    "environment": {
+      "sys": {
+        "id": "master",
+        "type": "Link",
+        "linkType": "Environment"
+      }
+    },
+    "publishedVersion": 447,
+    "publishedAt": "2026-12-09T07:51:11.496Z",
+    "firstPublishedAt": "2021-04-12T06:55:38.904Z",
+    "createdBy": {
+      "sys": {
+        "type": "Link",
+        "linkType": "User",
+        "id": "0PgmsmbcfXKbpHig3mOpiL"
+      }
+    },
+    "updatedBy": {
+      "sys": {
+        "type": "Link",
+        "linkType": "User",
+        "id": "0PgmsmbcfXKbpHig3mOpiL"
+      }
+    },
+    "publishedCounter": 224,
+    "version": 448,
+    "publishedBy": {
+      "sys": {
+        "type": "Link",
+        "linkType": "User",
+        "id": "0PgmsmbcfXKbpHig3mOpiL"
+      }
+    },
+    "urn": "crn:contentful:::content:spaces/ffrhttfighww/environments/master/content_types/product"
+  },
+  "displayField": "key",
+  "name": "Product",
+  "description": "产品主数据",
+  "fields": [
+    {
+      "id": "key",
+      "name": "Key",
+      "type": "Symbol",
+      "localized": false,
+      "required": true,
+      "validations": [
+        {
+          "unique": true
+        }
+      ],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "trademark",
+      "name": "Trademark",
+      "type": "Symbol",
+      "localized": true,
+      "required": true,
+      "validations": [
+        {
+          "unique": true
+        }
+      ],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "title",
+      "name": "Title at Marketplace",
+      "type": "Symbol",
+      "localized": true,
+      "required": true,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "logo",
+      "name": "Logo",
+      "type": "Link",
+      "localized": false,
+      "required": false,
+      "validations": [
+        {
+          "linkContentType": [
+            "media"
+          ]
+        }
+      ],
+      "disabled": false,
+      "omitted": false,
+      "linkType": "Entry"
+    },
+    {
+      "id": "summary",
+      "name": "Summary",
+      "type": "Symbol",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "overview",
+      "name": "Overview",
+      "type": "Text",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "description",
+      "name": "Description",
+      "type": "Text",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "screenshots",
+      "name": "Screenshots",
+      "type": "Object",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "hot",
+      "name": "Hot",
+      "type": "Integer",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "defaultValue": {
+        "en-US": 10000
+      },
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "review",
+      "name": "Review",
+      "type": "Integer",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "defaultValue": {
+        "en-US": 5
+      },
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "featured",
+      "name": "Featured",
+      "type": "Boolean",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "defaultValue": {
+        "en-US": false
+      },
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "catalog",
+      "name": "Catalog",
+      "type": "Array",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false,
+      "items": {
+        "type": "Link",
+        "validations": [
+          {
+            "linkContentType": [
+              "catalog"
+            ]
+          }
+        ],
+        "linkType": "Entry"
+      }
+    },
+    {
+      "id": "component",
+      "name": "bundledComponents",
+      "type": "Array",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false,
+      "items": {
+        "type": "Link",
+        "validations": [
+          {
+            "linkContentType": [
+              "product"
+            ]
+          }
+        ],
+        "linkType": "Entry"
+      }
+    },
+    {
+      "id": "relatedApps",
+      "name": "RelatedApps",
+      "type": "Array",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false,
+      "items": {
+        "type": "Link",
+        "validations": [
+          {
+            "linkContentType": [
+              "product"
+            ]
+          }
+        ],
+        "linkType": "Entry"
+      }
+    },
+    {
+      "id": "os",
+      "name": "OS",
+      "type": "Array",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "defaultValue": {
+        "en-US": [
+          "Linux"
+        ]
+      },
+      "disabled": false,
+      "omitted": false,
+      "items": {
+        "type": "Symbol",
+        "validations": [
+          {
+            "in": [
+              "Windows",
+              "Linux"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "supportLanguage",
+      "name": "SupportLanguage",
+      "type": "Array",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "defaultValue": {
+        "en-US": [
+          "English",
+          "Chinese"
+        ],
+        "zh-CN": [
+          "英文",
+          "简体中文"
+        ]
+      },
+      "disabled": false,
+      "omitted": false,
+      "items": {
+        "type": "Symbol",
+        "validations": [
+          {
+            "in": [
+              "English",
+              "Chinese",
+              "Other",
+              "英文",
+              "简体中文",
+              "其它"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "solution",
+      "name": "Solution",
+      "type": "Array",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false,
+      "items": {
+        "type": "Link",
+        "validations": [
+          {
+            "linkContentType": [
+              "blog"
+            ]
+          }
+        ],
+        "linkType": "Entry"
+      }
+    },
+    {
+      "id": "highlights",
+      "name": "Highlights",
+      "type": "Array",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false,
+      "items": {
+        "type": "Symbol",
+        "validations": []
+      }
+    },
+    {
+      "id": "faq",
+      "name": "FAQ",
+      "type": "Object",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "tags",
+      "name": "Tags",
+      "type": "Array",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false,
+      "items": {
+        "type": "Link",
+        "validations": [
+          {
+            "linkContentType": [
+              "seo"
+            ]
+          }
+        ],
+        "linkType": "Entry"
+      }
+    },
+    {
+      "id": "priceModel",
+      "name": "PriceModel",
+      "type": "Array",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false,
+      "items": {
+        "type": "Link",
+        "validations": [
+          {
+            "linkContentType": [
+              "price"
+            ]
+          }
+        ],
+        "linkType": "Entry"
+      }
+    },
+    {
+      "id": "industry",
+      "name": "Industry",
+      "type": "Array",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false,
+      "items": {
+        "type": "Link",
+        "validations": [
+          {
+            "linkContentType": [
+              "delivery"
+            ]
+          }
+        ],
+        "linkType": "Entry"
+      }
+    },
+    {
+      "id": "saleOnMarketPlace",
+      "name": "Sale on MarketPlace",
+      "type": "RichText",
+      "localized": true,
+      "required": false,
+      "validations": [
+        {
+          "enabledMarks": [
+            "bold",
+            "italic",
+            "underline",
+            "code"
+          ],
+          "message": "Only bold, italic, underline, and code marks are allowed"
+        },
+        {
+          "enabledNodeTypes": [
+            "heading-1",
+            "heading-2",
+            "heading-3",
+            "heading-4",
+            "heading-5",
+            "heading-6",
+            "ordered-list",
+            "unordered-list",
+            "hr",
+            "blockquote",
+            "embedded-entry-block",
+            "embedded-asset-block",
+            "table",
+            "hyperlink",
+            "entry-hyperlink",
+            "asset-hyperlink",
+            "embedded-entry-inline"
+          ],
+          "message": "Only heading 1, heading 2, heading 3, heading 4, heading 5, heading 6, ordered list, unordered list, horizontal rule, quote, block entry, asset, table, link to Url, link to entry, link to asset, and inline entry nodes are allowed"
+        },
+        {
+          "nodes": {
+            "embedded-entry-inline": [
+              {
+                "linkContentType": [
+                  "marketplace"
+                ],
+                "message": null
+              }
+            ]
+          }
+        }
+      ],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "license",
+      "name": "License",
+      "type": "Link",
+      "localized": false,
+      "required": false,
+      "validations": [
+        {
+          "linkContentType": [
+            "license"
+          ]
+        }
+      ],
+      "disabled": false,
+      "omitted": false,
+      "linkType": "Entry"
+    },
+    {
+      "id": "licenseadditional",
+      "name": "LicenseAdditional",
+      "type": "Text",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "program",
+      "name": "Program",
+      "type": "Array",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false,
+      "items": {
+        "type": "Link",
+        "validations": [
+          {
+            "linkContentType": [
+              "language"
+            ]
+          }
+        ],
+        "linkType": "Entry"
+      }
+    },
+    {
+      "id": "hasEnterprise",
+      "name": "HasEnterprise",
+      "type": "Boolean",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "defaultValue": {
+        "en-US": true
+      },
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "websiteurl",
+      "name": "WebsiteURL",
+      "type": "Symbol",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "trademarkUrl",
+      "name": "TrademarkURL",
+      "type": "Symbol",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "githubUrl",
+      "name": "GithubURL",
+      "type": "Symbol",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "userType",
+      "name": "UserType",
+      "type": "Array",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false,
+      "items": {
+        "type": "Link",
+        "validations": [
+          {
+            "linkContentType": [
+              "aboutAppPersonnel"
+            ]
+          }
+        ],
+        "linkType": "Entry"
+      }
+    },
+    {
+      "id": "useCases",
+      "name": "Use Cases",
+      "type": "Array",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false,
+      "items": {
+        "type": "Symbol",
+        "validations": []
+      }
+    },
+    {
+      "id": "keywords",
+      "name": "Keywords",
+      "type": "Array",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false,
+      "items": {
+        "type": "Symbol",
+        "validations": []
+      }
+    },
+    {
+      "id": "distribution",
+      "name": "Distribution",
+      "type": "Object",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "production",
+      "name": "Production",
+      "type": "Boolean",
+      "localized": false,
+      "required": true,
+      "validations": [],
+      "defaultValue": {
+        "en-US": false
+      },
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "appStore",
+      "name": "App Store",
+      "type": "Boolean",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "defaultValue": {
+        "en-US": false
+      },
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "vcpu",
+      "name": "vCPU",
+      "type": "Integer",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "memory",
+      "name": "Memory",
+      "type": "Integer",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "storage",
+      "name": "Storage",
+      "type": "Integer",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "plans",
+      "name": "Plans",
+      "type": "Array",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false,
+      "items": {
+        "type": "Link",
+        "validations": [
+          {
+            "linkContentType": [
+              "catalog"
+            ]
+          }
+        ],
+        "linkType": "Entry"
+      }
+    }
+  ]
+}

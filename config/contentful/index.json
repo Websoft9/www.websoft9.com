@@ -1,0 +1,124 @@
+{
+  "exportedAt": "2026-12-18T01:27:36.292Z",
+  "spaceId": "ffrhttfighww",
+  "environment": "master",
+  "contentTypes": [
+    {
+      "id": "product",
+      "name": "Product",
+      "fields": 40
+    },
+    {
+      "id": "delivery",
+      "name": "Base_Industry",
+      "fields": 3
+    },
+    {
+      "id": "blog",
+      "name": "Resource",
+      "fields": 20
+    },
+    {
+      "id": "menu",
+      "name": "Menu",
+      "fields": 7
+    },
+    {
+      "id": "seo",
+      "name": "Base_Tag",
+      "fields": 3
+    },
+    {
+      "id": "media",
+      "name": "Base_Media",
+      "fields": 5
+    },
+    {
+      "id": "page",
+      "name": "Page",
+      "fields": 5
+    },
+    {
+      "id": "catalog",
+      "name": "Base_Catalog",
+      "fields": 8
+    },
+    {
+      "id": "basePerson",
+      "name": "Base_Person",
+      "fields": 10
+    },
+    {
+      "id": "marketplace",
+      "name": "Base_Brand",
+      "fields": 8
+    },
+    {
+      "id": "service",
+      "name": "Service",
+      "fields": 23
+    },
+    {
+      "id": "blockHero",
+      "name": "Block",
+      "fields": 10
+    },
+    {
+      "id": "baseFeature",
+      "name": "Base_Feature",
+      "fields": 8
+    },
+    {
+      "id": "price",
+      "name": "About_Price",
+      "fields": 4
+    },
+    {
+      "id": "aboutPartnerType",
+      "name": "About_BrandType",
+      "fields": 3
+    },
+    {
+      "id": "aboutContent",
+      "name": "About_Content",
+      "fields": 4
+    },
+    {
+      "id": "aboutAppPersonnel",
+      "name": "About_UserType",
+      "fields": 3
+    },
+    {
+      "id": "language",
+      "name": "Base_Program",
+      "fields": 3
+    },
+    {
+      "id": "license",
+      "name": "Base_License",
+      "fields": 5
+    },
+    {
+      "id": "aboutMedia",
+      "name": "About_Asset",
+      "fields": 2
+    },
+    {
+      "id": "support",
+      "name": "Base_Support",
+      "fields": 2
+    }
+  ],
+  "locales": [
+    {
+      "code": "en-US",
+      "name": "English (United States)",
+      "default": true
+    },
+    {
+      "code": "zh-CN",
+      "name": "Chinese (Simplified, China)",
+      "default": false
+    }
+  ]
+}

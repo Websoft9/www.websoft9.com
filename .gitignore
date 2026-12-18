@@ -69,6 +69,9 @@ yarn-error.log
 
 source/public/
 
+# Local worker data
+data/.worker/
+
 # Payload CMS / Next.js / Cloudflare
 cms/.next/
 cms/.open-next/
@@ -76,7 +79,6 @@ cms/.wrangler/
 cms/media/
 cms/next-env.d.ts
 cms/.dev.vars
-cms/.cms-start.state
 cms/AGENTS.md
 
 cms/*.tsbuildinfo

@@ -1,0 +1,92 @@
+[
+  {
+    "code": "en-US",
+    "name": "English (United States)",
+    "default": true,
+    "optional": false,
+    "fallbackCode": null,
+    "contentManagementApi": true,
+    "contentDeliveryApi": true,
+    "internal_code": "en-US",
+    "sys": {
+      "id": "1k2mnWZGpv16K6AkA0jE8I",
+      "type": "Locale",
+      "version": 7,
+      "space": {
+        "sys": {
+          "type": "Link",
+          "id": "ffrhttfighww",
+          "linkType": "Space"
+        }
+      },
+      "environment": {
+        "sys": {
+          "type": "Link",
+          "linkType": "Environment",
+          "id": "master"
+        }
+      },
+      "createdAt": "2021-04-12T06:42:27Z",
+      "updatedAt": "2022-09-27T07:14:40Z",
+      "createdBy": {
+        "sys": {
+          "type": "Link",
+          "id": "0PgmsmbcfXKbpHig3mOpiL",
+          "linkType": "User"
+        }
+      },
+      "updatedBy": {
+        "sys": {
+          "type": "Link",
+          "id": "0PgmsmbcfXKbpHig3mOpiL",
+          "linkType": "User"
+        }
+      }
+    }
+  },
+  {
+    "code": "zh-CN",
+    "name": "Chinese (Simplified, China)",
+    "default": false,
+    "optional": true,
+    "fallbackCode": "en-US",
+    "contentManagementApi": true,
+    "contentDeliveryApi": true,
+    "internal_code": "zh-CN",
+    "sys": {
+      "id": "4fYZBB9BQyG4WiAOeUUrUE",
+      "type": "Locale",
+      "version": 16,
+      "space": {
+        "sys": {
+          "type": "Link",
+          "id": "ffrhttfighww",
+          "linkType": "Space"
+        }
+      },
+      "environment": {
+        "sys": {
+          "type": "Link",
+          "linkType": "Environment",
+          "id": "master"
+        }
+      },
+      "createdAt": "2021-04-12T06:59:27Z",
+      "updatedAt": "2023-03-03T10:06:56Z",
+      "createdBy": {
+        "sys": {
+          "type": "Link",
+          "id": "0PgmsmbcfXKbpHig3mOpiL",
+          "linkType": "User"
+        }
+      },
+      "updatedBy": {
+        "sys": {
+          "type": "Link",
+          "id": "5jBv2rateVgqaNkoYWHqVo",
+          "linkType": "User"
+        }
+      }
+    }
+  }
+]

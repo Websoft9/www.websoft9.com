@@ -12,9 +12,10 @@ See `specs/` for business context and requirements, and `docs/` for detailed doc
 - `source/`: Gatsby site source
 - `specs/`: concise specifications (business, architecture, PRD)
 - `tests/`: automated checks (run by `make test`)
-- `.secrets/`: external app env var templates (`*.env.example`) and generated ignored `.env.<name>` files
+- `.secrets/`: external app env var templates (`*.env`) and generated ignored `.env.<name>` files
 - `docs/`: existing detailed documentation
 - `contentful/`: periodic Contentful backups
+- `.agents/skills/`: project-specific AI skills; load the matching `SKILL.md` before the task
 
 ## Common Commands
 
@@ -25,6 +26,7 @@ make develop                    # Start local development server
 make build                      # Build production site
 make test                       # Run tests/
 make connector NAME=contentful  # Create .secrets/.env.contentful
+make connector NAME=all         # Create env files for all connectors
 make connectors                 # Show connector status
 ```
 
@@ -38,8 +40,8 @@ make connectors                 # Show connector status
 ## Environment Variables and External Apps
 
 - Store external app credentials in `.secrets/.env.<name>` files (e.g. `.secrets/.env.contentful`, `.secrets/.env.espocrm`, `.secrets/.env.github`).
-- Generate them with `make connector NAME=<name>` from `.secrets/<name>.env.example`; never commit `.env.*` files.
-- To add a connector, add a matching `.env.example` template in `.secrets/`.
+- Generate them with `make connector NAME=<name|all>` from `.secrets/<name>.env`; never commit `.env.*` files.
+- To add a connector, add a matching `<name>.env` template in `.secrets/`.
 
 ## Conventions
 

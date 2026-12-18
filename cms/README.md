@@ -12,7 +12,7 @@ Payload 4 (Cloudflare-native) backend for the Websoft9 website:
 ```bash
 make connector NAME=cms     # Create .secrets/.env.cms and fill in values
 make cms-install
-make cms-dev                # Start Payload at http://localhost:3000
+make cms-dev                # Start Payload on the first free port from 9001, listening on 0.0.0.0
 ```
 
 `make cms-dev` syncs `.secrets/.env.cms` to `cms/.dev.vars` and uses Wrangler's local D1/R2 bindings (`.wrangler/state`). No PostgreSQL or Docker is used.
@@ -27,7 +27,64 @@ make cms-types
 
 Useful local commands: `make cms-build`, `make cms-preview`, `make cms-lint`.
 
-`make cms-start` serves the production build on the first free port starting at 9001. If the CMS itself is already running, it asks whether to restart; `make cms-stop` stops the server started by `cms-start`.
+## Import the historical Contentful snapshot (local D1 only)
+
+Run from `cms/` with dependencies installed and the multilingual schema already present:
+
+```bash
+npm run contentful:import -- --plan
+npm run contentful:import -- --apply
+npm run contentful:import -- --verify
+```
+
+The default input is `../contentful/2026-12-12/export.json`. An optional second argument selects another export with the same model. Planning checks source IDs and relationships offline. All modes write the review report to `.wrangler/contentful-review.json`. The importer has no Gatsby, Contentful API or production database dependency.
+
+Back up local D1 and avoid concurrent editing before applying. This is a one-time seed, not a sync. It creates missing source IDs with translations, then resolves references in order. It uses Payload's database adapter for bulk writes, bypassing document hooks, validation and version history. Writes are batched without a global transaction. Existing keys owned by another source ID stop the import. Re-running can resume missing links on unedited first-pass documents. Verification reads the mapped data and relationships through Payload, checks foreign keys and loads the homepage in both languages. Investigate mismatches before editing; restore the backup to undo an import.
+
+Review the report before any public release. Shared fields prefer the English source, and missing translations remain eligible for fallback. Service prices await explicit currencies and markets. The importer keeps original asset URLs. The following local operations populate R2 and prepare editorial changes separately.
+
+## Public site and local editorial operations
+
+`/` opens `/zh-CN`. The site has its own `/en-US` and `/zh-CN` routes, UI dictionary and layout. The two demo pages remain available separately. Run `make cms-build` and `make cms-start` from the repository root, or start the built application on loopback from `cms/` with `node --env-file=.dev.vars node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 9124`. Set `SITE_URL` to the new site's absolute origin to emit canonical and language alternates. Public DAL reads are cached by parameters for 120 seconds. Admin workflows and APIs remain uncached by the site DAL.
+
+Apply the editorial/media migration before running these commands in `cms/`. Back up local D1 first. The seed scripts target Wrangler's local `dev` bindings and the pinned December 12 export. Keep the D1 and R2 state together.
+
+```bash
+npm run media:cache
+npm run media:store
+npm run content:review
+npm run contentful:import -- --verify
+node --import tsx ../tests/site-routes.mjs
+```
+
+- `media:cache` needs curl and Sharp. It downloads allowlisted structured images and inline Markdown images, converts them to WebP, limits logos to 448 px and other images to 1440 px, and records dimensions in `.wrangler/images/manifest.json`. Rows without dimensions are unavailable; rerun to retry. Videos and linked downloads stay external.
+- `media:store` writes the optimized versions to local R2 and creates media records matched by source URL. Existing localized asset file selections take priority. These are local bulk operations outside the request-level version hooks.
+- `content:review` seeds English and Chinese copy, classifies Outline and FFmpeg, and creates individual review entries with the source evidence. It guards updates against the original source value. Localized introductions are adaptations; some long articles have English summaries pending review. Re-running the seed leaves changed text alone and flags differences in `.wrangler/editorial-report.json`. Run snapshot verification before editing: later legitimate changes can cause mismatches.
+- Open `/admin/collections/content-reviews` with an authenticated CMS user. Review the linked record, check the source and proposed wording, and record a decision. Closing an issue requires a decision note. The optional **Apply Article** checkbox on an approved resource body translation replaces that locale's body. Other proposals, classification changes, pricing and specifications are resolved on their linked documents. The queue does not gate general publication or impose two-person review.
+- The HTTP test expects a running local build on `SITE_PORT` (default `9124`). `make test` runs snapshot tests without HTTP. `node --import tsx ../tests/cms-locales.mjs` tests migrations, localized content, approval permissions and rollback on disposable D1.
+
+### Optional offline translation proposals
+
+The translation helper processes only Markdown text nodes, keeping links and code outside translation. It requires Python 3, `ctranslate2==4.9.3`, `sentencepiece==0.2.3` and the [Argos zh-en 1.9 package](https://argos-net.com/v1/translate-zh_en-1_9.argosmodel) with the SHA-256 pinned in `scripts/translate.py`. Store model files outside the repository. The app does not depend on Python or the translation model at runtime.
+
+```bash
+node scripts/article-drafts.mjs /path/to/translate-zh_en-1_9.argosmodel
+node scripts/article-drafts.mjs --store
+```
+
+`--store` fills empty proposals on open English article reviews or replaces the seed's English summary proposals with full drafts. It leaves public articles untouched. Review names, formatting, technical accuracy and omitted passages before approval.
+
+## Frontend demo pages (Option B)
+
+The Next.js frontend in `src/app/(frontend)` shares the same Worker as Payload:
+
+- `/demo-a`: static page (SSG, `dynamic = 'force-static'`), generated at build time.
+- `/demo-b`: ISR page (`revalidate = 60`) that aggregates Payload `products` through the Local API and a demo external source via the data-access layer in `src/data/`.
+- `/`: links to both demo pages and the Payload admin panel.
+
+The Payload adapter in `src/data/sources/payload-products.ts` uses `getPayload({ config })` directly inside server components. Add new upstream systems as adapters under `src/data/sources/` and merge them in `src/data/catalog.ts`; UI components should import from the DAL instead of Payload directly.
+
+`make cms-start` serves the production build (run `make cms-build` first) on the first free port starting at 9001, listening on `0.0.0.0`. Stop it with `Ctrl+C`. For a public-network preview, ensure the host firewall/security group allows the chosen port.
 
 ## Production (`pro` via CI)
 

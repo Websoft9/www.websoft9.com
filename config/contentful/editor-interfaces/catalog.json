@@ -1,0 +1,140 @@
+{
+  "sys": {
+    "id": "default",
+    "type": "EditorInterface",
+    "space": {
+      "sys": {
+        "id": "ffrhttfighww",
+        "type": "Link",
+        "linkType": "Space"
+      }
+    },
+    "version": 89,
+    "createdAt": "2021-04-13T06:27:48.641Z",
+    "createdBy": {
+      "sys": {
+        "id": "0PgmsmbcfXKbpHig3mOpiL",
+        "type": "Link",
+        "linkType": "User"
+      }
+    },
+    "updatedAt": "2023-03-03T09:26:13.490Z",
+    "updatedBy": {
+      "sys": {
+        "id": "5jBv2rateVgqaNkoYWHqVo",
+        "type": "Link",
+        "linkType": "User"
+      }
+    },
+    "contentType": {
+      "sys": {
+        "id": "catalog",
+        "type": "Link",
+        "linkType": "ContentType"
+      }
+    },
+    "environment": {
+      "sys": {
+        "id": "master",
+        "type": "Link",
+        "linkType": "Environment"
+      }
+    }
+  },
+  "sidebar": [
+    {
+      "settings": {},
+      "widgetId": "4kJlo5koeq6SSrirCFQAeJ",
+      "widgetNamespace": "app"
+    },
+    {
+      "settings": {},
+      "widgetId": "publication-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "content-preview-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "incoming-links-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "translation-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "versions-widget",
+      "widgetNamespace": "sidebar-builtin"
+    }
+  ],
+  "controls": [
+    {
+      "fieldId": "title",
+      "widgetId": "singleLine",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "key",
+      "settings": {
+        "trackingFieldId": "title"
+      },
+      "widgetId": "slugEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "position",
+      "settings": {
+        "helpText": "目录位置序号，支持小数点，越小越靠前"
+      },
+      "widgetId": "numberEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "overview",
+      "widgetId": "singleLine",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "description",
+      "widgetId": "multipleLine",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "catalog",
+      "settings": {
+        "bulkEditing": true,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "recommend",
+      "settings": {
+        "helpText": "本类目推荐产品",
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "resources",
+      "settings": {
+        "bulkEditing": true,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    }
+  ]
+}

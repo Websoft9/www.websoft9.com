@@ -14,7 +14,8 @@ A single official website platform combining the knowledge base, product showcas
 
 ## Current State
 
-- Static multilingual site (en-US / zh-CN) driven by Contentful
+- Architecture: Option B selected — Next.js frontend + Payload CMS in a single Cloudflare Worker (see `architecture.md`); legacy Gatsby + Contentful site remains online during migration
+- Legacy site: static multilingual site (en-US / zh-CN) driven by Contentful
 - Live sections: product/app catalog and details, solutions, services, resources/knowledge base, partners, pricing, contact/lead forms
 - Contentful publishing supported by weekly backups
 - AI-assisted development foundations: specs, tests, connectors, unified commands

@@ -1,0 +1,121 @@
+{
+  "sys": {
+    "space": {
+      "sys": {
+        "type": "Link",
+        "linkType": "Space",
+        "id": "ffrhttfighww"
+      }
+    },
+    "id": "media",
+    "type": "ContentType",
+    "createdAt": "2021-07-17T02:05:28.005Z",
+    "updatedAt": "2023-08-18T07:20:05.477Z",
+    "environment": {
+      "sys": {
+        "id": "master",
+        "type": "Link",
+        "linkType": "Environment"
+      }
+    },
+    "publishedVersion": 85,
+    "publishedAt": "2023-08-18T07:20:05.477Z",
+    "firstPublishedAt": "2021-07-17T02:05:29.826Z",
+    "createdBy": {
+      "sys": {
+        "type": "Link",
+        "linkType": "User",
+        "id": "0PgmsmbcfXKbpHig3mOpiL"
+      }
+    },
+    "updatedBy": {
+      "sys": {
+        "type": "Link",
+        "linkType": "User",
+        "id": "0PgmsmbcfXKbpHig3mOpiL"
+      }
+    },
+    "publishedCounter": 43,
+    "version": 86,
+    "publishedBy": {
+      "sys": {
+        "type": "Link",
+        "linkType": "User",
+        "id": "0PgmsmbcfXKbpHig3mOpiL"
+      }
+    },
+    "urn": "crn:contentful:::content:spaces/ffrhttfighww/environments/master/content_types/media"
+  },
+  "displayField": "title",
+  "name": "Base_Media",
+  "description": "媒体库，替代 Contentful 官方 Media 功能",
+  "fields": [
+    {
+      "id": "title",
+      "name": "Title",
+      "type": "Symbol",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "slug",
+      "name": "Slug",
+      "type": "Symbol",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "imageurl",
+      "name": "ImageURL",
+      "type": "Symbol",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "defaultValue": {
+        "en-US": "https://libs.websoft9.com/Websoft9/logo/product/appname-websoft9.png"
+      },
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "description",
+      "name": "Description",
+      "type": "Text",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "type",
+      "name": "Type",
+      "type": "Array",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false,
+      "items": {
+        "type": "Symbol",
+        "validations": [
+          {
+            "in": [
+              "Product",
+              "Customer",
+              "Vendor",
+              "Partner",
+              "Marketplace"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

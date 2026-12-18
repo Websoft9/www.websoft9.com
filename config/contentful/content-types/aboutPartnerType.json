@@ -1,0 +1,84 @@
+{
+  "sys": {
+    "space": {
+      "sys": {
+        "type": "Link",
+        "linkType": "Space",
+        "id": "ffrhttfighww"
+      }
+    },
+    "id": "aboutPartnerType",
+    "type": "ContentType",
+    "createdAt": "2022-09-19T02:18:29.386Z",
+    "updatedAt": "2022-09-27T04:54:15.176Z",
+    "environment": {
+      "sys": {
+        "id": "master",
+        "type": "Link",
+        "linkType": "Environment"
+      }
+    },
+    "publishedVersion": 5,
+    "publishedAt": "2022-09-27T04:54:15.176Z",
+    "firstPublishedAt": "2022-09-19T02:18:29.896Z",
+    "createdBy": {
+      "sys": {
+        "type": "Link",
+        "linkType": "User",
+        "id": "5jBv2rateVgqaNkoYWHqVo"
+      }
+    },
+    "updatedBy": {
+      "sys": {
+        "type": "Link",
+        "linkType": "User",
+        "id": "0PgmsmbcfXKbpHig3mOpiL"
+      }
+    },
+    "publishedCounter": 3,
+    "version": 6,
+    "publishedBy": {
+      "sys": {
+        "type": "Link",
+        "linkType": "User",
+        "id": "0PgmsmbcfXKbpHig3mOpiL"
+      }
+    },
+    "urn": "crn:contentful:::content:spaces/ffrhttfighww/environments/master/content_types/aboutPartnerType"
+  },
+  "displayField": "title",
+  "name": "About_BrandType",
+  "description": "外部公司类型元数据描述：客户、渠道、ISV等",
+  "fields": [
+    {
+      "id": "key",
+      "name": "key",
+      "type": "Symbol",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "title",
+      "name": "title",
+      "type": "Symbol",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "description",
+      "name": "Description",
+      "type": "Symbol",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "sys": {
+    "id": "default",
+    "type": "EditorInterface",
+    "space": {
+      "sys": {
+        "id": "ffrhttfighww",
+        "type": "Link",
+        "linkType": "Space"
+      }
+    },
+    "version": 118,
+    "createdAt": "2022-07-14T08:09:58.693Z",
+    "createdBy": {
+      "sys": {
+        "id": "0PgmsmbcfXKbpHig3mOpiL",
+        "type": "Link",
+        "linkType": "User"
+      }
+    },
+    "updatedAt": "2026-07-22T06:55:33.494Z",
+    "updatedBy": {
+      "sys": {
+        "id": "5jBv2rateVgqaNkoYWHqVo",
+        "type": "Link",
+        "linkType": "User"
+      }
+    },
+    "contentType": {
+      "sys": {
+        "id": "blog",
+        "type": "Link",
+        "linkType": "ContentType"
+      }
+    },
+    "environment": {
+      "sys": {
+        "id": "master",
+        "type": "Link",
+        "linkType": "Environment"
+      }
+    }
+  },
+  "sidebar": [
+    {
+      "settings": {},
+      "widgetId": "4kJlo5koeq6SSrirCFQAeJ",
+      "widgetNamespace": "app"
+    },
+    {
+      "settings": {},
+      "widgetId": "publication-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "content-preview-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "incoming-links-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "translation-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "versions-widget",
+      "widgetNamespace": "sidebar-builtin"
+    }
+  ],
+  "controls": [
+    {
+      "fieldId": "type",
+      "settings": {
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinkEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "slug",
+      "settings": {
+        "trackingFieldId": "title"
+      },
+      "widgetId": "slugEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "title",
+      "widgetId": "singleLine",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "subTitle",
+      "widgetId": "singleLine",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "featureImage",
+      "settings": {
+        "helpText": "封面图片"
+      },
+      "widgetId": "urlEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "description",
+      "widgetId": "markdown",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "features_List",
+      "settings": {
+        "valueName": "区别于reference的特征项，格式：icon/title, subtitle"
+      },
+      "widgetId": "7ek22esW2z9i1kdmevLJXd",
+      "widgetNamespace": "app"
+    },
+    {
+      "fieldId": "content",
+      "widgetId": "markdown",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "features",
+      "settings": {
+        "helpText": "特征/ROI",
+        "bulkEditing": true,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "customers",
+      "settings": {
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryCardsEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "persons",
+      "settings": {
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "author",
+      "settings": {
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "products",
+      "settings": {
+        "helpText": "与解决方案有关的产品",
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "services",
+      "settings": {
+        "helpText": "与解决方案有关的服务",
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "resources",
+      "settings": {
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "downloadUrl",
+      "settings": {
+        "helpText": "下载地址"
+      },
+      "widgetId": "urlEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "marketplace",
+      "widgetId": "richTextEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "tags",
+      "settings": {
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "time",
+      "widgetId": "datePicker",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "action",
+      "settings": {
+        "valueName": "按钮链接"
+      },
+      "widgetId": "7ek22esW2z9i1kdmevLJXd",
+      "widgetNamespace": "app"
+    }
+  ]
+}

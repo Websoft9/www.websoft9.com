@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { anyone, authenticated } from '../access'
+import { link, many, origin, pairs, seo, terms, text } from './fields'
 
 export const Resources: CollectionConfig = {
   slug: 'resources',
@@ -15,6 +16,21 @@ export const Resources: CollectionConfig = {
     delete: authenticated,
   },
   fields: [
+    origin(),
+    link('resourceType', 'resource-types'),
+    text('routeSlug', true),
+    text('imageUrl', true),
+    text('downloadUrl', true),
+    many('authors', 'people'),
+    many('people', 'people'),
+    many('customers', 'organizations'),
+    many('features', 'features'),
+    many('relatedResources', 'resources'),
+    pairs('featureList', 'label', 'value'),
+    pairs('actions', 'label', 'url'),
+    { name: 'marketplaceContent', type: 'json', localized: true },
+    ...terms(),
+    ...seo(),
     {
       name: 'slug',
       type: 'text',
@@ -50,6 +66,7 @@ export const Resources: CollectionConfig = {
     },
     {
       name: 'tags',
+      admin: { readOnly: true, description: 'Legacy labels. Edit Topics instead.' },
       type: 'array',
       localized: true,
       fields: [

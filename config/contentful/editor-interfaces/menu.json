@@ -1,0 +1,138 @@
+{
+  "sys": {
+    "id": "default",
+    "type": "EditorInterface",
+    "space": {
+      "sys": {
+        "id": "ffrhttfighww",
+        "type": "Link",
+        "linkType": "Space"
+      }
+    },
+    "version": 77,
+    "createdAt": "2022-08-05T09:37:05.313Z",
+    "createdBy": {
+      "sys": {
+        "id": "5jBv2rateVgqaNkoYWHqVo",
+        "type": "Link",
+        "linkType": "User"
+      }
+    },
+    "updatedAt": "2025-03-19T02:05:05.469Z",
+    "updatedBy": {
+      "sys": {
+        "id": "0PgmsmbcfXKbpHig3mOpiL",
+        "type": "Link",
+        "linkType": "User"
+      }
+    },
+    "contentType": {
+      "sys": {
+        "id": "menu",
+        "type": "Link",
+        "linkType": "ContentType"
+      }
+    },
+    "environment": {
+      "sys": {
+        "id": "master",
+        "type": "Link",
+        "linkType": "Environment"
+      }
+    }
+  },
+  "sidebar": [
+    {
+      "settings": {},
+      "widgetId": "4kJlo5koeq6SSrirCFQAeJ",
+      "widgetNamespace": "app"
+    },
+    {
+      "settings": {},
+      "widgetId": "publication-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "content-preview-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "incoming-links-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "translation-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "versions-widget",
+      "widgetNamespace": "sidebar-builtin"
+    }
+  ],
+  "controls": [
+    {
+      "fieldId": "type",
+      "settings": {
+        "helpText": "菜单类型"
+      },
+      "widgetId": "radio",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "title",
+      "settings": {
+        "helpText": "菜单文本"
+      },
+      "widgetId": "singleLine",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "icon",
+      "settings": {
+        "helpText": "菜单图标",
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinkEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "description",
+      "settings": {
+        "helpText": "描述"
+      },
+      "widgetId": "singleLine",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "link",
+      "settings": {
+        "helpText": "菜单链接"
+      },
+      "widgetId": "urlEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "submenu",
+      "settings": {
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "sort",
+      "settings": {
+        "helpText": "菜单序号(针对type为mainmenu的数据)"
+      },
+      "widgetId": "numberEditor",
+      "widgetNamespace": "builtin"
+    }
+  ]
+}

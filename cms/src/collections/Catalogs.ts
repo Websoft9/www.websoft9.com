@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { anyone, authenticated } from '../access'
+import { many, origin } from './fields'
 
 export const Catalogs: CollectionConfig = {
   slug: 'catalogs',
@@ -15,6 +16,16 @@ export const Catalogs: CollectionConfig = {
     delete: authenticated,
   },
   fields: [
+    origin(),
+    many('parents', 'catalogs'),
+    many('resources', 'resources'),
+    {
+      name: 'recommendations',
+      type: 'relationship',
+      relationTo: 'products',
+      hasMany: true,
+      localized: true,
+    },
     {
       name: 'key',
       type: 'text',
@@ -45,11 +56,13 @@ export const Catalogs: CollectionConfig = {
     },
     {
       name: 'parent',
+      admin: { readOnly: true, description: 'Legacy parent. Edit Parents instead.' },
       type: 'relationship',
       relationTo: 'catalogs',
     },
     {
       name: 'products',
+      admin: { readOnly: true, description: 'Legacy list. Manage membership on Products.' },
       type: 'relationship',
       relationTo: 'products',
       hasMany: true,

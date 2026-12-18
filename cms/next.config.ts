@@ -2,6 +2,8 @@ import { withPayload } from '@payloadcms/next/withPayload'
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  // Keep module resolution inside the standalone CMS despite the repository's yarn.lock.
+  turbopack: { root: __dirname },
   images: {
     localPatterns: [
       {

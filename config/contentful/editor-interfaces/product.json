@@ -1,0 +1,388 @@
+{
+  "sys": {
+    "id": "default",
+    "type": "EditorInterface",
+    "space": {
+      "sys": {
+        "id": "ffrhttfighww",
+        "type": "Link",
+        "linkType": "Space"
+      }
+    },
+    "version": 449,
+    "createdAt": "2021-04-12T06:55:39.230Z",
+    "createdBy": {
+      "sys": {
+        "id": "0PgmsmbcfXKbpHig3mOpiL",
+        "type": "Link",
+        "linkType": "User"
+      }
+    },
+    "updatedAt": "2026-12-09T07:51:12.614Z",
+    "updatedBy": {
+      "sys": {
+        "id": "0PgmsmbcfXKbpHig3mOpiL",
+        "type": "Link",
+        "linkType": "User"
+      }
+    },
+    "contentType": {
+      "sys": {
+        "id": "product",
+        "type": "Link",
+        "linkType": "ContentType"
+      }
+    },
+    "environment": {
+      "sys": {
+        "id": "master",
+        "type": "Link",
+        "linkType": "Environment"
+      }
+    }
+  },
+  "sidebar": [
+    {
+      "settings": {},
+      "widgetId": "4kJlo5koeq6SSrirCFQAeJ",
+      "widgetNamespace": "app"
+    },
+    {
+      "settings": {},
+      "widgetId": "publication-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "content-preview-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "incoming-links-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "translation-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "settings": {},
+      "widgetId": "versions-widget",
+      "widgetNamespace": "sidebar-builtin"
+    }
+  ],
+  "controls": [
+    {
+      "fieldId": "key",
+      "settings": {
+        "trackingFieldId": "trademark"
+      },
+      "widgetId": "slugEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "trademark",
+      "settings": {
+        "helpText": "产品文字商标名称"
+      },
+      "widgetId": "singleLine",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "title",
+      "widgetId": "singleLine",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "logo",
+      "settings": {
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": true
+      },
+      "widgetId": "entryLinkEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "summary",
+      "widgetId": "singleLine",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "overview",
+      "widgetId": "markdown",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "description",
+      "widgetId": "markdown",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "screenshots",
+      "settings": {
+        "valueName": "产品截图 URL"
+      },
+      "widgetId": "7ek22esW2z9i1kdmevLJXd",
+      "widgetNamespace": "app"
+    },
+    {
+      "fieldId": "hot",
+      "settings": {
+        "helpText": "热门度，数字越大越热门。例如：18000"
+      },
+      "widgetId": "numberEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "review",
+      "widgetId": "rating",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "featured",
+      "settings": {
+        "helpText": "是否推荐",
+        "trueLabel": "Yes",
+        "falseLabel": "No"
+      },
+      "widgetId": "boolean",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "catalog",
+      "settings": {
+        "helpText": "产品目录",
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "component",
+      "settings": {
+        "helpText": "产品相关组件",
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryCardsEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "relatedApps",
+      "settings": {
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "os",
+      "widgetId": "checkbox",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "supportLanguage",
+      "settings": {
+        "helpText": "支持语言"
+      },
+      "widgetId": "checkbox",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "solution",
+      "settings": {
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "highlights",
+      "widgetId": "3qehXgSRk48Gk6PmcTGY1g",
+      "widgetNamespace": "extension"
+    },
+    {
+      "fieldId": "faq",
+      "widgetId": "7ek22esW2z9i1kdmevLJXd",
+      "widgetNamespace": "app"
+    },
+    {
+      "fieldId": "tags",
+      "settings": {
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "priceModel",
+      "settings": {
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryCardsEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "industry",
+      "settings": {
+        "helpText": "产品类型（交付方式）",
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "saleOnMarketPlace",
+      "widgetId": "richTextEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "license",
+      "settings": {
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinkEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "licenseadditional",
+      "settings": {
+        "helpText": "附加条款"
+      },
+      "widgetId": "markdown",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "program",
+      "settings": {
+        "helpText": "编程语言",
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": true
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "hasEnterprise",
+      "widgetId": "boolean",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "websiteurl",
+      "settings": {
+        "helpText": "产品官网"
+      },
+      "widgetId": "urlEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "trademarkUrl",
+      "widgetId": "urlEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "githubUrl",
+      "settings": {
+        "helpText": "e.g. https://github.com/Websoft9/websoft9"
+      },
+      "widgetId": "urlEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "userType",
+      "settings": {
+        "helpText": "适用人员",
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "useCases",
+      "widgetId": "tagEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "keywords",
+      "widgetId": "tagEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "distribution",
+      "settings": {
+        "valueName": "e.g Community + 5.6"
+      },
+      "widgetId": "7ek22esW2z9i1kdmevLJXd",
+      "widgetNamespace": "app"
+    },
+    {
+      "fieldId": "production",
+      "settings": {
+        "helpText": "此产品是否已经可用于生产",
+        "trueLabel": "Yes",
+        "falseLabel": "No"
+      },
+      "widgetId": "boolean",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "appStore",
+      "widgetId": "boolean",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "vcpu",
+      "settings": {
+        "helpText": "CPU核数"
+      },
+      "widgetId": "numberEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "memory",
+      "settings": {
+        "helpText": "内存大小"
+      },
+      "widgetId": "numberEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "storage",
+      "settings": {
+        "helpText": "硬盘大小"
+      },
+      "widgetId": "numberEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "plans",
+      "settings": {
+        "helpText": "用 catalog 的 Plans 筛选",
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "sys": {
+    "space": {
+      "sys": {
+        "type": "Link",
+        "linkType": "Space",
+        "id": "ffrhttfighww"
+      }
+    },
+    "id": "menu",
+    "type": "ContentType",
+    "createdAt": "2022-08-05T09:37:04.673Z",
+    "updatedAt": "2025-03-19T02:05:03.632Z",
+    "environment": {
+      "sys": {
+        "id": "master",
+        "type": "Link",
+        "linkType": "Environment"
+      }
+    },
+    "publishedVersion": 75,
+    "publishedAt": "2025-03-19T02:05:03.632Z",
+    "firstPublishedAt": "2022-08-05T09:37:05.249Z",
+    "createdBy": {
+      "sys": {
+        "type": "Link",
+        "linkType": "User",
+        "id": "5jBv2rateVgqaNkoYWHqVo"
+      }
+    },
+    "updatedBy": {
+      "sys": {
+        "type": "Link",
+        "linkType": "User",
+        "id": "0PgmsmbcfXKbpHig3mOpiL"
+      }
+    },
+    "publishedCounter": 38,
+    "version": 76,
+    "publishedBy": {
+      "sys": {
+        "type": "Link",
+        "linkType": "User",
+        "id": "0PgmsmbcfXKbpHig3mOpiL"
+      }
+    },
+    "urn": "crn:contentful:::content:spaces/ffrhttfighww/environments/master/content_types/menu"
+  },
+  "displayField": "title",
+  "name": "Menu",
+  "description": "菜单",
+  "fields": [
+    {
+      "id": "type",
+      "name": "Type",
+      "type": "Symbol",
+      "localized": false,
+      "required": false,
+      "validations": [
+        {
+          "in": [
+            "MainMenu",
+            "BottomMenu",
+            "FooterMenu",
+            "RightMenu"
+          ]
+        }
+      ],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "title",
+      "name": "Title",
+      "type": "Symbol",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "icon",
+      "name": "Icon",
+      "type": "Link",
+      "localized": false,
+      "required": false,
+      "validations": [
+        {
+          "linkContentType": [
+            "media"
+          ]
+        }
+      ],
+      "disabled": false,
+      "omitted": false,
+      "linkType": "Entry"
+    },
+    {
+      "id": "description",
+      "name": "Description",
+      "type": "Symbol",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "link",
+      "name": "Link",
+      "type": "Symbol",
+      "localized": true,
+      "required": false,
+      "validations": [],
+      "defaultValue": {
+        "en-US": "/"
+      },
+      "disabled": false,
+      "omitted": false
+    },
+    {
+      "id": "submenu",
+      "name": "Submenu",
+      "type": "Array",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false,
+      "items": {
+        "type": "Link",
+        "validations": [
+          {
+            "linkContentType": [
+              "catalog",
+              "baseFeature",
+              "menu",
+              "product",
+              "blog",
+              "service",
+              "marketplace"
+            ]
+          }
+        ],
+        "linkType": "Entry"
+      }
+    },
+    {
+      "id": "sort",
+      "name": "Sort",
+      "type": "Integer",
+      "localized": false,
+      "required": false,
+      "validations": [],
+      "disabled": false,
+      "omitted": false
+    }
+  ]
+}

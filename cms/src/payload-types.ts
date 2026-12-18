@@ -162,6 +162,24 @@ export interface Config {
     products: Product;
     services: Service;
     resources: Resource;
+    'resource-types': ResourceType;
+    tags: Tag;
+    'price-models': PriceModel;
+    licenses: License;
+    'programming-languages': ProgrammingLanguage;
+    industries: Industry;
+    audiences: Audience;
+    'organization-types': OrganizationType;
+    'media-types': MediaType;
+    'support-options': SupportOption;
+    organizations: Organization;
+    people: Person;
+    assets: Asset;
+    features: Feature;
+    sections: Section;
+    pages: Page;
+    menus: Menu;
+    'content-reviews': ContentReview;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -176,6 +194,24 @@ export interface Config {
     products: ProductsSelect<false> | ProductsSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     resources: ResourcesSelect<false> | ResourcesSelect<true>;
+    'resource-types': ResourceTypesSelect<false> | ResourceTypesSelect<true>;
+    tags: TagsSelect<false> | TagsSelect<true>;
+    'price-models': PriceModelsSelect<false> | PriceModelsSelect<true>;
+    licenses: LicensesSelect<false> | LicensesSelect<true>;
+    'programming-languages': ProgrammingLanguagesSelect<false> | ProgrammingLanguagesSelect<true>;
+    industries: IndustriesSelect<false> | IndustriesSelect<true>;
+    audiences: AudiencesSelect<false> | AudiencesSelect<true>;
+    'organization-types': OrganizationTypesSelect<false> | OrganizationTypesSelect<true>;
+    'media-types': MediaTypesSelect<false> | MediaTypesSelect<true>;
+    'support-options': SupportOptionsSelect<false> | SupportOptionsSelect<true>;
+    organizations: OrganizationsSelect<false> | OrganizationsSelect<true>;
+    people: PeopleSelect<false> | PeopleSelect<true>;
+    assets: AssetsSelect<false> | AssetsSelect<true>;
+    features: FeaturesSelect<false> | FeaturesSelect<true>;
+    sections: SectionsSelect<false> | SectionsSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
+    menus: MenusSelect<false> | MenusSelect<true>;
+    'content-reviews': ContentReviewsSelect<false> | ContentReviewsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -268,6 +304,7 @@ export interface User {
  */
 export interface Media {
   id: number;
+  sourceUrl?: string | null;
   alt: string;
   caption?: string | null;
   prefix?: string | null;
@@ -309,13 +346,270 @@ export interface Media {
  */
 export interface Catalog {
   id: number;
+  contentfulId?: string | null;
+  parents?: (number | Catalog)[] | null;
+  resources?: (number | Resource)[] | null;
+  recommendations?: (number | Product)[] | null;
   key: string;
   title: string;
   position?: number | null;
   overview?: string | null;
   description?: string | null;
+  /**
+   * Legacy parent. Edit Parents instead.
+   */
   parent?: (number | null) | Catalog;
+  /**
+   * Legacy list. Manage membership on Products.
+   */
   products?: (number | Product)[] | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resources".
+ */
+export interface Resource {
+  id: number;
+  contentfulId?: string | null;
+  resourceType?: (number | null) | ResourceType;
+  routeSlug?: string | null;
+  imageUrl?: string | null;
+  downloadUrl?: string | null;
+  authors?: (number | Person)[] | null;
+  people?: (number | Person)[] | null;
+  customers?: (number | Organization)[] | null;
+  features?: (number | Feature)[] | null;
+  relatedResources?: (number | Resource)[] | null;
+  featureList?:
+    | {
+        label: string;
+        value?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  actions?:
+    | {
+        label: string;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  marketplaceContent?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  topics?: (number | Tag)[] | null;
+  keywords?: string[] | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  slug: string;
+  title: string;
+  subTitle?: string | null;
+  description?: string | null;
+  content?: string | null;
+  featureImage?: (number | null) | Media;
+  /**
+   * Legacy labels. Edit Topics instead.
+   */
+  tags?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  products?: (number | Product)[] | null;
+  services?: (number | Service)[] | null;
+  publishedAt?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resource-types".
+ */
+export interface ResourceType {
+  id: number;
+  contentfulId?: string | null;
+  key: string;
+  title: string;
+  description?: string | null;
+  icon?: (number | null) | Asset;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "assets".
+ */
+export interface Asset {
+  id: number;
+  contentfulId?: string | null;
+  key: string;
+  title: string;
+  url?: string | null;
+  file?: (number | null) | Media;
+  alt?: string | null;
+  description?: string | null;
+  kinds?: string[] | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "people".
+ */
+export interface Person {
+  id: number;
+  contentfulId?: string | null;
+  key: string;
+  title: string;
+  role?: string | null;
+  kind?: string | null;
+  pictureUrl?: string | null;
+  blogUrl?: string | null;
+  organization?: (number | null) | Organization;
+  description?: string | null;
+  reviews?: string[] | null;
+  email?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "organizations".
+ */
+export interface Organization {
+  id: number;
+  contentfulId?: string | null;
+  key: string;
+  title: string;
+  kind?: (number | null) | OrganizationType;
+  logo?: (number | null) | Asset;
+  description?: string | null;
+  content?: string | null;
+  websiteUrl?: string | null;
+  storeUrl?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "organization-types".
+ */
+export interface OrganizationType {
+  id: number;
+  contentfulId?: string | null;
+  key: string;
+  title: string;
+  description?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "features".
+ */
+export interface Feature {
+  id: number;
+  contentfulId?: string | null;
+  key: string;
+  title: string;
+  kinds?: string[] | null;
+  subtitle?: string | null;
+  description?: string | null;
+  icon?: string | null;
+  imageUrl?: string | null;
+  links?:
+    | {
+        label: string;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags".
+ */
+export interface Tag {
+  id: number;
+  contentfulId?: string | null;
+  key: string;
+  title: string;
+  kinds?: string[] | null;
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -333,6 +627,56 @@ export interface Catalog {
  */
 export interface Product {
   id: number;
+  contentfulId?: string | null;
+  routeSlug?: string | null;
+  logoAsset?: (number | null) | Asset;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  topics?: (number | Tag)[] | null;
+  keywords?: string[] | null;
+  pricingModels?: (number | PriceModel)[] | null;
+  components?: (number | Product)[] | null;
+  solutions?: (number | Resource)[] | null;
+  industries?: (number | Industry)[] | null;
+  audiences?: (number | Audience)[] | null;
+  programmingLanguages?: (number | ProgrammingLanguage)[] | null;
+  plans?: (number | Catalog)[] | null;
+  license?: (number | null) | License;
+  licenseAdditional?: string | null;
+  trademarkUrl?: string | null;
+  operatingSystems?: string[] | null;
+  supportedLanguages?: string[] | null;
+  useCases?: string[] | null;
+  highlights?: string[] | null;
+  faq?:
+    | {
+        question: string;
+        answer?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  marketplaceContent?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  distribution?:
+    | {
+        edition: string;
+        versions?: string[] | null;
+        id?: string | null;
+      }[]
+    | null;
+  hasEnterprise?: boolean | null;
+  production?: boolean | null;
+  appStore?: boolean | null;
+  vcpu?: number | null;
+  memory?: number | null;
+  storage?: number | null;
   key: string;
   title: string;
   trademark?: string | null;
@@ -352,12 +696,18 @@ export interface Product {
   review?: number | null;
   catalogs?: (number | Catalog)[] | null;
   relatedApps?: (number | Product)[] | null;
+  /**
+   * Legacy labels. Edit Topics instead.
+   */
   tags?:
     | {
         name: string;
         id?: string | null;
       }[]
     | null;
+  /**
+   * Legacy labels. Edit Pricing Models instead.
+   */
   priceModels?:
     | {
         name: string;
@@ -379,10 +729,156 @@ export interface Product {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "price-models".
+ */
+export interface PriceModel {
+  id: number;
+  contentfulId?: string | null;
+  key: string;
+  title: string;
+  description?: string | null;
+  cycle?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "industries".
+ */
+export interface Industry {
+  id: number;
+  contentfulId?: string | null;
+  key: string;
+  title: string;
+  description?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audiences".
+ */
+export interface Audience {
+  id: number;
+  contentfulId?: string | null;
+  key: string;
+  title: string;
+  description?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "programming-languages".
+ */
+export interface ProgrammingLanguage {
+  id: number;
+  contentfulId?: string | null;
+  key: string;
+  title: string;
+  url?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "licenses".
+ */
+export interface License {
+  id: number;
+  contentfulId?: string | null;
+  key: string;
+  title: string;
+  name?: string | null;
+  description?: string | null;
+  url?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "services".
  */
 export interface Service {
   id: number;
+  contentfulId?: string | null;
+  catalogs?: (number | Catalog)[] | null;
+  customerTypes?: (number | OrganizationType)[] | null;
+  audiences?: (number | Audience)[] | null;
+  pricingModels?: (number | PriceModel)[] | null;
+  relatedServices?: (number | Service)[] | null;
+  cases?: (number | Resource)[] | null;
+  imageUrl?: string | null;
+  images?: string[] | null;
+  tasks?:
+    | {
+        label: string;
+        value?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  values?:
+    | {
+        label: string;
+        value?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  buyRemark?: string | null;
+  offers?:
+    | {
+        market: string;
+        currency: string;
+        amount: number;
+        id?: string | null;
+      }[]
+    | null;
+  hot?: number | null;
+  review?: number | null;
+  topics?: (number | Tag)[] | null;
+  keywords?: string[] | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
   key: string;
   title: string;
   summary?: string | null;
@@ -404,25 +900,324 @@ export interface Service {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "resources".
+ * via the `definition` "media-types".
  */
-export interface Resource {
+export interface MediaType {
   id: number;
-  slug: string;
+  contentfulId?: string | null;
+  key: string;
   title: string;
-  subTitle?: string | null;
   description?: string | null;
-  content?: string | null;
-  featureImage?: (number | null) | Media;
-  tags?:
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "support-options".
+ */
+export interface SupportOption {
+  id: number;
+  contentfulId?: string | null;
+  key: string;
+  title: string;
+  description?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sections".
+ */
+export interface Section {
+  id: number;
+  contentfulId?: string | null;
+  key: string;
+  title: string;
+  kinds?: string[] | null;
+  subtitle?: string | null;
+  backgroundImage?: string | null;
+  mediaUrl?: string | null;
+  buttons?:
     | {
-        name: string;
+        label: string;
+        url?: string | null;
         id?: string | null;
       }[]
     | null;
-  products?: (number | Product)[] | null;
-  services?: (number | Service)[] | null;
-  publishedAt?: string | null;
+  links?:
+    | {
+        label: string;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  inputs?:
+    | {
+        label: string;
+        value?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  items?:
+    | (
+        | {
+            relationTo: 'features';
+            value: number | Feature;
+          }
+        | {
+            relationTo: 'organizations';
+            value: number | Organization;
+          }
+        | {
+            relationTo: 'people';
+            value: number | Person;
+          }
+        | {
+            relationTo: 'resources';
+            value: number | Resource;
+          }
+        | {
+            relationTo: 'sections';
+            value: number | Section;
+          }
+        | {
+            relationTo: 'products';
+            value: number | Product;
+          }
+        | {
+            relationTo: 'services';
+            value: number | Service;
+          }
+      )[]
+    | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  contentfulId?: string | null;
+  key: string;
+  title: string;
+  description?: string | null;
+  sections?: (number | Section)[] | null;
+  topics?: (number | Tag)[] | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "menus".
+ */
+export interface Menu {
+  id: number;
+  contentfulId?: string | null;
+  key: string;
+  title: string;
+  placement?: ('MainMenu' | 'RightMenu' | 'BottomMenu' | 'FooterMenu') | null;
+  position?: number | null;
+  url?: string | null;
+  description?: string | null;
+  icon?: (number | null) | Asset;
+  items?:
+    | (
+        | {
+            relationTo: 'menus';
+            value: number | Menu;
+          }
+        | {
+            relationTo: 'catalogs';
+            value: number | Catalog;
+          }
+        | {
+            relationTo: 'features';
+            value: number | Feature;
+          }
+        | {
+            relationTo: 'products';
+            value: number | Product;
+          }
+        | {
+            relationTo: 'resources';
+            value: number | Resource;
+          }
+        | {
+            relationTo: 'services';
+            value: number | Service;
+          }
+        | {
+            relationTo: 'organizations';
+            value: number | Organization;
+          }
+        | {
+            relationTo: 'pages';
+            value: number | Page;
+          }
+      )[]
+    | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "content-reviews".
+ */
+export interface ContentReview {
+  id: number;
+  subject: string;
+  document:
+    | {
+        relationTo: 'products';
+        value: number | Product;
+      }
+    | {
+        relationTo: 'services';
+        value: number | Service;
+      }
+    | {
+        relationTo: 'resources';
+        value: number | Resource;
+      }
+    | {
+        relationTo: 'catalogs';
+        value: number | Catalog;
+      }
+    | {
+        relationTo: 'resource-types';
+        value: number | ResourceType;
+      }
+    | {
+        relationTo: 'tags';
+        value: number | Tag;
+      }
+    | {
+        relationTo: 'price-models';
+        value: number | PriceModel;
+      }
+    | {
+        relationTo: 'licenses';
+        value: number | License;
+      }
+    | {
+        relationTo: 'programming-languages';
+        value: number | ProgrammingLanguage;
+      }
+    | {
+        relationTo: 'industries';
+        value: number | Industry;
+      }
+    | {
+        relationTo: 'audiences';
+        value: number | Audience;
+      }
+    | {
+        relationTo: 'organization-types';
+        value: number | OrganizationType;
+      }
+    | {
+        relationTo: 'media-types';
+        value: number | MediaType;
+      }
+    | {
+        relationTo: 'support-options';
+        value: number | SupportOption;
+      }
+    | {
+        relationTo: 'organizations';
+        value: number | Organization;
+      }
+    | {
+        relationTo: 'people';
+        value: number | Person;
+      }
+    | {
+        relationTo: 'assets';
+        value: number | Asset;
+      }
+    | {
+        relationTo: 'features';
+        value: number | Feature;
+      }
+    | {
+        relationTo: 'sections';
+        value: number | Section;
+      }
+    | {
+        relationTo: 'pages';
+        value: number | Page;
+      }
+    | {
+        relationTo: 'menus';
+        value: number | Menu;
+      };
+  kind: 'translation' | 'conflict' | 'pricing' | 'classification' | 'publication' | 'duplicate-copy';
+  language: 'en-US' | 'zh-CN' | 'shared';
+  fieldName: string;
+  evidence?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Review suggested wording against the linked document. Edit shared business data directly on that document.
+   */
+  proposal?: string | null;
+  /**
+   * Apply this reviewed article body to the selected language on approval. This replaces the current body.
+   */
+  applyArticle?: boolean | null;
+  status: 'open' | 'in-review' | 'approved' | 'rejected';
+  decision?: string | null;
+  reviewer?: (number | null) | User;
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -481,6 +1276,78 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'resources';
         value: number | Resource;
+      } | null)
+    | ({
+        relationTo: 'resource-types';
+        value: number | ResourceType;
+      } | null)
+    | ({
+        relationTo: 'tags';
+        value: number | Tag;
+      } | null)
+    | ({
+        relationTo: 'price-models';
+        value: number | PriceModel;
+      } | null)
+    | ({
+        relationTo: 'licenses';
+        value: number | License;
+      } | null)
+    | ({
+        relationTo: 'programming-languages';
+        value: number | ProgrammingLanguage;
+      } | null)
+    | ({
+        relationTo: 'industries';
+        value: number | Industry;
+      } | null)
+    | ({
+        relationTo: 'audiences';
+        value: number | Audience;
+      } | null)
+    | ({
+        relationTo: 'organization-types';
+        value: number | OrganizationType;
+      } | null)
+    | ({
+        relationTo: 'media-types';
+        value: number | MediaType;
+      } | null)
+    | ({
+        relationTo: 'support-options';
+        value: number | SupportOption;
+      } | null)
+    | ({
+        relationTo: 'organizations';
+        value: number | Organization;
+      } | null)
+    | ({
+        relationTo: 'people';
+        value: number | Person;
+      } | null)
+    | ({
+        relationTo: 'assets';
+        value: number | Asset;
+      } | null)
+    | ({
+        relationTo: 'features';
+        value: number | Feature;
+      } | null)
+    | ({
+        relationTo: 'sections';
+        value: number | Section;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'menus';
+        value: number | Menu;
+      } | null)
+    | ({
+        relationTo: 'content-reviews';
+        value: number | ContentReview;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -582,6 +1449,7 @@ export interface UsersSelect<T extends boolean = true> {
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
+  sourceUrl?: T;
   alt?: T;
   caption?: T;
   prefix?: T;
@@ -618,6 +1486,10 @@ export interface MediaSelect<T extends boolean = true> {
  * via the `definition` "catalogs_select".
  */
 export interface CatalogsSelect<T extends boolean = true> {
+  contentfulId?: T;
+  parents?: T;
+  resources?: T;
+  recommendations?: T;
   key?: T;
   title?: T;
   position?: T;
@@ -635,6 +1507,48 @@ export interface CatalogsSelect<T extends boolean = true> {
  * via the `definition` "products_select".
  */
 export interface ProductsSelect<T extends boolean = true> {
+  contentfulId?: T;
+  routeSlug?: T;
+  logoAsset?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  topics?: T;
+  keywords?: T;
+  pricingModels?: T;
+  components?: T;
+  solutions?: T;
+  industries?: T;
+  audiences?: T;
+  programmingLanguages?: T;
+  plans?: T;
+  license?: T;
+  licenseAdditional?: T;
+  trademarkUrl?: T;
+  operatingSystems?: T;
+  supportedLanguages?: T;
+  useCases?: T;
+  highlights?: T;
+  faq?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  marketplaceContent?: T;
+  distribution?:
+    | T
+    | {
+        edition?: T;
+        versions?: T;
+        id?: T;
+      };
+  hasEnterprise?: T;
+  production?: T;
+  appStore?: T;
+  vcpu?: T;
+  memory?: T;
+  storage?: T;
   key?: T;
   title?: T;
   trademark?: T;
@@ -678,6 +1592,44 @@ export interface ProductsSelect<T extends boolean = true> {
  * via the `definition` "services_select".
  */
 export interface ServicesSelect<T extends boolean = true> {
+  contentfulId?: T;
+  catalogs?: T;
+  customerTypes?: T;
+  audiences?: T;
+  pricingModels?: T;
+  relatedServices?: T;
+  cases?: T;
+  imageUrl?: T;
+  images?: T;
+  tasks?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  values?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  buyRemark?: T;
+  offers?:
+    | T
+    | {
+        market?: T;
+        currency?: T;
+        amount?: T;
+        id?: T;
+      };
+  hot?: T;
+  review?: T;
+  topics?: T;
+  keywords?: T;
+  seoTitle?: T;
+  seoDescription?: T;
   key?: T;
   title?: T;
   summary?: T;
@@ -696,6 +1648,35 @@ export interface ServicesSelect<T extends boolean = true> {
  * via the `definition` "resources_select".
  */
 export interface ResourcesSelect<T extends boolean = true> {
+  contentfulId?: T;
+  resourceType?: T;
+  routeSlug?: T;
+  imageUrl?: T;
+  downloadUrl?: T;
+  authors?: T;
+  people?: T;
+  customers?: T;
+  features?: T;
+  relatedResources?: T;
+  featureList?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  actions?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  marketplaceContent?: T;
+  topics?: T;
+  keywords?: T;
+  seoTitle?: T;
+  seoDescription?: T;
   slug?: T;
   title?: T;
   subTitle?: T;
@@ -711,6 +1692,330 @@ export interface ResourcesSelect<T extends boolean = true> {
   products?: T;
   services?: T;
   publishedAt?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resource-types_select".
+ */
+export interface ResourceTypesSelect<T extends boolean = true> {
+  contentfulId?: T;
+  key?: T;
+  title?: T;
+  description?: T;
+  icon?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags_select".
+ */
+export interface TagsSelect<T extends boolean = true> {
+  contentfulId?: T;
+  key?: T;
+  title?: T;
+  kinds?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "price-models_select".
+ */
+export interface PriceModelsSelect<T extends boolean = true> {
+  contentfulId?: T;
+  key?: T;
+  title?: T;
+  description?: T;
+  cycle?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "licenses_select".
+ */
+export interface LicensesSelect<T extends boolean = true> {
+  contentfulId?: T;
+  key?: T;
+  title?: T;
+  name?: T;
+  description?: T;
+  url?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "programming-languages_select".
+ */
+export interface ProgrammingLanguagesSelect<T extends boolean = true> {
+  contentfulId?: T;
+  key?: T;
+  title?: T;
+  url?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "industries_select".
+ */
+export interface IndustriesSelect<T extends boolean = true> {
+  contentfulId?: T;
+  key?: T;
+  title?: T;
+  description?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audiences_select".
+ */
+export interface AudiencesSelect<T extends boolean = true> {
+  contentfulId?: T;
+  key?: T;
+  title?: T;
+  description?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "organization-types_select".
+ */
+export interface OrganizationTypesSelect<T extends boolean = true> {
+  contentfulId?: T;
+  key?: T;
+  title?: T;
+  description?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media-types_select".
+ */
+export interface MediaTypesSelect<T extends boolean = true> {
+  contentfulId?: T;
+  key?: T;
+  title?: T;
+  description?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "support-options_select".
+ */
+export interface SupportOptionsSelect<T extends boolean = true> {
+  contentfulId?: T;
+  key?: T;
+  title?: T;
+  description?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "organizations_select".
+ */
+export interface OrganizationsSelect<T extends boolean = true> {
+  contentfulId?: T;
+  key?: T;
+  title?: T;
+  kind?: T;
+  logo?: T;
+  description?: T;
+  content?: T;
+  websiteUrl?: T;
+  storeUrl?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "people_select".
+ */
+export interface PeopleSelect<T extends boolean = true> {
+  contentfulId?: T;
+  key?: T;
+  title?: T;
+  role?: T;
+  kind?: T;
+  pictureUrl?: T;
+  blogUrl?: T;
+  organization?: T;
+  description?: T;
+  reviews?: T;
+  email?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "assets_select".
+ */
+export interface AssetsSelect<T extends boolean = true> {
+  contentfulId?: T;
+  key?: T;
+  title?: T;
+  url?: T;
+  file?: T;
+  alt?: T;
+  description?: T;
+  kinds?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "features_select".
+ */
+export interface FeaturesSelect<T extends boolean = true> {
+  contentfulId?: T;
+  key?: T;
+  title?: T;
+  kinds?: T;
+  subtitle?: T;
+  description?: T;
+  icon?: T;
+  imageUrl?: T;
+  links?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sections_select".
+ */
+export interface SectionsSelect<T extends boolean = true> {
+  contentfulId?: T;
+  key?: T;
+  title?: T;
+  kinds?: T;
+  subtitle?: T;
+  backgroundImage?: T;
+  mediaUrl?: T;
+  buttons?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  links?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  inputs?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  items?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  contentfulId?: T;
+  key?: T;
+  title?: T;
+  description?: T;
+  sections?: T;
+  topics?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "menus_select".
+ */
+export interface MenusSelect<T extends boolean = true> {
+  contentfulId?: T;
+  key?: T;
+  title?: T;
+  placement?: T;
+  position?: T;
+  url?: T;
+  description?: T;
+  icon?: T;
+  items?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "content-reviews_select".
+ */
+export interface ContentReviewsSelect<T extends boolean = true> {
+  subject?: T;
+  document?: T;
+  kind?: T;
+  language?: T;
+  fieldName?: T;
+  evidence?: T;
+  proposal?: T;
+  applyArticle?: T;
+  status?: T;
+  decision?: T;
+  reviewer?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -799,7 +2104,31 @@ export interface CollectionsWidget {
 export interface CollectionQueryWidget {
   data?: {
     title?: string | null;
-    relatedCollection: 'users' | 'media' | 'catalogs' | 'products' | 'services' | 'resources';
+    relatedCollection:
+      | 'users'
+      | 'media'
+      | 'catalogs'
+      | 'products'
+      | 'services'
+      | 'resources'
+      | 'resource-types'
+      | 'tags'
+      | 'price-models'
+      | 'licenses'
+      | 'programming-languages'
+      | 'industries'
+      | 'audiences'
+      | 'organization-types'
+      | 'media-types'
+      | 'support-options'
+      | 'organizations'
+      | 'people'
+      | 'assets'
+      | 'features'
+      | 'sections'
+      | 'pages'
+      | 'menus'
+      | 'content-reviews';
     where?:
       | {
           [k: string]: unknown;
@@ -821,7 +2150,34 @@ export interface CollectionQueryWidget {
  */
 export interface ActivityWidget {
   data?: {
-    excludedCollections?: ('users' | 'media' | 'catalogs' | 'products' | 'services' | 'resources')[] | null;
+    excludedCollections?:
+      | (
+          | 'users'
+          | 'media'
+          | 'catalogs'
+          | 'products'
+          | 'services'
+          | 'resources'
+          | 'resource-types'
+          | 'tags'
+          | 'price-models'
+          | 'licenses'
+          | 'programming-languages'
+          | 'industries'
+          | 'audiences'
+          | 'organization-types'
+          | 'media-types'
+          | 'support-options'
+          | 'organizations'
+          | 'people'
+          | 'assets'
+          | 'features'
+          | 'sections'
+          | 'pages'
+          | 'menus'
+          | 'content-reviews'
+        )[]
+      | null;
   };
   width: 'small' | 'medium' | 'large' | 'x-large' | 'full';
 }

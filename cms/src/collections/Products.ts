@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { anyone, authenticated } from '../access'
+import { link, list, many, origin, pairs, seo, terms, text } from './fields'
 
 export const Products: CollectionConfig = {
   slug: 'products',
@@ -15,6 +16,38 @@ export const Products: CollectionConfig = {
     delete: authenticated,
   },
   fields: [
+    origin(),
+    text('routeSlug', true),
+    link('logoAsset', 'assets'),
+    ...seo(),
+    ...terms(),
+    many('pricingModels', 'price-models'),
+    many('components', 'products'),
+    many('solutions', 'resources'),
+    many('industries', 'industries'),
+    many('audiences', 'audiences'),
+    many('programmingLanguages', 'programming-languages'),
+    many('plans', 'catalogs'),
+    link('license', 'licenses'),
+    { name: 'licenseAdditional', type: 'textarea' },
+    text('trademarkUrl'),
+    list('operatingSystems'),
+    list('supportedLanguages', true),
+    list('useCases', true),
+    list('highlights', true),
+    pairs('faq', 'question', 'answer'),
+    { name: 'marketplaceContent', type: 'json', localized: true },
+    {
+      name: 'distribution',
+      type: 'array',
+      fields: [text('edition', false, true), list('versions')],
+    },
+    { name: 'hasEnterprise', type: 'checkbox' },
+    { name: 'production', type: 'checkbox' },
+    { name: 'appStore', type: 'checkbox' },
+    { name: 'vcpu', type: 'number', min: 0 },
+    { name: 'memory', type: 'number', min: 0 },
+    { name: 'storage', type: 'number', min: 0 },
     {
       name: 'key',
       type: 'text',
@@ -98,6 +131,7 @@ export const Products: CollectionConfig = {
     },
     {
       name: 'tags',
+      admin: { readOnly: true, description: 'Legacy labels. Edit Topics instead.' },
       type: 'array',
       localized: true,
       fields: [
@@ -110,6 +144,7 @@ export const Products: CollectionConfig = {
     },
     {
       name: 'priceModels',
+      admin: { readOnly: true, description: 'Legacy labels. Edit Pricing Models instead.' },
       type: 'array',
       localized: true,
       fields: [

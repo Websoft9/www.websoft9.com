@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { anyone, authenticated } from '../access'
+import { copy, list, many, origin, pairs, seo, terms, text } from './fields'
 
 export const Services: CollectionConfig = {
   slug: 'services',
@@ -15,6 +16,31 @@ export const Services: CollectionConfig = {
     delete: authenticated,
   },
   fields: [
+    origin(),
+    many('catalogs', 'catalogs'),
+    many('customerTypes', 'organization-types'),
+    many('audiences', 'audiences'),
+    many('pricingModels', 'price-models'),
+    many('relatedServices', 'services'),
+    many('cases', 'resources'),
+    text('imageUrl', true),
+    list('images', true),
+    pairs('tasks', 'label', 'value'),
+    pairs('values', 'label', 'value'),
+    copy('buyRemark'),
+    {
+      name: 'offers',
+      type: 'array',
+      fields: [
+        text('market', false, true),
+        { name: 'currency', type: 'text', minLength: 3, maxLength: 3, required: true },
+        { name: 'amount', type: 'number', min: 0, required: true },
+      ],
+    },
+    { name: 'hot', type: 'number' },
+    { name: 'review', type: 'number' },
+    ...terms(),
+    ...seo(),
     {
       name: 'key',
       type: 'text',

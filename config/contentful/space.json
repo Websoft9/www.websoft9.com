@@ -1,0 +1,31 @@
+{
+  "sys": {
+    "type": "Space",
+    "id": "ffrhttfighww",
+    "createdAt": "2021-04-12T06:42:26Z",
+    "updatedAt": "2026-12-18T01:25:10Z",
+    "version": 3,
+    "createdBy": {
+      "sys": {
+        "type": "Link",
+        "linkType": "User",
+        "id": "0PgmsmbcfXKbpHig3mOpiL"
+      }
+    },
+    "updatedBy": {
+      "sys": {
+        "type": "Link",
+        "linkType": "User",
+        "id": "0PgmsmbcfXKbpHig3mOpiL"
+      }
+    },
+    "organization": {
+      "sys": {
+        "type": "Link",
+        "linkType": "Organization",
+        "id": "0PhkZwSovoMW5BX0OUWehp"
+      }
+    }
+  },
+  "name": "Websoft9"
+}

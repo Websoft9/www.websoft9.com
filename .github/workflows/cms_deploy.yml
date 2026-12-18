@@ -56,6 +56,23 @@ jobs:
             exit 1
           fi
 
+      - name: Verify Cloudflare access
+        run: |
+          echo "Token:"
+          curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            https://api.cloudflare.com/client/v4/user/tokens/verify
+          echo
+          echo "Account:"
+          curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID"
+          echo
+          echo "Worker service:"
+          curl -sS -w '\nHTTP %{http_code}\n' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/services/mainsite"
+          echo "Worker scripts:"
+          curl -sS -w '\nHTTP %{http_code}\n' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts"
+
       - name: Deploy Worker
         run: npm run deploy:app
 

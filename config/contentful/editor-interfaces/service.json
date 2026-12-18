@@ -1,0 +1,262 @@
+{
+  "sys": {
+    "id": "default",
+    "type": "EditorInterface",
+    "space": {
+      "sys": {
+        "id": "ffrhttfighww",
+        "type": "Link",
+        "linkType": "Space"
+      }
+    },
+    "version": 87,
+    "createdAt": "2022-10-09T12:13:49.842Z",
+    "createdBy": {
+      "sys": {
+        "id": "0PgmsmbcfXKbpHig3mOpiL",
+        "type": "Link",
+        "linkType": "User"
+      }
+    },
+    "updatedAt": "2022-10-31T06:26:26.280Z",
+    "updatedBy": {
+      "sys": {
+        "id": "5jBv2rateVgqaNkoYWHqVo",
+        "type": "Link",
+        "linkType": "User"
+      }
+    },
+    "contentType": {
+      "sys": {
+        "id": "service",
+        "type": "Link",
+        "linkType": "ContentType"
+      }
+    },
+    "environment": {
+      "sys": {
+        "id": "master",
+        "type": "Link",
+        "linkType": "Environment"
+      }
+    }
+  },
+  "sidebar": [
+    {
+      "widgetId": "4kJlo5koeq6SSrirCFQAeJ",
+      "widgetNamespace": "app"
+    },
+    {
+      "widgetId": "publication-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "widgetId": "content-preview-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "widgetId": "incoming-links-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "widgetId": "translation-widget",
+      "widgetNamespace": "sidebar-builtin"
+    },
+    {
+      "widgetId": "versions-widget",
+      "widgetNamespace": "sidebar-builtin"
+    }
+  ],
+  "controls": [
+    {
+      "fieldId": "key",
+      "settings": {
+        "trackingFieldId": "title"
+      },
+      "widgetId": "slugEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "title",
+      "widgetId": "singleLine",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "customerType",
+      "settings": {
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "userType",
+      "settings": {
+        "helpText": "适用人员",
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "priceModel",
+      "settings": {
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryCardsEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "catalog",
+      "settings": {
+        "helpText": "服务目录，务必选择 Service 目录下的二级目录",
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "pricing",
+      "widgetId": "numberEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "featureImage",
+      "widgetId": "urlEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "images",
+      "widgetId": "3qehXgSRk48Gk6PmcTGY1g",
+      "widgetNamespace": "extension"
+    },
+    {
+      "fieldId": "summary",
+      "settings": {
+        "helpText": "一句话描述产品"
+      },
+      "widgetId": "singleLine",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "overview",
+      "settings": {
+        "helpText": "产品简述"
+      },
+      "widgetId": "markdown",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "BuyRemark",
+      "settings": {
+        "helpText": "购买须知"
+      },
+      "widgetId": "markdown",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "products",
+      "settings": {
+        "helpText": "产品相关组件",
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryCardsEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "services",
+      "settings": {
+        "helpText": "推荐的可组合的服务",
+        "bulkEditing": true,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "cases",
+      "settings": {
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "resources",
+      "settings": {
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "values",
+      "settings": {
+        "valueName": "icon/title, subtitle"
+      },
+      "widgetId": "7ek22esW2z9i1kdmevLJXd",
+      "widgetNamespace": "app"
+    },
+    {
+      "fieldId": "task",
+      "settings": {
+        "valueName": "icon/title, subtitle"
+      },
+      "widgetId": "7ek22esW2z9i1kdmevLJXd",
+      "widgetNamespace": "app"
+    },
+    {
+      "fieldId": "tags",
+      "settings": {
+        "bulkEditing": false,
+        "showLinkEntityAction": true,
+        "showCreateEntityAction": false
+      },
+      "widgetId": "entryLinksEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "featured",
+      "settings": {
+        "helpText": "是否推荐",
+        "trueLabel": "Yes",
+        "falseLabel": "No"
+      },
+      "widgetId": "boolean",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "keywords",
+      "widgetId": "tagEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "hot",
+      "settings": {
+        "helpText": "热门度，数字越大越热门。例如：18000"
+      },
+      "widgetId": "numberEditor",
+      "widgetNamespace": "builtin"
+    },
+    {
+      "fieldId": "review",
+      "widgetId": "rating",
+      "widgetNamespace": "builtin"
+    }
+  ]
+}

@@ -1,34 +1,68 @@
 # Architecture
 
+## Frontend/Backend Architecture Pattern: Option B
+
+Option B (selected): a single full-stack Next.js + Payload application deployed as one Cloudflare Worker. Frontend pages and CMS backoffice share the same codebase, runtime, deployment, and origin.
+
+```text
+Browser
+  └─ Cloudflare Worker (OpenNext)
+       ├─ Next.js App Router frontend (SSG / ISR / SSR)
+       ├─ Payload Admin + REST/GraphQL API (`/admin`, `/api`)
+       └─ Server-side Data Access Layer (`cms/src/data/`)
+            ├─ Payload Local API → D1 (SQLite) + R2 (media)
+            └─ External source adapters (future ERP, registry, etc.)
+```
+
+- **Same-origin full-stack**: Payload runs inside the same Worker as the Next.js frontend. Server Components call Payload through its Local API (`getPayload({ config })`), with no HTTP round-trip or CORS between frontend and CMS. Payload's REST/GraphQL APIs remain available for Admin and external clients.
+- **Data access layer (DAL)**: UI pages and components import domain functions from `cms/src/data/` (for example `getAppCatalog`) instead of calling Payload or upstream systems directly. Source adapters live in `cms/src/data/sources/`: the Payload adapter queries the `products` collection, and external adapters provide additional catalog data. Sources are merged in the DAL; on duplicate `key`, Payload CMS records override external records. Add new upstream systems as adapters under `sources/` and merge them in the DAL without changing UI.
+- **Rendering modes**: choose per route:
+  - **SSG** (`dynamic = "force-static"`, e.g. `/demo-a`): marketing/content pages generated at build time and served from Workers Assets/CDN.
+  - **ISR** (`revalidate = 60`, e.g. `/demo-b`): CMS/data-driven catalog pages regenerated in the background.
+  - **Dynamic/SSR**: Admin, APIs, and personalized or request-dependent pages.
+- **Data and media**: Cloudflare D1 (SQLite) through `@payloadcms/db-d1-sqlite`; Cloudflare R2 through `@payloadcms/storage-r2`; media served via `/api/media/file/**`.
+- **Deployment**: the frontend, CMS, and API deploy together as one Cloudflare Worker (`pro` via GitHub Actions `cms_deploy.yml`) with D1 migrations applied before release. Local development uses Wrangler local D1/R2 bindings (`make cms-dev`, `make cms-start`).
+- **Site boundary**: Gatsby + Contentful in `source/` and Next.js + Payload in `cms/` are independently operated sites. The Payload seed reads a historical Contentful export offline. It never writes to Gatsby or requires Gatsby at runtime.
+
 ## Tech Stack
 
-- Frontend: Gatsby 4 (React 17), Material UI, styled-components
-- Content: migrating from Contentful to Payload 4 on Cloudflare Workers (`cms/`) with D1 (SQLite) and R2; Gatsby still uses `gatsby-source-contentful` until cutover
-- i18n: `gatsby-plugin-react-i18next`; UI text in `source/locales/{en-US,zh-CN}`, content in CMS (`en-US` default, `zh-CN`)
-- Deployment: website static build via GitHub Actions; CMS has local `dev` (Wrangler local D1/R2, Make targets) and production `pro` (Cloudflare Workers, deployed by GitHub Actions `cms_deploy.yml`)
+- **Target stack (Option B)**: Next.js 16 App Router (React 19), TypeScript, Payload CMS 4, Payload Local API, CSS Modules/global CSS
+- **Cloudflare runtime**: Workers (OpenNext), D1, R2
+- **Legacy frontend (migrating)**: Gatsby 4 (React 17), Material UI, styled-components, `gatsby-source-contentful`, `gatsby-plugin-react-i18next`
+- **i18n**: [Multilingual content model](content-model.md) with Payload localization (`en-US` default, `zh-CN`); legacy UI text in `source/locales/{en-US,zh-CN}`
+- **Deployment**: GitHub Actions for Cloudflare Workers (`cms_deploy.yml`); legacy Gatsby static builds remain deployable via existing Pages workflows until cutover
 
 ## Layout
 
-- `source/`: site code and static assets
+- `cms/`: Option B full-stack application (Payload 4 + Next.js 16 on Cloudflare Workers)
+  - `src/app/(frontend)/`: locale redirect at `/`, `/demo-a` SSG and `/demo-b` ISR
+  - `src/app/(site)/[lang]/`: public bilingual pages, navigation, search, directories and detail views; public DAL queries cached for 120 seconds by locale, filters and projection
+  - `src/app/(payload)/`: Payload Admin, REST/GraphQL routes, and Payload layout
+  - `src/collections/`: Payload collections (users, media, catalogs, products, services, resources, directory and publishing entities)
+  - `src/data/`: public DAL (`site.ts`), routes (`routes.ts`), UI dictionary (`ui.ts`) and demo source adapters
+  - `src/migrations/`: D1 database migrations
+  - `payload.config.ts`: Payload configuration (D1, R2, localization, collections)
+- `source/`: legacy Gatsby site and static assets
   - `src/pages/`: static pages (home, about, contact, pricing, resources, services, solutions, partners, download, demo, ticket, etc.)
   - `src/templates/`: Contentful-driven templates (app catalog/center/detail, resource type/detail, service detail/demand, solution detail)
   - `gatsby-node.js`: generates pages from Contentful products, catalogs, services, and resources
-- `cms/`: Payload 4 + Next.js CMS on Cloudflare Workers (OpenNext), D1 database, R2 media; initial collections: products, catalogs, services, resources, media, users
 - `specs/`: business and product specifications
 - `tests/`: repeatable checks (`make test` runs `tests/smoke.sh`)
-- `.secrets/`: env templates for Contentful, EspoCRM, GitHub, CMS and generated ignored `.env.<name>` files
+- `.secrets/`: env templates for Contentful, EspoCRM, GitHub, CMS (`<name>.env`) and generated ignored `.env.<name>` files
 - `contentful/`: weekly Contentful backups
 
 ## Workflows
 
-- `deploy.yml`: build and deploy to Cloudflare Pages (manual)
-- `pages.yml`: build and deploy to GitHub Pages / Azure Storage (manual)
+- `deploy.yml`: legacy Gatsby build and deploy to Cloudflare Pages (manual)
+- `pages.yml`: legacy Gatsby build and deploy to GitHub Pages / Azure Storage (manual)
 - `contentful_backup.yml`: weekly Contentful export committed to `contentful/`
 - `contentful_update.yml`: Contentful bulk update (currently disabled)
-- `cms_deploy.yml`: apply D1 migrations and deploy CMS to Cloudflare Workers `pro`
+- `cms_deploy.yml`: build and deploy Option B Worker (frontend + Payload CMS) to Cloudflare Workers `pro`, applying D1 migrations
 
 ## Constraints
 
-- Keep the site static and builds reproducible
+- Follow Option B for all new frontend/backend work: keep frontend and Payload in the same Next.js/Worker codebase unless a spec change approves otherwise
+- Keep UI decoupled from data sources through the DAL; pages and components must not query Payload/upstreams directly
+- Keep static marketing pages static (SSG) where possible; use ISR/SSR only where data freshness or request context requires it
 - Never write secrets into source code or commit history; use `.secrets/.env.<name>` files
 - Keep specs, documentation, and tests in sync with changes
