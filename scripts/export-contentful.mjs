@@ -15,7 +15,7 @@ const DATA_DIR = path.join(DATA_ROOT, 'contentful')
 async function loadEnv() {
   const candidates = [
     path.join(projectRoot, '.secrets', '.env.contentful'),
-    path.join(projectRoot, '.secrets', 'contentful.env'),
+    path.join(projectRoot, 'config', 'connectors', 'contentful.env'),
   ]
   for (const file of candidates) {
     try {

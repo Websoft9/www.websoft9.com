@@ -23,10 +23,10 @@ check specs/content-model.md
 check tests/cms-locales.mjs
 check specs/prd.md
 check tests/README.md
-check .secrets/contentful.env
-check .secrets/espocrm.env
-check .secrets/github.env
-check .secrets/cms.env
+check config/connectors/contentful.env
+check config/connectors/espocrm.env
+check config/connectors/github.env
+check config/connectors/cms.env
 check scripts/export-contentful.mjs
 check config/contentful/index.json
 check config/contentful/content-types/product.json
@@ -59,15 +59,15 @@ check .github/workflows/cms_deploy.yml
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 cp Makefile "$tmp/Makefile"
-mkdir -p "$tmp/.secrets"
-cp .secrets/*.env "$tmp/.secrets/"
+mkdir -p "$tmp/config/connectors"
+cp config/connectors/*.env "$tmp/config/connectors/"
 if make -C "$tmp" connector NAME=all >/dev/null; then
   echo "ok   make connector NAME=all"
 else
   echo "FAIL make connector NAME=all"
   fail=1
 fi
-for template in "$tmp"/.secrets/*.env; do
+for template in "$tmp"/config/connectors/*.env; do
   name="$(basename "$template" .env)"
   check "$tmp/.secrets/.env.$name"
 done

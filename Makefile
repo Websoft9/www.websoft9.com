@@ -98,7 +98,7 @@ lint: ## Run ESLint checks
 
 ##@ Connectors
 connectors: ## List available external app connectors
-	@for f in .secrets/*.env; do \
+	@for f in config/connectors/*.env; do \
 		[ -e "$$f" ] || continue; \
 		name=$$(basename "$$f" .env); \
 		if [ -f ".secrets/.env.$$name" ]; then state="created (.secrets/.env.$$name)"; else state="not created"; fi; \
@@ -108,14 +108,14 @@ connectors: ## List available external app connectors
 connector: ## Create connector env file(s): make connector NAME=contentful|all
 	@set -e; \
 	list_connectors() { \
-		for f in .secrets/*.env; do \
+		for f in config/connectors/*.env; do \
 			[ -e "$$f" ] || continue; \
 			basename "$$f" .env; \
 		done; \
 	}; \
 	create_one() { \
 		name="$$1"; \
-		template=".secrets/$$name.env"; \
+		template="config/connectors/$$name.env"; \
 		target=".secrets/.env.$$name"; \
 		if [ ! -f "$$template" ]; then \
 			echo "Unknown connector: $$name"; \
@@ -123,6 +123,7 @@ connector: ## Create connector env file(s): make connector NAME=contentful|all
 			list_connectors | sed 's/^/  /'; \
 			exit 1; \
 		fi; \
+		mkdir -p .secrets; \
 		if [ -f "$$target" ] && [ "$(FORCE)" != "1" ]; then \
 			echo "Already exists: $$target (use FORCE=1 to overwrite)"; \
 			return 0; \
@@ -137,7 +138,7 @@ connector: ## Create connector env file(s): make connector NAME=contentful|all
 		exit 1; \
 	fi; \
 	if [ "$(NAME)" = "all" ]; then \
-		for f in .secrets/*.env; do \
+		for f in config/connectors/*.env; do \
 			[ -e "$$f" ] || continue; \
 			create_one "$$(basename "$$f" .env)"; \
 		done; \
