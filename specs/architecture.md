@@ -60,6 +60,7 @@ Browser
 - `contentful_update.yml`: Contentful bulk update (currently disabled)
 - `cms_deploy.yml`: build and deploy Option B Worker (frontend + Payload CMS) to Cloudflare Workers `pro`, applying D1 migrations
 - `cms_seed.yml`: manual one-time seed of production D1 from the tracked Contentful snapshot and editorial copy
+- `cms_admin.yml`: manual production admin password update
 
 ## Constraints
 

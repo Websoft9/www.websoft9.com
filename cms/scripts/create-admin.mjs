@@ -18,6 +18,7 @@ const proxy = await getPlatformProxy({ remoteBindings: false })
 try {
   assert.equal(proxy.env.CMS_ENV, 'dev')
   const config = buildConfig({
+    auth: { passwordHashIterations: 100000 },
     collections,
     localization,
     secret: process.env.PAYLOAD_SECRET || randomUUID(),

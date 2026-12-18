@@ -110,7 +110,7 @@ One-time Cloudflare setup (Worker, D1, R2 are created manually before the first 
 
 `npm run deploy` builds and deploys the Worker with OpenNext first (so the Worker exists for Wrangler remote bindings), then applies remote D1 migrations.
 
-For the one-time production content seed, add the repository secret `CMS_ADMIN_PASSWORD`, then run the manual **Seed CMS production data** workflow (`.github/workflows/cms_seed.yml`). It builds the local D1 snapshot from the tracked Contentful export, applies editorial review seeds, creates the admin user (`help@websoft9.cc` by default), and imports the data into production only when the production content tables are empty. Media optimization/R2 storage is a separate local operation; the imported content keeps its original external asset URLs.
+For the one-time production content seed, add the repository secret `CMS_ADMIN_PASSWORD`, then run the manual **Seed CMS production data** workflow (`.github/workflows/cms_seed.yml`). It builds the local D1 snapshot from the tracked Contentful export, applies editorial review seeds, creates the admin user (`help@websoft9.cc` by default), and imports the data into production only when the production content tables are empty. Media optimization/R2 storage is a separate local operation; the imported content keeps its original external asset URLs. To set or reset the production admin password later, update `CMS_ADMIN_PASSWORD` and run **Update CMS admin password** (`.github/workflows/cms_admin.yml`).
 
 Requirements:
 

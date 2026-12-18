@@ -56,7 +56,9 @@ check "cms/src/app/(frontend)/demo-a/page.tsx"
 check "cms/src/app/(frontend)/demo-b/page.tsx"
 check .github/workflows/cms_deploy.yml
 check .github/workflows/cms_seed.yml
+check .github/workflows/cms_admin.yml
 check cms/scripts/create-admin.mjs
+check cms/scripts/set-admin-password.mjs
 check cms/scripts/export-seed.mjs
 
 # Verify `make connector NAME=all` creates env files from all templates in isolation
