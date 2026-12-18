@@ -58,13 +58,20 @@ jobs:
 
       - name: Verify Cloudflare access
         run: |
-          echo "Accessible accounts:"
+          echo "Configured account matches deploy.yml account:"
+          if [ "$CLOUDFLARE_ACCOUNT_ID" = "eb79f13320db531d8cf1f3720966b695" ]; then echo yes; else echo no; fi
+          echo "Account eb79f13320db531d8cf1f3720966b695:"
           curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-            "https://api.cloudflare.com/client/v4/accounts?per_page=50"
+            "https://api.cloudflare.com/client/v4/accounts/eb79f13320db531d8cf1f3720966b695"
           echo
-          echo "Configured account:"
+          echo "Workers eb79f13320db531d8cf1f3720966b695:"
           curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID"
+            "https://api.cloudflare.com/client/v4/accounts/eb79f13320db531d8cf1f3720966b695/workers/scripts"
+          echo
+          echo "Pages eb79f13320db531d8cf1f3720966b695:"
+          curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/eb79f13320db531d8cf1f3720966b695/pages/projects/www-websoft9-com"
+          exit 1
 
       - name: Deploy Worker
         run: npm run deploy:app
