@@ -71,3 +71,11 @@ jobs:
 
       - name: Apply D1 migrations
         run: npm run deploy:database
+
+      - name: Upload Worker startup profile
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: worker-startup-profile
+          path: cms/.wrangler/tmp/startup-profile-*
+          if-no-files-found: ignore
