@@ -80,10 +80,12 @@ export async function servePublicHtml(
   url.searchParams.set('__html_scheme', scheme === 'dark' || scheme === 'light' ? scheme : '')
   const key = new Request(url)
   const edgeCache = (caches as CacheStorage & { default: Cache }).default
-  const cached = await edgeCache.match(key).catch((error) => {
+  let cached: Response | undefined
+  try {
+    cached = await edgeCache.match(key)
+  } catch (error) {
     console.warn('HTML cache read failed', error)
-    return undefined
-  })
+  }
   if (cached) {
     const response = new Response(cached.body, cached)
     response.headers.set(statusHeader, 'HIT')
