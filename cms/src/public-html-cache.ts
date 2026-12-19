@@ -1,7 +1,7 @@
-import { locales } from './data/routes'
-
-const ttl = 60
 const statusHeader = 'X-HTML-Cache'
+const defaultTtl = 300
+const maxTtl = 60 * 60 * 24
+const defaultExcludes = ['/admin', '/api', '/_next', '/cdn-cgi']
 const nextVariants = [
   'rsc',
   'next-url',
@@ -24,6 +24,34 @@ const bypassHeaders = [
 ]
 const colorScheme = 'sec-ch-prefers-color-scheme'
 const supportedVary = new Set([...nextVariants, colorScheme, 'accept-encoding'])
+const redirectStatuses = new Set([301, 302, 307, 308])
+
+export type HtmlCacheConfig = {
+  version: string
+  ttl: number
+  exclude: string[]
+}
+
+export function createHtmlCacheConfig(
+  env: { PUBLIC_HTML_CACHE_TTL?: string; PUBLIC_HTML_CACHE_EXCLUDE?: string },
+  version: string,
+): HtmlCacheConfig {
+  const rawTtl = env.PUBLIC_HTML_CACHE_TTL?.trim()
+  const parsedTtl = rawTtl ? Number(rawTtl) : defaultTtl
+  const ttl =
+    Number.isFinite(parsedTtl) && parsedTtl >= 0
+      ? Math.min(Math.trunc(parsedTtl), maxTtl)
+      : defaultTtl
+  const exclude = [
+    ...new Set(
+      [...defaultExcludes, ...(env.PUBLIC_HTML_CACHE_EXCLUDE ?? '').split(',')]
+        .map((path) => path.trim())
+        .filter(Boolean)
+        .map((path) => (path.length > 1 ? path.replace(/\/+$/, '') : path)),
+    ),
+  ]
+  return { version, ttl, exclude }
+}
 
 function isDocumentRequest(request: Request, url: URL) {
   const { headers } = request
@@ -44,11 +72,21 @@ function isHtml(type: string | null) {
   return type?.split(';')[0].trim().toLowerCase() === 'text/html'
 }
 
+function isExcluded(pathname: string, excludes: string[]) {
+  return excludes.some((prefix) => {
+    const clean = prefix.length > 1 ? prefix.replace(/\/+$/, '') : prefix
+    return clean === '/' || pathname === clean || pathname.startsWith(`${clean}/`)
+  })
+}
+
 function isCacheable(response: Response) {
+  const isHtmlPage =
+    response.status === 200 && isHtml(response.headers.get('content-type'))
+  const isRedirect =
+    redirectStatuses.has(response.status) && response.headers.has('location')
   return (
-    response.status === 200 &&
     response.body &&
-    isHtml(response.headers.get('content-type')) &&
+    (isHtmlPage || isRedirect) &&
     !response.headers.has('set-cookie') &&
     !response.headers.has('content-range') &&
     (response.headers.get('vary') ?? '').split(',').every((field) => {
@@ -58,25 +96,26 @@ function isCacheable(response: Response) {
   )
 }
 
+async function bypass(render: () => Promise<Response>) {
+  const rendered = await render()
+  const response = new Response(rendered.body, rendered)
+  response.headers.set(statusHeader, 'BYPASS')
+  return response
+}
+
 export async function servePublicHtml(
   request: Request,
-  version: string,
+  config: HtmlCacheConfig,
   ctx: Pick<ExecutionContext, 'waitUntil'>,
   render: () => Promise<Response>,
 ) {
   const url = new URL(request.url)
-  if (!locales.some((locale) => url.pathname === `/${locale}` || url.pathname.startsWith(`/${locale}/`)))
-    return render()
+  if (isExcluded(url.pathname, config.exclude)) return render()
 
-  if (!isDocumentRequest(request, url)) {
-    const rendered = await render()
-    const response = new Response(rendered.body, rendered)
-    response.headers.set(statusHeader, 'BYPASS')
-    return response
-  }
+  if (!isDocumentRequest(request, url) || config.ttl <= 0) return bypass(render)
 
   const scheme = request.headers.get(colorScheme)
-  url.searchParams.set('__html_version', version)
+  url.searchParams.set('__html_version', config.version)
   url.searchParams.set('__html_scheme', scheme === 'dark' || scheme === 'light' ? scheme : '')
   const key = new Request(url)
   const edgeCache = (caches as CacheStorage & { default: Cache }).default
@@ -102,8 +141,10 @@ export async function servePublicHtml(
 
   // Next marks dynamic HTML no-store. Only the explicitly public edge copy gets a TTL.
   const stored = response.clone()
-  stored.headers.set('Cache-Control', `public, max-age=${ttl}, s-maxage=${ttl}`)
-  ctx.waitUntil(edgeCache.put(key, stored).catch((error) => console.warn('HTML cache write failed', error)))
+  stored.headers.set('Cache-Control', `public, max-age=${config.ttl}, s-maxage=${config.ttl}`)
+  ctx.waitUntil(
+    edgeCache.put(key, stored).catch((error) => console.warn('HTML cache write failed', error)),
+  )
   response.headers.set(statusHeader, 'MISS')
   response.headers.set('Cache-Control', 'private, no-store')
   return response

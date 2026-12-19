@@ -26,7 +26,9 @@
     }
   ],
   "vars": {
-    "CMS_ENV": "dev"
+    "CMS_ENV": "dev",
+    "PUBLIC_HTML_CACHE_TTL": "300",
+    "PUBLIC_HTML_CACHE_EXCLUDE": ""
   },
   "env": {
     "pro": {
@@ -47,7 +49,9 @@
       ],
       "vars": {
         "CMS_ENV": "pro",
-        "MEDIA_PUBLIC_URL": "https://assets.mainsite.websoft9.com"
+        "MEDIA_PUBLIC_URL": "https://assets.mainsite.websoft9.com",
+        "PUBLIC_HTML_CACHE_TTL": "300",
+        "PUBLIC_HTML_CACHE_EXCLUDE": ""
       },
       "routes": [
         {
