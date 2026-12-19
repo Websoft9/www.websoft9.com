@@ -20,7 +20,7 @@ Browser
   - **SSG** (`dynamic = "force-static"`, e.g. `/demo-a`): marketing/content pages generated at build time and served from Workers Assets/CDN.
   - **ISR** (`revalidate = 60`, e.g. `/demo-b`): CMS/data-driven catalog pages regenerated in the background.
   - **Dynamic/SSR**: Admin, APIs, and personalized or request-dependent pages.
-- **Data and media**: Cloudflare D1 (SQLite) through `@payloadcms/db-d1-sqlite`; Cloudflare R2 through `@payloadcms/storage-r2`; media served via `/api/media/file/**`.
+- **Data and media**: Cloudflare D1 (SQLite) through `@payloadcms/db-d1-sqlite`; Cloudflare R2 through `@payloadcms/storage-r2`. Production public media is served from the R2 custom domain (`MEDIA_PUBLIC_URL`, currently `https://assets.mainsite.websoft9.com`) to keep media traffic out of the Worker; `/api/media/file/**` remains as a direct streaming R2 fallback and for local development.
 - **Deployment**: the frontend, CMS, and API deploy together as one Cloudflare Worker (`pro` via GitHub Actions `cms_deploy.yml`) with D1 migrations applied before release. Local development uses Wrangler local D1/R2 bindings (`make cms-dev`, `make cms-start`).
 - **Site boundary**: Gatsby + Contentful in `source/` and Next.js + Payload in `cms/` are independently operated sites. The Payload seed reads a historical Contentful export offline. It never writes to Gatsby or requires Gatsby at runtime.
 

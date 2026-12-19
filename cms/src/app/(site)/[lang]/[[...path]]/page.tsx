@@ -9,6 +9,11 @@ import {
   resourceDetail,
   downloads,
   services,
+  relatedForPage,
+  relatedForProduct,
+  relatedForResource,
+  relatedForService,
+  type Related,
 } from '@/data/site'
 import { ui } from '@/data/ui'
 import { Shell, views } from '../Site'
@@ -176,8 +181,20 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function Website(props: Props) {
   const r = await resolve(props),
     { lang, path } = r,
-    t = ui[lang],
-    v = await views(lang)
+    t = ui[lang]
+  let ref: Related
+  if (r.kind === 'product') ref = await relatedForProduct(lang, r.detail.product)
+  else if (r.kind === 'resource') ref = await relatedForResource(lang, r.detail.resource)
+  else if (r.kind === 'service') {
+    ref = r.request
+      ? await relatedForPage(lang, await sitePage(lang, 'demand'))
+      : await relatedForService(lang, r.service)
+  } else
+    ref = await relatedForPage(lang, 'page' in r ? r.page : undefined, {
+      allServices: r.kind === 'page' && r.path === 'services',
+      allOrganizations: r.kind === 'page' && r.path === 'partner-list',
+    })
+  const v = await views(lang, ref)
   const href = (value: string) => pathFor(lang, value)
   let main: React.ReactNode, heading: React.ReactNode
   if (r.kind === 'product') main = v.detail(r.detail.product)

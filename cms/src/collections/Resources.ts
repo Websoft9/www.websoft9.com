@@ -18,7 +18,7 @@ export const Resources: CollectionConfig = {
   fields: [
     origin(),
     link('resourceType', 'resource-types'),
-    text('routeSlug', true),
+    { name: 'routeSlug', type: 'text', localized: true, index: true },
     text('imageUrl', true),
     text('downloadUrl', true),
     many('authors', 'people'),

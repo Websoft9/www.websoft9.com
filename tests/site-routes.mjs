@@ -24,6 +24,13 @@ for (const locale of locales) {
   const image = await fetch(base + file)
   assert.equal(image.status, 200)
   assert.equal(image.headers.get('content-type'), 'image/webp')
+  assert.equal(image.headers.get('accept-ranges'), 'bytes')
+  const etag = image.headers.get('etag')
+  assert(etag)
+  assert.equal((await fetch(base + file, { headers: { 'if-none-match': etag } })).status, 304)
+  const partial = await fetch(base + file, { headers: { range: 'bytes=0-15' } })
+  assert.equal(partial.status, 206)
+  assert.equal((await partial.arrayBuffer()).byteLength, 16)
   const paths = new Set([
     ...Object.keys(pages).filter(Boolean),
     'blog',

@@ -4,7 +4,7 @@ Payload 4 (Cloudflare-native) backend for the Websoft9 website:
 
 - **Runtime**: Cloudflare Workers via `@opennextjs/cloudflare`
 - **Database**: Cloudflare D1 (`@payloadcms/db-d1-sqlite`, SQLite)
-- **Media**: Cloudflare R2 (`@payloadcms/storage-r2`)
+- **Media**: Cloudflare R2 (`@payloadcms/storage-r2`); production public URLs use the R2 custom domain from `MEDIA_PUBLIC_URL`, with `/api/media/file/**` as a direct streaming fallback
 - **Environments**: local dev (local D1/R2 via Wrangler) and production (`pro` on Cloudflare, deployed by CI)
 
 ## Local development
@@ -105,6 +105,7 @@ One-time Cloudflare setup (Worker, D1, R2 are created manually before the first 
    ```bash
    npx wrangler r2 bucket create websoft9-cms-pro-media
    ```
+   Attach the R2 custom domain (currently `https://assets.mainsite.websoft9.com`) to the bucket and set the same origin in `env.pro.vars.MEDIA_PUBLIC_URL`. Public media URLs then bypass the Worker; `/api/media/file/**` remains a direct streaming fallback for local development and legacy URLs.
 4. Add the custom domain route (`cms.websoft9.com`) in `wrangler.jsonc` under `env.pro.routes` once the DNS zone is on Cloudflare, or add the domain in the Worker's Dashboard settings.
 5. Add GitHub repository/environment secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. CI generates `PAYLOAD_SECRET` automatically on the first deploy and writes it to the Worker secret; later deploys keep the existing value.
 

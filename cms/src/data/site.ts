@@ -1,5 +1,6 @@
 import { cache } from 'react'
 import { unstable_cache } from 'next/cache'
+import { getCloudflareContext } from '@opennextjs/cloudflare'
 import { getPayload, type Where } from 'payload'
 import config from '@payload-config'
 import type { Config, Product, Resource, Menu, Section } from '@/payload-types'
@@ -8,105 +9,231 @@ import { type Locale, pages, typePath, other, localLink } from './routes'
 type Table = Exclude<keyof Config['collections'], 'users' | 'content-reviews'>
 type Row<T extends Table> = Config['collections'][T]
 const cms = cache(() => getPayload({ config }))
+
+const summaryFields = [
+  'key',
+  'title',
+  'routeSlug',
+  'summary',
+  'trademark',
+  'catalogs',
+  'topics',
+  'featured',
+  'logoAsset',
+  'keywords',
+]
+const articleFields = [
+  'slug',
+  'routeSlug',
+  'title',
+  'subTitle',
+  'description',
+  'imageUrl',
+  'downloadUrl',
+  'publishedAt',
+  'resourceType',
+  'products',
+  'topics',
+]
+const serviceFields = [
+  'key',
+  'title',
+  'summary',
+  'overview',
+  'imageUrl',
+  'offers',
+  'tasks',
+  'values',
+  'buyRemark',
+  'cases',
+  'products',
+  'seoTitle',
+  'seoDescription',
+]
+const organizationFields = ['key', 'title', 'logo', 'websiteUrl']
+const peopleFields = ['title', 'role', 'reviews']
+const featureFields = ['key', 'title', 'subtitle', 'description', 'imageUrl', 'links']
+const sectionFields = ['title', 'subtitle', 'kinds', 'mediaUrl', 'buttons', 'links', 'items']
+const catalogFields = ['key', 'title', 'parents', 'position']
+const typeFields = ['key', 'title']
+const tagFields = ['key', 'title']
+const menuFields = ['key', 'title', 'placement', 'position', 'url', 'items']
+const productDetailFields = [
+  'key',
+  'routeSlug',
+  'title',
+  'trademark',
+  'summary',
+  'overview',
+  'description',
+  'seoTitle',
+  'seoDescription',
+  'logoAsset',
+  'websiteUrl',
+  'githubUrl',
+  'license',
+  'operatingSystems',
+  'programmingLanguages',
+  'pricingModels',
+  'catalogs',
+  'topics',
+  'highlights',
+  'distribution',
+  'screenshots',
+  'faq',
+  'relatedApps',
+]
+const resourceDetailFields = [
+  'slug',
+  'routeSlug',
+  'resourceType',
+  'title',
+  'subTitle',
+  'description',
+  'content',
+  'seoTitle',
+  'seoDescription',
+  'imageUrl',
+  'downloadUrl',
+  'publishedAt',
+  'authors',
+  'customers',
+  'features',
+  'products',
+  'services',
+  'relatedResources',
+  'featureList',
+  'actions',
+]
+const pageFields = ['key', 'title', 'description', 'seoTitle', 'seoDescription', 'sections']
+const heroProductKeys = [
+  'wordpress',
+  'postgresql',
+  'docker',
+  'nextcloud',
+  'redis',
+  'gitlab',
+  'n8n',
+  'mysql',
+]
+
+// Public reads use one upstream query. `limit: 0` disables Payload pagination and the
+// extra COUNT query; callers that need only one record pass `limit: 1`.
 async function query<T extends Table>(
   collection: T,
   locale: Locale,
   where: Where = {},
   depth = 0,
-  limit = 100,
+  limit = 0,
   sort = 'id',
   fields?: string[],
 ) {
-  const result: Row<T>[] = []
   const api = await cms()
-  let page = 1
-  do {
-    const find = api.find.bind(api) as unknown as (
-      input: Record<string, unknown>,
-    ) => Promise<{ docs: Row<T>[]; nextPage?: number }>
-    const set = await find({
-      collection,
-      locale,
-      overrideAccess: false,
-      depth,
-      where,
-      sort,
-      limit,
-      page,
-      ...(fields ? { select: Object.fromEntries(fields.map((f) => [f, true])) } : {}),
-    })
-    result.push(...(set.docs as Row<T>[]))
-    if (limit === 1) break
-    page = set.nextPage ?? 0
-  } while (page)
-  return result
+  const find = api.find.bind(api) as unknown as (
+    input: Record<string, unknown>,
+  ) => Promise<{ docs: Row<T>[] }>
+  const set = await find({
+    collection,
+    locale,
+    overrideAccess: false,
+    depth,
+    where,
+    sort,
+    limit,
+    pagination: false,
+    ...(fields ? { select: Object.fromEntries(fields.map((f) => [f, true])) } : {}),
+  })
+  return set.docs as Row<T>[]
 }
 // Cache only public reads. Collection, locale, filters and projection participate in the key.
-const read = unstable_cache(query, ['site-public-v1'], { revalidate: 120 }) as typeof query
+const read = unstable_cache(query, ['site-public-v2'], { revalidate: 120 }) as typeof query
+
+const mediaBase = () => (process.env.MEDIA_PUBLIC_URL || '').replace(/\/+$/, '')
+let mediaBasePromise: Promise<string> | undefined
+async function resolveMediaBase() {
+  if (!mediaBasePromise)
+    mediaBasePromise = (async () => {
+      let base = mediaBase()
+      if (!base) {
+        try {
+          const { env } = await getCloudflareContext({ async: true })
+          base = (env as CloudflareEnv & { MEDIA_PUBLIC_URL?: string }).MEDIA_PUBLIC_URL || ''
+        } catch {}
+      }
+      return base.replace(/\/+$/, '')
+    })()
+  return mediaBasePromise
+}
+export const mediaURL = (filename: string, base = mediaBase()) => {
+  const path = encodeURIComponent(filename)
+  return base ? `${base}/${path}` : `/api/media/file/${path}`
+}
+
 export const byKey = cache(
-  async <T extends Table>(table: T, lang: Locale, key: string, depth = 0) =>
-    (await read(table, lang, { key: { equals: key } }, depth, 1))[0],
+  async <T extends Table>(table: T, lang: Locale, key: string, depth = 0, fields?: string[]) =>
+    (await read(table, lang, { key: { equals: key } }, depth, 1, 'id', fields))[0],
 )
 export const idOf = (v: number | { id: number }) => (typeof v === 'number' ? v : v?.id)
 export const obj = <T extends object>(v: T | number | null | undefined) =>
   typeof v === 'object' && v ? v : undefined
 const index = <T extends { id: number }>(docs: T[]) => new Map(docs.map((d) => [d.id, d]))
+const idsOf = <T>(values?: (number | T | null)[] | null) => [
+  ...new Set(
+    (values ?? [])
+      .map((value) => (typeof value === 'number' ? value : (value as { id?: number } | null)?.id))
+      .filter((value): value is number => typeof value === 'number'),
+  ),
+]
+async function recordsByIds<T extends Table>(
+  table: T,
+  lang: Locale,
+  ids: number[],
+  fields: string[],
+) {
+  if (!ids.length) return [] as Row<T>[]
+  return read(table, lang, { id: { in: ids } }, 0, 0, 'id', fields)
+}
+const empty = <T extends { id: number }>() => new Map<number, T>()
+
 const assets = cache(async (lang: Locale) =>
-  index(await read('assets', lang, {}, 0, 150, 'id', ['title', 'file', 'url', 'alt'])),
+  index(await read('assets', lang, {}, 0, 0, 'id', ['file', 'url'])),
 )
 export const images = cache(async (lang: Locale) => {
-  const [files, logos] = await Promise.all([
-    read('media', lang, {}, 0, 200, 'id', ['sourceUrl', 'filename']),
+  const [files, logos, base] = await Promise.all([
+    read('media', lang, {}, 0, 0, 'id', ['sourceUrl', 'filename']),
     assets(lang),
+    resolveMediaBase(),
   ])
-  const url = (file: Row<'media'>) => `/api/media/file/${encodeURIComponent(file.filename!)}`
   const byId = index(files)
-  const byUrl = new Map(files.filter((f) => f.sourceUrl).map((f) => [f.sourceUrl, url(f)]))
+  const byUrl = new Map(
+    files
+      .filter((f) => f.sourceUrl)
+      .map((f) => [f.sourceUrl, mediaURL(f.filename!, base)]),
+  )
   return {
     src: (raw?: string | null) => (raw ? (byUrl.get(raw) ?? raw) : ''),
     logo: (id?: number) => {
       const asset = logos.get(id!)
       const file = byId.get(idOf(asset?.file))
-      return file ? url(file) : asset?.url || ''
+      return file ? mediaURL(file.filename!, base) : asset?.url || ''
     },
   }
 })
-const types = cache(async (lang: Locale) => index(await read('resource-types', lang)))
+const types = cache(async (lang: Locale) =>
+  index(await read('resource-types', lang, {}, 0, 0, 'id', typeFields)),
+)
 const summaries = cache(async (lang: Locale) =>
-  read('products', lang, {}, 0, 75, '-hot', [
-    'key',
-    'title',
-    'routeSlug',
-    'summary',
-    'trademark',
-    'catalogs',
-    'topics',
-    'featured',
-    'logoAsset',
-    'keywords',
-  ]),
+  read('products', lang, {}, 0, 0, '-hot', summaryFields),
 )
 const articles = cache(async (lang: Locale) =>
-  read('resources', lang, {}, 0, 50, '-publishedAt', [
-    'slug',
-    'routeSlug',
-    'title',
-    'subTitle',
-    'description',
-    'imageUrl',
-    'downloadUrl',
-    'publishedAt',
-    'resourceType',
-    'products',
-    'topics',
-  ]),
+  read('resources', lang, {}, 0, 0, '-publishedAt', articleFields),
 )
 // D1 filters localized columns before Payload applies fallback. Filter the resolved records.
 export const downloads = cache(async (lang: Locale) =>
   (await articles(lang)).filter((article) => article.downloadUrl),
 )
 export const catalogs = cache(async (lang: Locale) => {
-  const rows = await read('catalogs', lang, {}, 0, 100, 'position')
+  const rows = await read('catalogs', lang, {}, 0, 0, 'position', catalogFields)
   const root = rows.find((c) => c.key === 'product')
   const included = new Set([root?.id])
   for (let size = 0; size !== included.size;) {
@@ -116,30 +243,46 @@ export const catalogs = cache(async (lang: Locale) => {
   }
   return rows.filter((c) => included.has(c.id) && c.id !== root?.id)
 })
-const tags = cache((lang: Locale) => read('tags', lang))
-export const services = cache((lang: Locale) => read('services', lang, {}, 0, 50, 'key'))
-export const partners = cache((lang: Locale) => read('organizations', lang, {}, 0, 50, 'key'))
-export const sections = cache(async (lang: Locale) => index(await read('sections', lang)))
+const tags = cache(async (lang: Locale) =>
+  read('tags', lang, {}, 0, 0, 'id', tagFields),
+)
+export const services = cache(async (lang: Locale) =>
+  read('services', lang, {}, 0, 0, 'key', serviceFields),
+)
+export const partners = cache(async (lang: Locale) =>
+  read('organizations', lang, {}, 0, 0, 'key', organizationFields),
+)
+export const sections = cache(async (lang: Locale) =>
+  index(await read('sections', lang, {}, 0, 0, 'id', sectionFields)),
+)
 export const sitePage = cache(async (lang: Locale, path: string) => {
   if (!Object.hasOwn(pages, path)) return
-  const [page, blocks] = await Promise.all([byKey('pages', lang, pages[path]), sections(lang)])
+  const [page, blocks] = await Promise.all([
+    read('pages', lang, { key: { equals: pages[path] } }, 0, 1, 'id', pageFields).then(
+      (rows) => rows[0],
+    ),
+    sections(lang),
+  ])
   if (!page) return
   return {
     ...page,
     blocks: (page.sections ?? []).map((s) => blocks.get(idOf(s))).filter((s): s is Section => !!s),
   }
 })
-export const productPath = (p: Product) => `apps/${encodeURIComponent(p.routeSlug || p.key)}`
-export const articlePath = (r: Resource, kind: Map<number, Row<'resource-types'>>) =>
-  `${typePath(kind.get(idOf(r.resourceType))?.key || 'resources')}/${encodeURIComponent(r.routeSlug || r.slug)}`
+export const productPath = (p: Pick<Product, 'key' | 'routeSlug'>) =>
+  `apps/${encodeURIComponent(p.routeSlug || p.key)}`
+export const articlePath = (
+  r: Pick<Resource, 'slug' | 'routeSlug' | 'resourceType'>,
+  kind: Map<number, Row<'resource-types'>>,
+) => `${typePath(kind.get(idOf(r.resourceType))?.key || 'resources')}/${encodeURIComponent(r.routeSlug || r.slug)}`
 export const related = cache(async (lang: Locale) => {
   const [products, resources, kinds, orgs, people, features, blocks, service] = await Promise.all([
     summaries(lang),
     articles(lang),
     types(lang),
     partners(lang),
-    read('people', lang),
-    read('features', lang),
+    read('people', lang, {}, 0, 0, 'id', peopleFields),
+    read('features', lang, {}, 0, 0, 'id', featureFields),
     sections(lang),
     services(lang),
   ])
@@ -155,17 +298,189 @@ export const related = cache(async (lang: Locale) => {
   }
 })
 export type Related = Awaited<ReturnType<typeof related>>
+
+async function summariesWhere(lang: Locale, where: Where) {
+  return read('products', lang, where, 0, 0, '-hot', summaryFields)
+}
+async function relatedFrom(
+  lang: Locale,
+  source: {
+    products?: number[]
+    productKeys?: string[]
+    resources?: number[]
+    organizations?: number[]
+    people?: number[]
+    features?: number[]
+    services?: number[]
+    allResources?: boolean
+    allServices?: boolean
+    allOrganizations?: boolean
+    sections?: boolean
+  },
+) {
+  const productClauses: Where[] = []
+  if (source.productKeys?.length) productClauses.push({ key: { in: source.productKeys } })
+  if (source.products?.length) productClauses.push({ id: { in: source.products } })
+  const [
+    products,
+    resources,
+    kinds,
+    organizations,
+    people,
+    features,
+    blocks,
+    service,
+  ] = await Promise.all([
+    productClauses.length
+      ? summariesWhere(lang, productClauses.length === 1 ? productClauses[0] : { or: productClauses })
+      : ([] as Row<'products'>[]),
+    source.allResources
+      ? articles(lang)
+      : recordsByIds('resources', lang, source.resources ?? [], articleFields),
+    types(lang),
+    source.allOrganizations
+      ? partners(lang)
+      : recordsByIds('organizations', lang, source.organizations ?? [], organizationFields),
+    recordsByIds('people', lang, source.people ?? [], peopleFields),
+    recordsByIds('features', lang, source.features ?? [], featureFields),
+    source.sections ? sections(lang) : Promise.resolve(empty<Row<'sections'>>()),
+    source.allServices
+      ? services(lang)
+      : recordsByIds('services', lang, source.services ?? [], serviceFields),
+  ])
+  return {
+    products: index(products),
+    resources: index(resources),
+    kinds,
+    organizations: index(organizations),
+    people: index(people),
+    features: index(features),
+    sections: blocks,
+    services: index(service),
+  } satisfies Related
+}
+
+export async function relatedForProduct(lang: Locale, product: Product) {
+  return relatedFrom(lang, {
+    products: idsOf(product.relatedApps),
+    allResources: true,
+  })
+}
+
+export async function relatedForResource(lang: Locale, resource: Resource) {
+  return relatedFrom(lang, {
+    products: idsOf(resource.products),
+    resources: idsOf(resource.relatedResources),
+    organizations: idsOf(resource.customers),
+    people: idsOf(resource.authors),
+    features: idsOf(resource.features),
+    services: idsOf(resource.services),
+  })
+}
+
+export async function relatedForService(lang: Locale, service: Config['collections']['services']) {
+  return relatedFrom(lang, {
+    products: idsOf(service.products),
+    resources: idsOf(service.cases),
+  })
+}
+
+export async function relatedForPage(
+  lang: Locale,
+  page: { blocks?: Section[] } | undefined,
+  options: { allServices?: boolean; allOrganizations?: boolean } = {},
+) {
+  const blocks = page?.blocks ?? []
+  const sectionMap = await sections(lang)
+  const seen = new Set<number>()
+  const productIds = new Set<number>()
+  const resourceIds = new Set<number>()
+  const organizationIds = new Set<number>()
+  const peopleIds = new Set<number>()
+  const featureIds = new Set<number>()
+  const serviceIds = new Set<number>()
+  function visit(section: Section) {
+    if (!section || seen.has(section.id)) return
+    seen.add(section.id)
+    for (const item of section.items ?? []) {
+      const id = idOf(item.value)
+      if (item.relationTo === 'sections') {
+        const nested = sectionMap.get(id)
+        if (nested) visit(nested)
+        continue
+      }
+      if (item.relationTo === 'products') productIds.add(id)
+      else if (item.relationTo === 'resources') resourceIds.add(id)
+      else if (item.relationTo === 'organizations') organizationIds.add(id)
+      else if (item.relationTo === 'people') peopleIds.add(id)
+      else if (item.relationTo === 'features') featureIds.add(id)
+      else if (item.relationTo === 'services') serviceIds.add(id)
+    }
+  }
+  for (const block of blocks) visit(block)
+  return relatedFrom(lang, {
+    products: [...productIds],
+    productKeys: blocks.length ? heroProductKeys : [],
+    resources: [...resourceIds],
+    organizations: [...organizationIds],
+    people: [...peopleIds],
+    features: [...featureIds],
+    services: [...serviceIds],
+    allServices: options.allServices,
+    allOrganizations: options.allOrganizations,
+    sections: blocks.length > 0,
+  })
+}
+
 export type Nav = { label: string; href: string; children: Nav[] }
 export const navigation = cache(async (lang: Locale) => {
-  const [menu, refs, cats, pageList] = await Promise.all([
-    read('menus', lang, {}, 0, 100, 'position'),
-    related(lang),
+  const [menu, cats] = await Promise.all([
+    read('menus', lang, {}, 0, 0, 'position', menuFields),
     catalogs(lang),
-    read('pages', lang),
   ])
-  const items = index(menu),
-    categories = index(cats),
+  const items = index(menu)
+  const referenced = {
+    pages: new Set<number>(),
+    features: new Set<number>(),
+    products: new Set<number>(),
+    resources: new Set<number>(),
+    services: new Set<number>(),
+    organizations: new Set<number>(),
+  }
+  for (const m of menu)
+    for (const item of m.items ?? []) {
+      const id = idOf(item.value)
+      if (item.relationTo === 'menus' || item.relationTo === 'catalogs') continue
+      const bucket = referenced[item.relationTo as keyof typeof referenced]
+      if (bucket) bucket.add(id)
+    }
+  const [pageList, featureList, productList, resourceList, serviceList, orgList, kinds] =
+    await Promise.all([
+      recordsByIds('pages', lang, [...referenced.pages], ['title', 'key']),
+      recordsByIds('features', lang, [...referenced.features], ['title', 'links']),
+      recordsByIds('products', lang, [...referenced.products], ['key', 'routeSlug', 'title']),
+      recordsByIds('resources', lang, [...referenced.resources], [
+        'slug',
+        'routeSlug',
+        'title',
+        'resourceType',
+      ]),
+      recordsByIds('services', lang, [...referenced.services], ['key', 'title']),
+      recordsByIds('organizations', lang, [...referenced.organizations], ['title', 'websiteUrl']),
+      types(lang),
+    ])
+  const categories = index(cats),
     pageMap = index(pageList)
+  const refs = {
+    products: index(productList),
+    resources: index(resourceList),
+    kinds,
+    organizations: index(orgList),
+    people: empty<Row<'people'>>(),
+    features: index(featureList),
+    sections: empty<Row<'sections'>>(),
+    services: index(serviceList),
+  } satisfies Related
   function entry(m: Menu, level = 0): Nav {
     const children: Nav[] = []
     if (level < 4)
@@ -241,16 +556,71 @@ export const productList = cache(async (lang: Locale, category: string, tag: str
   return { filtered, cats, topics, current, topic }
 })
 export const productDetail = cache(async (lang: Locale, slug: string) => {
-  const [here, there] = await Promise.all([summaries(lang), summaries(other(lang))])
+  const here = await read(
+    'products',
+    lang,
+    { or: [{ key: { equals: slug } }, { routeSlug: { equals: slug } }] },
+    0,
+    1,
+    'id',
+    ['key', 'routeSlug'],
+  )
   const id =
-    here.find((p) => p.routeSlug === slug || p.key === slug)?.id ??
-    there.find((p) => p.routeSlug === slug)?.id
+    here[0]?.id ??
+    (
+      await read(
+        'products',
+        other(lang),
+        { routeSlug: { equals: slug } },
+        0,
+        1,
+        'id',
+        ['key', 'routeSlug'],
+      )
+    )[0]?.id
   if (!id) return
-  const [product] = await read('products', lang, { id: { equals: id } }, 1, 1)
+  const [products, alternate] = await Promise.all([
+    read('products', lang, { id: { equals: id } }, 0, 1, 'id', productDetailFields),
+    read('products', other(lang), { id: { equals: id } }, 0, 1, 'id', [
+      'key',
+      'routeSlug',
+    ]),
+  ])
+  const product = products[0]
+  if (!product) return
+  const [catalogRows, topicRows, licenseRows, pricingRows, languageRows] = await Promise.all([
+    recordsByIds('catalogs', lang, idsOf(product.catalogs), ['key', 'title']),
+    recordsByIds('tags', lang, idsOf(product.topics), ['key', 'title']),
+    recordsByIds('licenses', lang, idsOf(product.license ? [product.license] : []), ['title']),
+    recordsByIds('price-models', lang, idsOf(product.pricingModels), ['title']),
+    recordsByIds(
+      'programming-languages',
+      lang,
+      idsOf(product.programmingLanguages),
+      ['title'],
+    ),
+  ])
+  const catalogMap = index(catalogRows),
+    topicMap = index(topicRows),
+    licenseMap = index(licenseRows),
+    pricingMap = index(pricingRows),
+    languageMap = index(languageRows)
+  const populated = {
+    ...product,
+    catalogs: product.catalogs?.map((v) => catalogMap.get(idOf(v)) ?? idOf(v)),
+    topics: product.topics?.map((v) => topicMap.get(idOf(v)) ?? idOf(v)),
+    license: product.license
+      ? (licenseMap.get(idOf(product.license)) ?? idOf(product.license))
+      : product.license,
+    pricingModels: product.pricingModels?.map((v) => pricingMap.get(idOf(v)) ?? idOf(v)),
+    programmingLanguages: product.programmingLanguages?.map(
+      (v) => languageMap.get(idOf(v)) ?? idOf(v),
+    ),
+  } as Product
   return {
-    product,
+    product: populated,
     path: productPath(product),
-    alternate: productPath(there.find((p) => p.id === id)!),
+    alternate: productPath(alternate[0] ?? product),
   }
 })
 export const resourceList = cache(async (lang: Locale, kind: string, q: string) => {
@@ -268,22 +638,50 @@ export const resourceList = cache(async (lang: Locale, kind: string, q: string) 
   return { kinds, filtered, current }
 })
 export const resourceDetail = cache(async (lang: Locale, slug: string) => {
-  const [here, there, kinds] = await Promise.all([
-    articles(lang),
-    articles(other(lang)),
+  const here = await read(
+    'resources',
+    lang,
+    { or: [{ slug: { equals: slug } }, { routeSlug: { equals: slug } }] },
+    0,
+    1,
+    'id',
+    ['slug', 'routeSlug'],
+  )
+  const id =
+    here[0]?.id ??
+    (
+      await read(
+        'resources',
+        other(lang),
+        { routeSlug: { equals: slug } },
+        0,
+        1,
+        'id',
+        ['slug', 'routeSlug'],
+      )
+    )[0]?.id
+  if (!id) return
+  const [resources, alternate, kinds] = await Promise.all([
+    read('resources', lang, { id: { equals: id } }, 0, 1, 'id', resourceDetailFields),
+    read('resources', other(lang), { id: { equals: id } }, 0, 1, 'id', [
+      'slug',
+      'routeSlug',
+      'resourceType',
+    ]),
     types(lang),
   ])
-  const id =
-    here.find((r) => r.slug === slug || r.routeSlug === slug)?.id ??
-    there.find((r) => r.routeSlug === slug)?.id
-  if (!id) return
-  const [resource] = await read('resources', lang, { id: { equals: id } }, 1, 1)
+  const resource = resources[0]
+  if (!resource) return
+  const authorIds = idsOf(resource.authors)
+  const authors = await recordsByIds('people', lang, authorIds, ['title'])
+  const authorMap = index(authors)
+  const populated = {
+    ...resource,
+    authors: resource.authors?.map((v) => authorMap.get(idOf(v)) ?? idOf(v)),
+  } as Resource
   return {
-    resource,
+    resource: populated,
     path: articlePath(resource, kinds),
-    alternate: articlePath(
-      there.find((r) => r.id === id)!,
-      kinds,
-    ),
+    alternate: articlePath(alternate[0] ?? resource, kinds),
   }
 })

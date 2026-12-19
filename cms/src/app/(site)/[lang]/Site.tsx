@@ -4,6 +4,7 @@ import { ui } from '@/data/ui'
 import {
   navigation,
   type Nav,
+  type Related,
   related,
   images,
   idOf,
@@ -110,8 +111,8 @@ export async function Shell({
   )
 }
 
-export async function views(lang: Locale) {
-  const [ref, files] = await Promise.all([related(lang), images(lang)])
+export async function views(lang: Locale, refInput?: Related) {
+  const [ref, files] = await Promise.all([refInput ?? related(lang), images(lang)])
   const t = ui[lang],
     url = (path: string) => pathFor(lang, path)
   const img = (raw?: string) => safeURL(files.src(raw))

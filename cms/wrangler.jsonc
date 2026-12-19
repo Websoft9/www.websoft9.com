@@ -44,10 +44,15 @@
         }
       ],
       "vars": {
-        "CMS_ENV": "pro"
-      }
-      // Add the production custom domain after the DNS zone is on Cloudflare:
-      // "routes": [{ "pattern": "cms.websoft9.com", "custom_domain": true }]
+        "CMS_ENV": "pro",
+        "MEDIA_PUBLIC_URL": "https://assets.mainsite.websoft9.com"
+      },
+      "routes": [
+        {
+          "pattern": "test.app1688.cn",
+          "custom_domain": true
+        }
+      ]
     }
   }
 }

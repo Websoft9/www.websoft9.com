@@ -17,7 +17,7 @@ export const Products: CollectionConfig = {
   },
   fields: [
     origin(),
-    text('routeSlug', true),
+    { name: 'routeSlug', type: 'text', localized: true, index: true },
     link('logoAsset', 'assets'),
     ...seo(),
     ...terms(),

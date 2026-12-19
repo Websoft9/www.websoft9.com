@@ -33,6 +33,16 @@ try {
   )
   await migrations[1].up({ db })
   await migrations[2].up({ db })
+  await migrations[3].up({ db })
+  const routeIndexes = (
+    await proxy.env.D1.prepare(
+      "SELECT name FROM sqlite_master WHERE type = 'index' AND name IN ('products_locales_route_slug_idx', 'resources_locales_route_slug_idx') ORDER BY name",
+    ).all()
+  ).results.map((row) => row.name)
+  assert.deepEqual(routeIndexes, [
+    'products_locales_route_slug_idx',
+    'resources_locales_route_slug_idx',
+  ])
   const old = await payload.findByID({ collection: 'products', id: 1, depth: 0 })
   assert.deepEqual(old.catalogs, [2])
   const tag = await payload.create({
@@ -52,6 +62,7 @@ try {
     collection: 'products',
     data: {
       key: 'demo',
+      routeSlug: 'example-en',
       title: 'Example',
       summary: 'Fallback',
       topics: [tag.id],
@@ -64,10 +75,29 @@ try {
     id: product.id,
     locale: 'zh-CN',
     data: {
+      routeSlug: 'example-zh',
       title: '示例',
       faq: [{ question: '为什么？', answer: '示例' }],
     },
   })
+  const byZhSlug = await payload.find({
+    collection: 'products',
+    locale: 'zh-CN',
+    overrideAccess: false,
+    where: { or: [{ key: { equals: 'missing' } }, { routeSlug: { equals: 'example-zh' } }] },
+    limit: 1,
+    pagination: false,
+  })
+  assert.equal(byZhSlug.docs[0]?.id, product.id)
+  const bySharedKey = await payload.find({
+    collection: 'products',
+    locale: 'zh-CN',
+    overrideAccess: false,
+    where: { or: [{ key: { equals: 'demo' } }, { routeSlug: { equals: 'missing' } }] },
+    limit: 1,
+    pagination: false,
+  })
+  assert.equal(bySharedKey.docs[0]?.id, product.id)
   const query = { collection: 'products', id: product.id, locale: 'zh-CN', depth: 1 }
   const zh = await payload.findByID(query)
   assert.equal(zh.title, '示例')
@@ -146,6 +176,7 @@ try {
     (await payload.findByID({ collection: 'resources', id: resource.id })).content,
     'Reviewed text',
   )
+  await migrations[3].down({ db })
   await migrations[2].down({ db })
   await migrations[1].down({ db })
   assert.equal(
