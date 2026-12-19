@@ -89,6 +89,7 @@ The Payload adapter in `src/data/sources/payload-products.ts` uses `getPayload({
 ## Production (`pro` via CI)
 
 Production Worker name, D1 and R2 bindings are configured in `wrangler.jsonc` under `env.pro`.
+The Worker caches anonymous, query-free HTML on `/zh-CN` and `/en-US` and their public pages for 60 seconds per Cloudflare data center. To verify it, make two `GET` requests to the same URL from the same location with `Accept: text/html` and no cookies: `X-HTML-Cache` should go from `MISS` to `HIT` on a cold cache. Query strings, authenticated requests and Next.js router requests show `BYPASS`. `next start` does not exercise the Worker cache; use the Wrangler preview for local checks.
 Deployment runs in GitHub Actions (`.github/workflows/cms_deploy.yml`) on `workflow_dispatch` or pushes to `main` under `cms/`.
 
 One-time Cloudflare setup (Worker, D1, R2 are created manually before the first CI deploy):

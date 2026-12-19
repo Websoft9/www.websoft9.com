@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "recommended": [
+    {
+      "id": "content-modeling",
+      "description": "Use when changing Payload collections, fields, relationships, localization, migrations, or Contentful-to-Payload mapping in this repo.",
+      "source": {
+        "type": "local",
+        "path": ".agents/skills/content-modeling"
+      }
+    },
+    {
+      "id": "frontend-design",
+      "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one.",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/skills.git",
+        "ref": "main",
+        "path": "skills/frontend-design"
+      }
+    },
+    {
+      "id": "design-taste-frontend",
+      "description": "Design, build or critique distinctive websites, landing pages, product pages, portfolios and working web dashboards.",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Leonxlnx/taste-skill.git",
+        "ref": "main",
+        "path": "skills/taste-skill"
+      }
+    },
+    {
+      "id": "web-design-guidelines",
+      "description": "Review UI code for Web Interface Guidelines compliance, including accessibility, UX and performance.",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/vercel-labs/agent-skills.git",
+        "ref": "main",
+        "path": "skills/web-design-guidelines"
+      }
+    },
+    {
+      "id": "vercel-react-best-practices",
+      "description": "React and Next.js performance optimization guidelines from Vercel Engineering.",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/vercel-labs/agent-skills.git",
+        "ref": "main",
+        "path": "skills/react-best-practices"
+      }
+    }
+  ],
+  "profiles": {
+    "cms": {
+      "description": "Payload CMS schema, content modeling and Contentful migration work",
+      "skills": ["content-modeling"]
+    },
+    "frontend": {
+      "description": "SaaS website design, UI review and React/Next.js performance work",
+      "skills": [
+        "frontend-design",
+        "design-taste-frontend",
+        "web-design-guidelines",
+        "vercel-react-best-practices"
+      ]
+    }
+  }
+}

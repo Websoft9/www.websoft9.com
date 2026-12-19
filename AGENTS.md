@@ -16,6 +16,7 @@ See `specs/` for business context and requirements, and `docs/` for detailed doc
 - `config/connectors/`: tracked env templates (`<name>.env`) for external apps
 - `docs/`: existing detailed documentation
 - `contentful/`: periodic Contentful backups
+- `.agents/skills.json`: recommended AI skills manifest; developers install on demand
 - `.agents/skills/`: project-specific AI skills; load the matching `SKILL.md` before the task
 
 ## Common Commands
@@ -29,6 +30,8 @@ make test                       # Run tests/
 make connector NAME=contentful  # Create .secrets/.env.contentful
 make connector NAME=all         # Create env files for all connectors
 make connectors                 # Show connector status
+make skills                     # List recommended AI skills and status
+make skills-install NAME=cms    # Install recommended skills for a profile
 ```
 
 ## Workflow

@@ -29,6 +29,16 @@ check config/connectors/github.env
 check config/connectors/cms.env
 check config/connectors/cloudflare.env
 check scripts/export-contentful.mjs
+check scripts/skills.mjs
+check tests/skills.mjs
+check .agents/README.md
+check .agents/skills.json
+if node tests/skills.mjs >/dev/null; then
+  echo "ok   tests/skills.mjs"
+else
+  echo "FAIL tests/skills.mjs"
+  fail=1
+fi
 check config/contentful/index.json
 check config/contentful/content-types/product.json
 check cms/package.json
@@ -42,6 +52,7 @@ check 'cms/src/app/(site)/[lang]/[[...path]]/page.tsx'
 check tests/site-routes.mjs
 if [ -d cms/node_modules/tsx ]; then
   (cd cms && node --import tsx ../tests/contentful-import.mjs)
+  (cd cms && node --import tsx ../tests/public-html-cache.mjs)
 fi
 check cms/wrangler.jsonc
 check cms/next.config.ts

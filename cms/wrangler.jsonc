@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "main": ".open-next/worker.js",
+  "main": "worker.ts",
+  "version_metadata": { "binding": "WORKER_VERSION" },
   "name": "websoft9-cms-dev",
   "compatibility_date": "2026-11-17",
   "compatibility_flags": [
@@ -30,6 +31,7 @@
   "env": {
     "pro": {
       "name": "mainsite",
+      "version_metadata": { "binding": "WORKER_VERSION" },
       "d1_databases": [
         {
           "binding": "D1",

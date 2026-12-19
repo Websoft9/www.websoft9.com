@@ -7,7 +7,7 @@ FORCE ?= 0
 
 .PHONY: help install develop build serve clean test connector connectors lint \
 	cms-install cms-env cms-dev cms-build cms-start cms-preview cms-lint \
-	cms-types cms-migrate cms-migrate-create contentful-export
+	cms-types cms-migrate cms-migrate-create contentful-export skills skills-install
 
 CMS_ENV := set -a && . $(CURDIR)/.secrets/.env.cms && set +a
 CMS_REQUIRED := @test -f .secrets/.env.cms || (echo "Missing .secrets/.env.cms; run: make connector NAME=cms"; exit 1)
@@ -88,6 +88,14 @@ cms-migrate-create: ## Create a new migration from schema changes
 contentful-export: ## Export Contentful models (config/) and data (data/.worker)
 	@test -f .secrets/.env.contentful || (echo "Missing .secrets/.env.contentful; run: make connector NAME=contentful"; exit 1)
 	node scripts/export-contentful.mjs
+
+##@ AI Skills
+skills: ## List recommended AI skills and installation status
+	node scripts/skills.mjs list
+
+skills-install: ## Install recommended AI skill(s): make skills-install NAME=<skill|profile|all>
+	@test -n "$(NAME)" || (echo "Usage: make skills-install NAME=<skill|profile|all> [FORCE=1]"; exit 1)
+	node scripts/skills.mjs install $(NAME) $(if $(filter 1,$(FORCE)),--force)
 
 ##@ Quality
 test: ## Run checks in tests/
