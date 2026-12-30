@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { createRequire } from 'node:module'
 import { collections, localization } from '../cms/src/collections/index.ts'
+import { globals } from '../cms/src/collections/Globals.ts'
 import { migrations } from '../cms/src/migrations/index.ts'
 
 const resolve = createRequire(new URL('../cms/package.json', import.meta.url)).resolve
@@ -13,6 +14,7 @@ const proxy = await getPlatformProxy({ persist: false, remoteBindings: false })
 try {
   const config = buildConfig({
     collections,
+    globals,
     localization,
     secret: randomUUID(),
     db: sqliteD1Adapter({ binding: proxy.env.D1, push: false }),
@@ -34,6 +36,8 @@ try {
   await migrations[1].up({ db })
   await migrations[2].up({ db })
   await migrations[3].up({ db })
+  await migrations[4].up({ db })
+  await migrations[5].up({ db })
   const routeIndexes = (
     await proxy.env.D1.prepare(
       "SELECT name FROM sqlite_master WHERE type = 'index' AND name IN ('products_locales_route_slug_idx', 'resources_locales_route_slug_idx') ORDER BY name",
@@ -135,6 +139,63 @@ try {
   assert.equal(home.sections[0].title, '欢迎')
   assert.equal(home.sections[0].buttons[0].label, '查看')
   assert.equal(home.sections[0].items[0].value.title, '示例')
+  await payload.updateGlobal({
+    slug: 'site-settings',
+    locale: 'en-US',
+    overrideAccess: true,
+    data: {
+      siteName: 'Websoft9',
+      description: 'Control panel',
+      announcement: { enabled: true, label: 'News', message: 'New release', linkLabel: 'Read' },
+    },
+  })
+  await payload.updateGlobal({
+    slug: 'site-settings',
+    locale: 'zh-CN',
+    overrideAccess: true,
+    data: {
+      description: '控制面板',
+      announcement: { label: '公告', message: '新版本发布', linkLabel: '查看' },
+    },
+  })
+  const settings = await payload.findGlobal({
+    slug: 'site-settings',
+    locale: 'zh-CN',
+    overrideAccess: false,
+  })
+  assert.equal(settings.siteName, 'Websoft9')
+  assert.equal(settings.description, '控制面板')
+  assert.equal(settings.announcement.label, '公告')
+  assert.equal(settings.announcement.message, '新版本发布')
+  assert.equal(settings.announcement.enabled, true)
+  await payload.updateGlobal({
+    slug: 'homepage',
+    locale: 'en-US',
+    overrideAccess: true,
+    data: {
+      hero: { title: 'Control panel' },
+      capabilities: [{ title: 'Deploy', description: 'Install an app' }],
+      cta: { title: 'Start', label: 'Browse apps', url: '/apps' },
+    },
+  })
+  await payload.updateGlobal({
+    slug: 'homepage',
+    locale: 'zh-CN',
+    overrideAccess: true,
+    data: {
+      hero: { title: '控制面板' },
+      capabilities: [{ title: '部署', description: '安装应用' }],
+      cta: { title: '开始', label: '浏览应用', url: '/apps' },
+    },
+  })
+  const homeGlobal = await payload.findGlobal({
+    slug: 'homepage',
+    locale: 'zh-CN',
+    overrideAccess: false,
+  })
+  assert.equal(homeGlobal.hero.title, '控制面板')
+  assert.equal(homeGlobal.capabilities[0].title, '部署')
+  assert.equal(homeGlobal.cta.label, '浏览应用')
   await assert.rejects(payload.find({ collection: 'content-reviews', overrideAccess: false }), {
     status: 403,
   })
@@ -176,6 +237,7 @@ try {
     (await payload.findByID({ collection: 'resources', id: resource.id })).content,
     'Reviewed text',
   )
+  await migrations[4].down({ db })
   await migrations[3].down({ db })
   await migrations[2].down({ db })
   await migrations[1].down({ db })

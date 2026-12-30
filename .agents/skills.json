@@ -10,6 +10,22 @@
       }
     },
     {
+      "id": "websoft9-design",
+      "description": "Build or review Websoft9 interfaces across websites, consoles and documentation using the Deckplane design system.",
+      "source": {
+        "type": "local",
+        "path": ".agents/skills/websoft9-design"
+      }
+    },
+    {
+      "id": "websoft9-marketing",
+      "description": "Compose localized Websoft9 marketing pages with reusable sections using the Deckplane design system.",
+      "source": {
+        "type": "local",
+        "path": ".agents/skills/websoft9-marketing"
+      }
+    },
+    {
       "id": "frontend-design",
       "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one.",
       "source": {
@@ -58,6 +74,8 @@
     "frontend": {
       "description": "SaaS website design, UI review and React/Next.js performance work",
       "skills": [
+        "websoft9-design",
+        "websoft9-marketing",
         "frontend-design",
         "design-taste-frontend",
         "web-design-guidelines",

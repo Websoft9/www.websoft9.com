@@ -30,6 +30,7 @@ check config/connectors/cms.env
 check config/connectors/cloudflare.env
 check scripts/export-contentful.mjs
 check scripts/skills.mjs
+check scripts/clear-opencode.mjs
 check tests/skills.mjs
 check .agents/README.md
 check .agents/skills.json
@@ -47,8 +48,14 @@ check cms/scripts/import-contentful.mjs
 check cms/scripts/govern-content.mjs
 check cms/scripts/store-media.mjs
 check cms/src/collections/Reviews.ts
+check cms/src/collections/Globals.ts
 check cms/src/data/site.ts
-check 'cms/src/app/(site)/[lang]/[[...path]]/page.tsx'
+check cms/src/data/site-copy.ts
+check cms/src/components/site/SiteShell.tsx
+check cms/src/components/site/SiteNav.tsx
+check 'cms/src/app/(site)/[lang]/page.tsx'
+check 'cms/src/app/(site)/[lang]/[...path]/page.tsx'
+check 'cms/src/app/(site)/[lang]/design.css'
 check tests/site-routes.mjs
 if [ -d cms/node_modules/tsx ]; then
   (cd cms && node --import tsx ../tests/contentful-import.mjs)
@@ -63,6 +70,17 @@ check cms/src/collections/Resources.ts
 check cms/src/collections/Directory.ts
 check cms/src/collections/Publishing.ts
 check cms/src/data/catalog.ts
+check cms/src/components/site/AppsListing.tsx
+check cms/src/components/site/ResourcesListing.tsx
+check cms/src/components/site/ProductDetail.tsx
+check cms/src/components/site/ResourceDetail.tsx
+check cms/src/components/site/ServiceDetail.tsx
+check 'cms/src/app/(site)/[lang]/apps/page.tsx'
+check 'cms/src/app/(site)/[lang]/apps/[slug]/page.tsx'
+check 'cms/src/app/(site)/[lang]/resources/page.tsx'
+check 'cms/src/app/(site)/[lang]/[type]/[slug]/page.tsx'
+check 'cms/src/app/(site)/[lang]/pricing/page.tsx'
+check 'cms/src/app/(site)/[lang]/about-us/page.tsx'
 check "cms/src/app/(frontend)/demo-a/page.tsx"
 check "cms/src/app/(frontend)/demo-b/page.tsx"
 check .github/workflows/cms_deploy.yml

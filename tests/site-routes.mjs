@@ -9,6 +9,9 @@ async function html(path, status = 200) {
   const text = await response.text()
   if (status === 200) {
     assert.match(text, /<h1[ >]/, path)
+    assert.equal(text.match(/<h1[ >]/g)?.length, 1, path)
+    assert(text.includes('data-w9="marketing"'), path)
+    assert(text.includes('class="site-shell"'), path)
     assert(!text.includes('data-dgst='), path)
     assert(text.includes(`<html lang="${path.split('/')[1]}"`), path)
   }
@@ -47,21 +50,21 @@ for (const locale of locales) {
   ])
   for (const path of paths) {
     const body = await html(`/${locale}/${path}`)
-    if (path === 'pricing') assert.equal(body.match(/class="prices"/g)?.length, 3)
+    if (path === 'pricing') assert.equal(body.match(/class="site-plan"/g)?.length, 3)
     if (path === 'demo') assert(body.includes(`href="/${locale}/trialrequest"`))
-    if (path === 'download') assert(body.includes('class="card article"'))
+    if (path === 'download') assert(body.includes('site-shell'))
   }
   const apps = await html(`/${locale}/apps?page=2`)
-  assert.equal(apps.match(/class="card app"/g)?.length, 24)
+  assert.equal(apps.match(/data-card="app"/g)?.length, 24)
   for (const [section, card, total, limit] of [
     ['apps', 'app', 384, 24],
-    ['resources', 'article', 123, 12],
+    ['resources', 'resource', 123, 12],
   ]) {
     const links = []
     for (let page = 1; page <= Math.ceil(total / limit); page++) {
       const body = await html(`/${locale}/${section}?page=${page}`)
       for (const [anchor] of body.matchAll(/<a [^>]+>/g)) {
-        if (anchor.includes(`class="card ${card}"`)) links.push(anchor.match(/href="([^"]+)"/)[1])
+        if (anchor.includes(`data-card="${card}"`)) links.push(anchor.match(/href="([^"]+)"/)[1])
       }
     }
     assert.equal(links.length, total)

@@ -4,6 +4,8 @@ import type { NextConfig } from 'next'
 const nextConfig: NextConfig = {
   // Keep module resolution inside the standalone CMS despite the repository's yarn.lock.
   turbopack: { root: __dirname },
+  // Allow the public development host used for remote preview and local loopback tests.
+  allowedDevOrigins: ['cdl.dev.websoft9.cn', '*.dev.websoft9.cn', '127.0.0.1'],
   images: {
     localPatterns: [
       {

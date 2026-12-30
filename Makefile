@@ -7,7 +7,7 @@ FORCE ?= 0
 
 .PHONY: help install develop build serve clean test connector connectors lint \
 	cms-install cms-env cms-dev cms-build cms-start cms-preview cms-lint \
-	cms-types cms-migrate cms-migrate-create contentful-export skills skills-install
+	cms-types cms-migrate cms-migrate-create contentful-export skills skills-install clear-opencode
 
 CMS_ENV := set -a && . $(CURDIR)/.secrets/.env.cms && set +a
 CMS_REQUIRED := @test -f .secrets/.env.cms || (echo "Missing .secrets/.env.cms; run: make connector NAME=cms"; exit 1)
@@ -19,7 +19,7 @@ help: ## Show available commands
 	@echo ""
 	@awk 'BEGIN {FS = ":.*?## "} \
 		/^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5); next } \
-		/^[a-zA-Z0-9_-]+:.*?## / { printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
+		/^[a-zA-Z0-9_-]+:.*?## / { printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 	@echo ""
 
 ##@ Development
@@ -156,6 +156,10 @@ connector: ## Create connector env file(s): make connector NAME=contentful|all
 	echo "Fill in the environment variables. These files are ignored by .gitignore; do not commit them."
 
 ##@ Cleanup
+clear-opencode: ## List OpenCode sessions in this workspace and delete all after confirmation
+	@command -v opencode >/dev/null || (echo "opencode CLI not found"; exit 1)
+	node scripts/clear-opencode.mjs
+
 clean: ## Remove Gatsby cache and build output
 	cd source && $(YARN) clean
 	rm -rf source/.cache source/public

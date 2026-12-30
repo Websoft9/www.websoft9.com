@@ -15,7 +15,7 @@ export function Photo({
   const [error, setError] = useState(false)
   if (!src || error)
     return (
-      <span aria-hidden className={`fallback ${className}`}>
+      <span aria-hidden className={`site-fallback ${className}`}>
         {alt.slice(0, 1) || 'W'}
       </span>
     )

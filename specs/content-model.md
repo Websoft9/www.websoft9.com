@@ -2,6 +2,24 @@
 
 The Payload collections in `cms/src/collections/` define the schema. The migration baseline is `config/contentful/content-types/`, checked against the 2026-12-12 export, Gatsby page queries, templates and `source/gatsby-node.js`.
 
+## Core principles
+
+- One business entity, one source of truth
+- Stable `key` or `slug` for business identity
+- Relationships expressed with Relationship fields
+- Content separated from presentation
+- Never store query-derived results
+- Localize only translatable fields
+- External systems accessed through the DAL
+- CMS fields named by business semantics
+
+## Page composition and editable globals
+
+- Pages are code-owned route components under `cms/src/app/(site)/[lang]/`. Page structure, section order, component relationships, layout and interaction stay in JSX; do not build new pages on CMS block composition.
+- Payload owns business facts, content assets, taxonomy, navigation and editable content. Editable site-wide and homepage copy lives in typed globals (`site-settings`, `homepage`); navigation is editable through the `menus` collection. Detailed copy for pages comes from `features`, `products`, `services`, `resources` and other domain collections; UI labels, validation and formatting stay in application dictionaries.
+- Code-owned static page intros and headings live in `cms/src/data/site-copy.ts` as bilingual fallback copy. Do not move page structure or section ordering into new CMS fields.
+- Historical `pages` and `sections` collections remain read-only import compatibility until cutover. The Contentful `page`/`blockHero` mapping stays for import audit, but new frontend code must not depend on generic page/section rendering. `features`, `assets` and `menus` remain content or navigation sources where they carry reusable meaning.
+
 ## Identity and languages
 
 - Use one document per entity. `contentfulId` holds the optional unique source `sys.id` for matching imports. Use `key` (`slug` on resources) for stable public identity. Never join by a translated label.

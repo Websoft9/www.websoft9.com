@@ -2,8 +2,8 @@ import { fromMarkdown } from 'mdast-util-from-markdown'
 import type { RootContent } from 'mdast'
 import { createElement, Fragment } from 'react'
 import { localLink, safeURL, type Locale } from '@/data/routes'
-import { Photo } from './Photo'
 import { images } from '@/data/site'
+import { Photo } from './Media'
 
 // Render the Markdown tree directly. Raw HTML in legacy submissions is never injected.
 export async function Markdown({ text, lang }: { text?: string; lang: Locale }) {
@@ -52,5 +52,5 @@ export async function Markdown({ text, lang }: { text?: string; lang: Locale }) 
         return <Fragment key={i}>{children}</Fragment>
     }
   }
-  return <div className="prose">{fromMarkdown(text).children.map(render)}</div>
+  return <div className="site-prose">{fromMarkdown(text).children.map(render)}</div>
 }

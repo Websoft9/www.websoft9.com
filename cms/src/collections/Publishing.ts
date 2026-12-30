@@ -1,4 +1,24 @@
+import type { CollectionConfig } from 'payload'
+import { anyone } from '../access'
 import { copy, entity, link, list, many, pairs, seo, text } from './fields'
+
+function legacy(...args: Parameters<typeof entity>): CollectionConfig {
+  const base = entity(...args)
+  return {
+    ...base,
+    access: {
+      read: anyone,
+      create: () => false,
+      update: () => false,
+      delete: () => false,
+    },
+    admin: {
+      ...base.admin,
+      description:
+        'Historical Contentful page composition retained read-only for import compatibility. Public pages are code-owned.',
+    },
+  }
+}
 
 export const publishing = [
   // Historical media entries point at external, sometimes locale-specific URLs.
@@ -18,7 +38,7 @@ export const publishing = [
     text('imageUrl', true),
     pairs('links', 'label', 'url'),
   ]),
-  entity('sections', 'Publishing', [
+  legacy('sections', 'Publishing', [
     list('kinds'),
     copy('subtitle'),
     text('backgroundImage', true),
@@ -41,7 +61,7 @@ export const publishing = [
       ],
     },
   ]),
-  entity('pages', 'Publishing', [
+  legacy('pages', 'Publishing', [
     copy('description'),
     many('sections', 'sections'),
     many('topics', 'tags'),

@@ -10,6 +10,7 @@ import { r2Storage } from '@payloadcms/storage-r2'
 
 import { createRemoteD1Binding } from './cloudflareD1Http'
 import { collections, localization } from './collections'
+import { globals } from './collections/Globals'
 import { Users } from './collections/Users'
 
 const filename = fileURLToPath(import.meta.url)
@@ -65,6 +66,7 @@ export default buildConfig({
     passwordHashIterations: 100000,
   },
   collections,
+  globals,
   editor: lexicalEditor(),
   localization,
   secret: process.env.PAYLOAD_SECRET || '',

@@ -50,6 +50,7 @@ const labels = {
     pricing: '定价模式',
     organization: '客户与伙伴',
     operating: '操作系统',
+    announcement: '公告',
   },
   'en-US': {
     home: 'Home',
@@ -102,6 +103,7 @@ const labels = {
     pricing: 'Pricing model',
     organization: 'Customers and partners',
     operating: 'Operating systems',
+    announcement: 'Announcement',
   },
 }
 export const ui = {

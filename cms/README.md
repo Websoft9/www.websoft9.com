@@ -27,6 +27,10 @@ make cms-types
 
 Useful local commands: `make cms-build`, `make cms-preview`, `make cms-lint`.
 
+## shadcnblocks MCP
+
+The repository-level `opencode.json` starts the shadcn MCP server with its working directory set to `cms/`. `cms/components.json` configures the `@shadcnblocks` registry, so MCP clients can search and inspect shadcnblocks items from this project. Free blocks need no credentials; pro blocks require setting `SHADCNBLOCKS_API_KEY` and adding the registry authorization header in `cms/components.json`.
+
 ## Import the historical Contentful snapshot (local D1 only)
 
 Run from `cms/` with dependencies installed and the multilingual schema already present:
@@ -45,7 +49,7 @@ Review the report before any public release. Shared fields prefer the English so
 
 ## Public site and local editorial operations
 
-`/` opens `/zh-CN`. The site has its own `/en-US` and `/zh-CN` routes, UI dictionary and layout. The two demo pages remain available separately. Run `make cms-build` and `make cms-start` from the repository root, or start the built application on loopback from `cms/` with `node --env-file=.dev.vars node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 9124`. Set `SITE_URL` to the new site's absolute origin to emit canonical and language alternates. Public DAL reads are cached by parameters for 120 seconds. Admin workflows and APIs remain uncached by the site DAL.
+`/` opens `/zh-CN`. The site has its own explicit `/en-US` and `/zh-CN` route components under `src/app/(site)/[lang]/`, UI dictionary, Deckplane theme and shared components under `src/components/site/`. Historical URL shapes redirect through the `[...path]` compatibility route; legacy Page/Section content is read-only. Payload supplies `site-settings` and `homepage` globals plus domain/content collections, while page structure and marketing composition stay in code (`src/data/site-copy.ts` provides bilingual fallback copy). The two demo pages remain available separately. Run `make cms-build` and `make cms-start` from the repository root, or start the built application on loopback from `cms/` with `node --env-file=.dev.vars node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 9124`. Set `SITE_URL` to the new site's absolute origin to emit canonical and language alternates. Public DAL reads are cached by parameters for 120 seconds. Admin workflows and APIs remain uncached by the site DAL.
 
 Apply the editorial/media migration before running these commands in `cms/`. Back up local D1 first. The seed scripts target Wrangler's local `dev` bindings and the pinned December 12 export. Keep the D1 and R2 state together.
 

@@ -24,10 +24,21 @@ Browser
 - **Data and media**: Cloudflare D1 (SQLite) through `@payloadcms/db-d1-sqlite`; Cloudflare R2 through `@payloadcms/storage-r2`. Production public media is served from the R2 custom domain (`MEDIA_PUBLIC_URL`, currently `https://assets.mainsite.websoft9.com`) to keep media traffic out of the Worker; `/api/media/file/**` remains as a direct streaming R2 fallback and for local development.
 - **Deployment**: the frontend, CMS, and API deploy together as one Cloudflare Worker (`pro` via GitHub Actions `cms_deploy.yml`) with D1 migrations applied before release. Local development uses Wrangler local D1/R2 bindings (`make cms-dev`, `make cms-start`).
 - **Site boundary**: Gatsby + Contentful in `source/` and Next.js + Payload in `cms/` are independently operated sites. The Payload seed reads a historical Contentful export offline. It never writes to Gatsby or requires Gatsby at runtime.
+- **Page ownership**: public pages are route-specific React components composed in JSX. Page structure, section order, component relationships, layout and interaction stay in code. Payload supplies business facts, content assets, taxonomy, navigation and editable globals (site settings, homepage content, SEO defaults); it is not a generic page builder.
+
+## Design system
+
+Deckplane (`https://design.websoft9.com`, release manifest `0.1.0`) is the visual source of truth for the public site.
+
+- Install and lock `@websoft9/styles`, `@websoft9/ui`, `@websoft9/components`, `@websoft9/brand` and `@fontsource-variable/inter` in `cms/`. Import Inter before `@websoft9/styles/theme.css` once in the public layout.
+- Set `data-w9="marketing"` for public marketing surfaces and `data-theme="light|dark"` at the document root. Product previews inside marketing pages keep their own `data-w9="product"` context.
+- Use semantic tokens (`--w9-color-*`, `--w9-space-*`, type and radius tokens) instead of hard-coded visual values. Use `@websoft9/ui` controls and `@websoft9/components` for product views.
+- Marketing sections are not distributed as packages. Adapt the Deckplane section guidance and reference markup into local components under `cms/src/components/`; keep page composition in route files.
+- Use the bundled `websoft9-design` and `websoft9-marketing` skills. Match installed package versions to the target `release-manifest.json` and report unverified checks.
 
 ## Tech Stack
 
-- **Target stack (Option B)**: Next.js 16 App Router (React 19), TypeScript, Payload CMS 4, Payload Local API, CSS Modules/global CSS
+- **Target stack (Option B)**: Next.js 16 App Router (React 19), TypeScript, Payload CMS 4, Payload Local API, Deckplane design system, CSS Modules/global CSS
 - **Cloudflare runtime**: Workers (OpenNext), D1, R2
 - **Legacy frontend (migrating)**: Gatsby 4 (React 17), Material UI, styled-components, `gatsby-source-contentful`, `gatsby-plugin-react-i18next`
 - **i18n**: [Multilingual content model](content-model.md) with Payload localization (`en-US` default, `zh-CN`); legacy UI text in `source/locales/{en-US,zh-CN}`
@@ -37,7 +48,8 @@ Browser
 
 - `cms/`: Option B full-stack application (Payload 4 + Next.js 16 on Cloudflare Workers)
   - `src/app/(frontend)/`: locale redirect at `/`, `/demo-a` SSG and `/demo-b` ISR
-  - `src/app/(site)/[lang]/`: public bilingual pages, navigation, search, directories and detail views; public DAL queries cached for 120 seconds by locale, filters and projection
+  - `src/app/(site)/[lang]/`: public bilingual route pages; `page.tsx` is the homepage, explicit route folders own static, list and detail pages, and `[...path]` is a redirect-only compatibility fallback for historical URL shapes; public DAL queries cached for 120 seconds by locale, filters and projection
+  - `src/components/`: local UI composition (site shell, marketing sections, domain cards and detail sections) built on Deckplane tokens and controls
   - `src/app/(payload)/`: Payload Admin, REST/GraphQL routes, and Payload layout
   - `src/collections/`: Payload collections (users, media, catalogs, products, services, resources, directory and publishing entities)
   - `src/data/`: public DAL (`site.ts`), routes (`routes.ts`), UI dictionary (`ui.ts`) and demo source adapters
@@ -70,6 +82,8 @@ Browser
 
 - Follow Option B for all new frontend/backend work: keep frontend and Payload in the same Next.js/Worker codebase unless a spec change approves otherwise
 - Keep UI decoupled from data sources through the DAL; pages and components must not query Payload/upstreams directly
+- Business facts and editable content live in the database; page structure, presentation, and interaction logic stay in code
+- Public UI follows the Deckplane design system: Inter + shared theme CSS once in the public layout, `data-w9`/`data-theme` contexts, shared tokens and controls, and local adaptations of documented marketing sections
 - Keep static marketing pages static (SSG) where possible; use ISR/SSR only where data freshness or request context requires it
 - Never write secrets into source code or commit history; use `.secrets/.env.<name>` files
 - Declare recommended AI skills in `.agents/skills.json`; keep installation opt-in via `make skills-install`

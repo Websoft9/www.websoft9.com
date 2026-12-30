@@ -222,8 +222,14 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en-US' | 'zh-CN') | ('en-US' | 'zh-CN')[];
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'site-settings': SiteSetting;
+    homepage: Homepage;
+  };
+  globalsSelect: {
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    homepage: HomepageSelect<false> | HomepageSelect<true>;
+  };
   locale: 'en-US' | 'zh-CN';
   widgets: {
     welcome: WelcomeWidget;
@@ -941,6 +947,8 @@ export interface SupportOption {
   createdAt: string;
 }
 /**
+ * Historical Contentful page composition retained read-only for import compatibility. Public pages are code-owned.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "sections".
  */
@@ -1018,6 +1026,8 @@ export interface Section {
   createdAt: string;
 }
 /**
+ * Historical Contentful page composition retained read-only for import compatibility. Public pages are code-owned.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
@@ -2076,6 +2086,160 @@ export interface PayloadLlmInstructionsSelect<T extends boolean = true> {
   updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  siteName: string;
+  tagline?: string | null;
+  description?: string | null;
+  defaultSeoTitle?: string | null;
+  defaultSeoDescription?: string | null;
+  /**
+   * Site-wide announcement bar above the header.
+   */
+  announcement?: {
+    /**
+     * Show the announcement bar.
+     */
+    enabled?: boolean | null;
+    label?: string | null;
+    message?: string | null;
+    linkLabel?: string | null;
+    linkUrl?: string | null;
+  };
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage".
+ */
+export interface Homepage {
+  id: number;
+  hero: {
+    eyebrow?: string | null;
+    title: string;
+    description?: string | null;
+    primaryLabel?: string | null;
+    primaryUrl?: string | null;
+    secondaryLabel?: string | null;
+    secondaryUrl?: string | null;
+  };
+  capabilitiesTitle?: string | null;
+  capabilitiesDescription?: string | null;
+  capabilities?:
+    | {
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  featuredTitle?: string | null;
+  featuredDescription?: string | null;
+  featuredProducts?: (number | Product)[] | null;
+  servicesTitle?: string | null;
+  servicesDescription?: string | null;
+  resourcesTitle?: string | null;
+  resourcesDescription?: string | null;
+  cta: {
+    title: string;
+    description?: string | null;
+    label?: string | null;
+    url?: string | null;
+  };
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  siteName?: T;
+  tagline?: T;
+  description?: T;
+  defaultSeoTitle?: T;
+  defaultSeoDescription?: T;
+  announcement?:
+    | T
+    | {
+        enabled?: T;
+        label?: T;
+        message?: T;
+        linkLabel?: T;
+        linkUrl?: T;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage_select".
+ */
+export interface HomepageSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+        primaryLabel?: T;
+        primaryUrl?: T;
+        secondaryLabel?: T;
+        secondaryUrl?: T;
+      };
+  capabilitiesTitle?: T;
+  capabilitiesDescription?: T;
+  capabilities?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  featuredTitle?: T;
+  featuredDescription?: T;
+  featuredProducts?: T;
+  servicesTitle?: T;
+  servicesDescription?: T;
+  resourcesTitle?: T;
+  resourcesDescription?: T;
+  cta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        label?: T;
+        url?: T;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
