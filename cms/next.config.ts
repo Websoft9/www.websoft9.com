@@ -1,7 +1,14 @@
 import { withPayload } from '@payloadcms/next/withPayload'
 import type { NextConfig } from 'next'
 
+// Draft pages use `page.draft.tsx` and are only routed in development.
+// Production builds do not register the draft extension, so these routes are
+// not emitted into the build at all.
+const pageExtensions = ['js', 'jsx', 'ts', 'tsx']
+if (process.env.NODE_ENV === 'development') pageExtensions.push('draft.tsx', 'draft.ts')
+
 const nextConfig: NextConfig = {
+  pageExtensions,
   // Keep module resolution inside the standalone CMS despite the repository's yarn.lock.
   turbopack: { root: __dirname },
   // Allow the public development host used for remote preview and local loopback tests.

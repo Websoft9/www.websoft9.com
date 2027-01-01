@@ -6,6 +6,23 @@
       "command": ["npx", "-y", "shadcn@latest", "mcp"],
       "cwd": "cms",
       "enabled": true
+    },
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      },
+      "openverse": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "mcp-openverse"
+        ],
+        "environment": {
+          "NODE_USE_ENV_PROXY": "1"
+        }
+      }
     }
   }
 }

@@ -1,14 +1,20 @@
 import { notFound, permanentRedirect } from 'next/navigation'
 import type { Metadata } from 'next'
-import { locales, other, pathFor, type Locale } from '@/data/routes'
-
-export const legacyPrefix =
-  /^(?:apps|services|resources|solutions?|blog|news|case|demand|video|app-center|pricing|features|contact-us|about-us|careers|partner-list|partner|become-partner|download|demo|ticket|invoice|trialrequest)$/
+import {
+  defaultLocale,
+  localeFromRoute,
+  other,
+  pathFor,
+  routeCode,
+  type Locale,
+} from '@/data/routes'
 
 export function resolveLocale(code: string, rest: string[] = []): Locale {
-  if (locales.includes(code as Locale)) return code as Locale
-  if (legacyPrefix.test(code))
-    permanentRedirect(pathFor('zh-CN', [code, ...rest].map(encodeURIComponent).join('/')))
+  const mapped = localeFromRoute(code)
+  if (mapped) return mapped
+  const normalized = code.toLowerCase()
+  if (normalized === 'zh-cn') permanentRedirect(pathFor('zh-CN', rest.join('/')))
+  if (normalized === 'en-us') permanentRedirect(pathFor('en-US', rest.join('/')))
   notFound()
 }
 
@@ -48,8 +54,9 @@ export function pageMetadata({
           alternates: {
             canonical,
             languages: {
-              [lang]: canonical,
-              [other(lang)]: pathFor(other(lang), alternate) + query,
+              [routeCode(lang)]: canonical,
+              [routeCode(other(lang))]: pathFor(other(lang), alternate) + query,
+              'x-default': pathFor(defaultLocale, alternate) + query,
             },
           },
         }

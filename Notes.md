@@ -6,3 +6,8 @@
 
 Websoft9 是集中管理应用与基础设施的控制面板。
 Websoft9 is a unified control panel for applications and infrastructure.
+
+
+## seo
+
+网站完成后，要做一次旧的兼容地址重定向

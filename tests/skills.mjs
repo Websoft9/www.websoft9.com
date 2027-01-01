@@ -14,6 +14,8 @@ import {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const manifest = loadManifest(root)
 assert(manifest.recommended.some((skill) => skill.id === 'content-modeling'))
+assert(manifest.recommended.some((skill) => skill.id === 'websoft9-page'))
+assert(resolveSelection(manifest, 'frontend').includes('websoft9-page'))
 assert.deepEqual(resolveSelection(manifest, 'cms'), ['content-modeling'])
 assert.deepEqual(resolveSelection(manifest, 'all'), manifest.recommended.map((skill) => skill.id))
 assert.throws(() => resolveSelection(manifest, 'missing'), /Unknown skill or profile/)

@@ -1,7 +1,25 @@
 import type { Config } from '@/payload-types'
 export type Locale = Config['locale']
-export const locales: Locale[] = ['zh-CN', 'en-US']
-export const other = (lang: Locale): Locale => (lang === 'zh-CN' ? 'en-US' : 'zh-CN')
+export const defaultLocale: Locale = 'en-US'
+export const locales: Locale[] = ['en-US', 'zh-CN']
+export const localeNames: Record<Locale, string> = {
+  'en-US': 'English',
+  'zh-CN': '简体中文',
+}
+// Public URL codes are language-family codes. Payload keeps its existing locale keys.
+export const localeRoutes: Record<Locale, string> = {
+  'en-US': 'en',
+  'zh-CN': 'zh',
+}
+export const routeLocales: Record<string, Locale> = {
+  en: 'en-US',
+  zh: 'zh-CN',
+}
+export const routeCode = (lang: Locale) => localeRoutes[lang] || lang.split('-')[0].toLowerCase()
+export const localeFromRoute = (code: string): Locale | undefined =>
+  routeLocales[code.toLowerCase()]
+export const routePrefix = (lang: Locale) => (lang === defaultLocale ? '' : `/${routeCode(lang)}`)
+export const other = (lang: Locale): Locale => (lang === defaultLocale ? 'zh-CN' : 'en-US')
 export const pages: Record<string, string> = {
   '': 'Index',
   pricing: 'Pricing',
@@ -24,7 +42,12 @@ export const pages: Record<string, string> = {
   trialrequest: 'TrialRequest',
 }
 export const typePath = (type: string) => (type === 'solution' ? 'solutions' : type)
-export const pathFor = (lang: Locale, path = '') => `/${lang}${path ? `/${path}` : ''}`
+export function pathFor(lang: Locale, path = '') {
+  const prefix = routePrefix(lang)
+  const clean = path.replace(/^\/+/, '')
+  if (!clean) return prefix || '/'
+  return prefix ? `${prefix}/${clean}` : `/${clean}`
+}
 export function safeURL(raw?: string | null) {
   const url = raw?.trim() || ''
   if (/[\\\u0000-\u001f]/.test(url)) return ''

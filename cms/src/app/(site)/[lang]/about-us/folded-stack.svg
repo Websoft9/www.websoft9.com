@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" fill="none">
+  <!-- Three open 30° folds share one centerline; the upper surface stays clear. -->
+  <g stroke="#90b4ff" stroke-opacity=".25" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 76V44h32M564 44h32v32M596 384v32h-32M76 416H44v-32" />
+    <path d="M320 26V436M84 200h492M84 264h492M84 328h492" stroke-dasharray="4 7" />
+    <path d="M44 112h9m-9 24h5m-5 24h9m-9 24h5m-5 24h9m-9 24h5m-5 24h9" />
+  </g>
+  <g stroke="#90b4ff" stroke-width="1.4" stroke-linecap="round">
+    <path d="M94 114h14m-7-7v14M534 114h14m-7-7v14" />
+    <circle cx="552" cy="360" r="4" />
+    <path d="M552 360h30m-14 0v22h22" stroke-dasharray="3 5" />
+  </g>
+
+  <!-- Infrastructure: lower fold with resource nodes. -->
+  <g stroke-linejoin="round" stroke-width="2.4">
+    <path d="M116 294L320 412L524 294V328L320 446L116 328Z" fill="#1d3177" stroke="#6290ff" />
+    <path d="M320 412L524 294V328L320 446Z" fill="#141e49" stroke="#6290ff" />
+    <path d="M190 347L204 354L190 361L176 354Z" fill="#203fc4" stroke="#90b4ff" stroke-width="1.4" />
+    <path d="M450 347L464 354L450 361L436 354Z" fill="#203fc4" stroke="#90b4ff" stroke-width="1.4" />
+    <path d="M320 422L332 428L320 434L308 428Z" fill="#90b4ff" stroke="#dbe8ff" stroke-width="1.2" />
+  </g>
+
+  <!-- Runtime: middle fold with recessed signal detail. -->
+  <g stroke-linejoin="round" stroke-width="2.4">
+    <path d="M116 230L320 348L524 230V264L320 382L116 264Z" fill="#294fe4" stroke="#90b4ff" />
+    <path d="M320 348L524 230V264L320 382Z" fill="#203fc4" stroke="#90b4ff" />
+    <path d="M168 277L210 301M222 308L252 325M388 326L430 301M338 354L370 336" stroke="#b9d0ff" stroke-width="3.2" stroke-linecap="round" />
+  </g>
+
+  <!-- Application: one clear surface with a confirmation mark. -->
+  <g stroke-linejoin="round" stroke-width="2.4">
+    <path d="M116 166L320 284L524 166V200L320 318L116 200Z" fill="#dbe8ff" stroke="#dbe8ff" />
+    <path d="M320 284L524 166V200L320 318Z" fill="#90b4ff" stroke="#dbe8ff" />
+    <path d="M300 296L320 308L352 278" stroke="#294fe4" stroke-width="5.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Shared axis anchors. -->
+  <path d="M176 363V424M464 363V424" stroke="#90b4ff" stroke-width="2.5" stroke-dasharray="4 7" stroke-linecap="round" />
+  <g fill="#141e49" stroke="#dbe8ff" stroke-width="3">
+    <circle cx="176" cy="434" r="10" />
+    <circle cx="464" cy="434" r="10" />
+  </g>
+</svg>

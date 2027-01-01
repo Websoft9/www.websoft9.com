@@ -1,7 +1,6 @@
-import type { Metadata } from 'next'
 import { Button } from '@websoft9/ui'
 import { SiteShell } from '@/components/site/SiteShell'
-import { resolveLocale } from '@/components/site/route-utils'
+import { pageMetadata, resolveLocale } from '@/components/site/route-utils'
 import { Photo } from '@/components/site/Media'
 import { articlePath, homepage, idOf, images, productPath, siteSettings } from '@/data/site'
 import { localLink, other, pathFor, safeURL } from '@/data/routes'
@@ -14,27 +13,15 @@ async function resolve(props: Props) {
   return resolveLocale(code)
 }
 
-export async function generateMetadata(props: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props) {
   const lang = await resolve(props)
   const [content, settings] = await Promise.all([homepage(lang), siteSettings(lang)])
-  const origin = process.env.SITE_URL
-  const canonical = pathFor(lang)
-  return {
-    title: `${settings.defaultSeoTitle || content.hero.title} | Websoft9`,
-    description: (settings.defaultSeoDescription || content.hero.description).slice(0, 165),
-    ...(origin
-      ? {
-          metadataBase: new URL(origin),
-          alternates: {
-            canonical,
-            languages: {
-              [lang]: canonical,
-              [other(lang)]: pathFor(other(lang)),
-            },
-          },
-        }
-      : {}),
-  }
+  return pageMetadata({
+    lang,
+    path: '',
+    title: settings.defaultSeoTitle || content.hero.title,
+    description: settings.defaultSeoDescription || content.hero.description,
+  })
 }
 
 export default async function HomePage(props: Props) {

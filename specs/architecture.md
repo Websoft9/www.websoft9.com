@@ -41,7 +41,7 @@ Deckplane (`https://design.websoft9.com`, release manifest `0.1.0`) is the visua
 - **Target stack (Option B)**: Next.js 16 App Router (React 19), TypeScript, Payload CMS 4, Payload Local API, Deckplane design system, CSS Modules/global CSS
 - **Cloudflare runtime**: Workers (OpenNext), D1, R2
 - **Legacy frontend (migrating)**: Gatsby 4 (React 17), Material UI, styled-components, `gatsby-source-contentful`, `gatsby-plugin-react-i18next`
-- **i18n**: [Multilingual content model](content-model.md) with Payload localization (`en-US` default, `zh-CN`); legacy UI text in `source/locales/{en-US,zh-CN}`
+- **i18n**: [Multilingual content model](content-model.md) with Payload localization (`en-US` default, `zh-CN`). Public URLs use language-family codes: default English is unprefixed (`/`, `/apps`), Chinese is `/zh/...`, and future languages use `/<code>/...` such as `/fr`. The root `/` may select `/zh` from Cloudflare visitor country for Chinese-speaking regions and otherwise serves English; deep links keep the default unprefixed English URL. Internal route files map short codes to Payload locale keys; legacy `/en-US`/`/zh-CN` URLs redirect. Legacy UI text remains in `source/locales/{en-US,zh-CN}`
 - **Deployment**: GitHub Actions for Cloudflare Workers (`cms_deploy.yml`); legacy Gatsby static builds remain deployable via existing Pages workflows until cutover
 
 ## Layout

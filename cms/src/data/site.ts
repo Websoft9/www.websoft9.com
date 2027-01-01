@@ -35,6 +35,7 @@ const articleFields = [
   'resourceType',
   'products',
   'topics',
+  'customers',
 ]
 const serviceFields = [
   'key',
@@ -51,7 +52,7 @@ const serviceFields = [
   'seoTitle',
   'seoDescription',
 ]
-const organizationFields = ['key', 'title', 'logo', 'websiteUrl']
+const organizationFields = ['key', 'title', 'logo', 'description', 'websiteUrl']
 const peopleFields = ['title', 'role', 'reviews']
 const featureFields = ['key', 'title', 'subtitle', 'description', 'imageUrl', 'links']
 const catalogFields = ['key', 'title', 'parents', 'position']
@@ -388,6 +389,23 @@ export const featuresByKeys = cache(async (lang: Locale, keys: string[]) => {
 export const partners = cache(async (lang: Locale) =>
   read('organizations', lang, {}, 0, 0, 'key', organizationFields),
 )
+export const customerStories = cache(async (lang: Locale) => {
+  const [kinds, rows] = await Promise.all([types(lang), articles(lang)])
+  const kind = [...kinds.values()].find((item) => item.key === 'case')
+  return {
+    kinds,
+    kind,
+    stories: kind ? rows.filter((row) => idOf(row.resourceType) === kind.id) : [],
+  }
+})
+export const customerOrganizations = cache(async (lang: Locale) => {
+  const [rows, organizations] = await Promise.all([
+    read('resources', lang, {}, 0, 0, 'id', ['customers']),
+    partners(lang),
+  ])
+  const ids = new Set(rows.flatMap((row) => idsOf(row.customers)))
+  return organizations.filter((organization) => ids.has(organization.id))
+})
 export const productPath = (p: Pick<Product, 'key' | 'routeSlug'>) =>
   `apps/${encodeURIComponent(p.routeSlug || p.key)}`
 export const articlePath = (
@@ -482,7 +500,140 @@ export async function relatedForService(lang: Locale, service: Config['collectio
   })
 }
 
-export type Nav = { label: string; href: string; children: Nav[] }
+export type NavCard = {
+  eyebrow: string
+  title: string
+  description?: string
+  href: string
+  image?: string
+  meta?: string
+}
+export type Nav = { label: string; href: string; children: Nav[]; card?: NavCard }
+type NavGroup = { label: string; items: { label: string; href: string }[] }
+const resourceMenuGroups: Record<Locale, NavGroup[]> = {
+  'en-US': [
+    {
+      label: 'About US',
+      items: [
+        { label: 'Company', href: '/about-us' },
+        { label: 'Customers', href: '/customers' },
+        { label: 'Success stories', href: '/case' },
+        { label: 'Awards', href: '/awards' },
+        { label: 'Certificates', href: '/certificates' },
+        { label: 'Events', href: '/events' },
+        { label: 'Brand', href: 'https://design.websoft9.com/' },
+        { label: 'Gift shop', href: '/shop' },
+        { label: 'Vacancies', href: '/careers' },
+        { label: 'Contacts', href: '/contact-us' },
+      ],
+    },
+    {
+      label: 'Support',
+      items: [
+        { label: 'Help Center', href: 'https://support.websoft9.com/en/docs/helpdesk' },
+        { label: 'Documentation', href: 'https://support.websoft9.com/en/docs/' },
+        { label: 'Education', href: '/education' },
+        ...(process.env.NODE_ENV === 'development'
+          ? [{ label: 'Customer success', href: '/customer-success' }]
+          : []),
+        { label: 'Webinars', href: '/webinars' },
+        { label: 'White papers', href: '/whitepapers' },
+      ],
+    },
+    {
+      label: 'Community',
+      items: [
+        { label: 'Forum', href: 'https://community.websoft9.com/' },
+        { label: 'Blog', href: '/blog' },
+        { label: 'Open source', href: 'https://github.com/Websoft9' },
+        { label: 'Chatroom', href: 'https://community.websoft9.com/' },
+      ],
+    },
+  ],
+  'zh-CN': [
+    {
+      label: '关于我们',
+      items: [
+        { label: '公司', href: '/about-us' },
+        { label: '客户', href: '/customers' },
+        { label: '客户故事', href: '/case' },
+        { label: '荣誉奖项', href: '/awards' },
+        { label: '资质证书', href: '/certificates' },
+        { label: '活动', href: '/events' },
+        { label: '品牌', href: 'https://design.websoft9.com/' },
+        { label: '周边商城', href: '/shop' },
+        { label: '招聘', href: '/careers' },
+        { label: '联系我们', href: '/contact-us' },
+      ],
+    },
+    {
+      label: '支持',
+      items: [
+        { label: '帮助中心', href: 'https://support.websoft9.com/docs/helpdesk' },
+        { label: '文档', href: 'https://support.websoft9.com/docs/' },
+        { label: '学院', href: '/education' },
+        ...(process.env.NODE_ENV === 'development'
+          ? [{ label: '客户成功', href: '/customer-success' }]
+          : []),
+        { label: '网络研讨会', href: '/webinars' },
+        { label: '白皮书', href: '/whitepapers' },
+      ],
+    },
+    {
+      label: '社区',
+      items: [
+        { label: '论坛', href: 'https://community.websoft9.com/' },
+        { label: '博客', href: '/blog' },
+        { label: '开源', href: 'https://github.com/Websoft9' },
+        { label: '聊天室', href: 'https://community.websoft9.com/' },
+      ],
+    },
+  ],
+}
+const solutionsMenuGroups: Record<Locale, NavGroup[]> = {
+  'en-US': [
+    {
+      label: 'General',
+      items: [
+        { label: 'Content marketing', href: '/solutions/martech' },
+        { label: 'Customer management', href: '/solutions/digital-transformation' },
+        { label: 'Knowledge collaboration', href: '/solutions/open-knowledge-base' },
+        { label: 'Metadata platform', href: '/solutions/ecm' },
+        { label: 'E-commerce', href: '/solutions/ecommerce' },
+      ],
+    },
+    {
+      label: 'Industries',
+      items: [
+        { label: 'Education & research', href: '/solutions/higher-education' },
+        { label: 'Manufacturing', href: '/solutions/digital-supply-chain' },
+        { label: 'Consulting & think tanks', href: '/solutions/open-knowledge-base' },
+        { label: 'Enterprise services', href: '/solutions/digital-transformation' },
+      ],
+    },
+  ],
+  'zh-CN': [
+    {
+      label: '通用',
+      items: [
+        { label: '内容营销', href: '/solutions/martech' },
+        { label: '客户管理', href: '/solutions/digital-transformation' },
+        { label: '知识协作', href: '/solutions/open-knowledge-base' },
+        { label: '元数据平台', href: '/solutions/ecm' },
+        { label: '电子商务', href: '/solutions/ecommerce' },
+      ],
+    },
+    {
+      label: '行业',
+      items: [
+        { label: '教育研究', href: '/solutions/higher-education' },
+        { label: '制造', href: '/solutions/digital-supply-chain' },
+        { label: '咨询智库', href: '/solutions/open-knowledge-base' },
+        { label: '企业服务', href: '/solutions/digital-transformation' },
+      ],
+    },
+  ],
+}
 export const navigation = cache(async (lang: Locale) => {
   const [menu, cats] = await Promise.all([
     read('menus', lang, {}, 0, 0, 'position', menuFields),
@@ -504,7 +655,7 @@ export const navigation = cache(async (lang: Locale) => {
       const bucket = referenced[item.relationTo as keyof typeof referenced]
       if (bucket) bucket.add(id)
     }
-  const [pageList, featureList, productList, resourceList, serviceList, orgList, kinds] =
+  const [pageList, featureList, productList, resourceRefs, serviceList, orgList, kinds] =
     await Promise.all([
       recordsByIds('pages', lang, [...referenced.pages], ['title', 'key']),
       recordsByIds('features', lang, [...referenced.features], ['title', 'links']),
@@ -523,7 +674,7 @@ export const navigation = cache(async (lang: Locale) => {
     pageMap = index(pageList)
   const refs = {
     products: index(productList),
-    resources: index(resourceList),
+    resources: index(resourceRefs),
     kinds,
     organizations: index(orgList),
     people: empty<Row<'people'>>(),
@@ -568,8 +719,128 @@ export const navigation = cache(async (lang: Locale) => {
   }
   const group = (name: Menu['placement']) =>
     menu.filter((m) => m.placement === name).map((m) => entry(m))
+  const barePath = (href: string) =>
+    href
+      .replace(/^https?:\/\/[^/]+/i, '')
+      .replace(/^\/(?:zh-CN|en-US|zh|en)(?=\/|$)/, '')
+      .replace(/\/+$/, '') || '/'
+  const pathsIn = (item: Nav): Set<string> => {
+    const paths = new Set<string>()
+    const visit = (node: Nav) => {
+      if (node.href) paths.add(barePath(node.href))
+      node.children.forEach(visit)
+    }
+    visit(item)
+    return paths
+  }
+  const pageCard = (key: string, href: string, title?: string): NavCard => {
+    const page = siteCopy[lang].pages[key as keyof (typeof siteCopy)['en-US']['pages']]
+    return {
+      eyebrow: page.kicker,
+      title: title || page.title,
+      description: page.description,
+      href: localLink(lang, href),
+    }
+  }
+  const plainText = (value?: string | null) =>
+    (value || '')
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/[*_`#>~]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+  const main = group('MainMenu')
+  const menuPaths = main.map(pathsIn)
+  let featuredResourceCard: NavCard | undefined
+  if (menuPaths.some((paths) => paths.has('/resources'))) {
+    const [resourceData, files] = await Promise.all([
+      resourceList(lang, 'resources', ''),
+      images(lang),
+    ])
+    const latest = resourceData?.filtered.find((resource) => resource.imageUrl)
+    if (latest && resourceData) {
+      const kind = resourceData.kinds.get(idOf(latest.resourceType))
+      featuredResourceCard = {
+        eyebrow: kind?.title || siteCopy[lang].pages.resources.kicker,
+        title: latest.title,
+        description: plainText(latest.subTitle || latest.description) || siteCopy[lang].pages.resources.description,
+        href: localLink(lang, `/${articlePath(latest, resourceData.kinds)}`),
+        image: files.src(latest.imageUrl),
+        meta: latest.publishedAt
+          ? new Date(latest.publishedAt).toLocaleDateString(lang, {
+              day: 'numeric',
+              month: 'short',
+              timeZone: 'UTC',
+              year: 'numeric',
+            })
+          : undefined,
+      }
+    }
+  }
+  main.forEach((item, index) => {
+    const paths = menuPaths[index]
+    const cardTitle = item.children.find((child) => !child.children.length && child.label)?.label
+    if (paths.has('/resources'))
+      item.card = featuredResourceCard ?? pageCard('resources', '/resources', cardTitle)
+    else if (paths.has('/apps')) item.card = pageCard('apps', '/apps', cardTitle)
+    else if (paths.has('/partner'))
+      item.card = pageCard('partner', '/become-partner', cardTitle)
+  })
+  const resourceIndex = menuPaths.findIndex((paths) => paths.has('/resources'))
+  if (resourceIndex >= 0)
+    main[resourceIndex].children = resourceMenuGroups[lang].map((group) => ({
+      label: group.label,
+      href: '',
+      children: group.items.map((item): Nav => ({
+        label: item.label,
+        href: localLink(lang, item.href),
+        children: [],
+      })),
+    }))
+  const groupNav = (groups: NavGroup[]): Nav[] =>
+    groups.map((group) => ({
+      label: group.label,
+      href: '',
+      children: group.items.map((item): Nav => ({
+        label: item.label,
+        href: localLink(lang, item.href),
+        children: [],
+      })),
+    }))
+  const copy = lang === 'zh-CN'
+    ? {
+        apps: '应用中心',
+        solutions: '解决方案',
+        solutionsCardTitle: '按场景与行业查找解决方案',
+        solutionsCardDescription: '浏览通用业务场景与行业实践，了解 Websoft9 如何落地。',
+      }
+    : {
+        apps: 'Applications',
+        solutions: 'Solutions',
+        solutionsCardTitle: 'Find solutions by scenario and industry',
+        solutionsCardDescription:
+          'Explore cross-industry scenarios and industry practices to see how Websoft9 applies.',
+      }
+  const solutionsItem: Nav = {
+    label: copy.solutions,
+    href: localLink(lang, '/solutions'),
+    children: groupNav(solutionsMenuGroups[lang]),
+    card: {
+      eyebrow: copy.solutions,
+      title: copy.solutionsCardTitle,
+      description: copy.solutionsCardDescription,
+      href: localLink(lang, '/solutions'),
+    },
+  }
+  const productsIndex = menuPaths.findIndex(
+    (paths) => paths.has('/features') && paths.has('/apps') && paths.has('/solutions'),
+  )
+  main.splice(productsIndex >= 0 ? productsIndex + 1 : 0, 0, {
+    label: copy.apps,
+    href: localLink(lang, '/apps'),
+    children: [],
+  }, solutionsItem)
   return {
-    main: group('MainMenu'),
+    main,
     right: group('RightMenu').flatMap((m) => m.children),
     bottom: group('BottomMenu').flatMap((m) => m.children),
     legal: group('FooterMenu').flatMap((m) => m.children),

@@ -105,10 +105,155 @@ export type AnnouncementCopy = {
   linkUrl: string
 }
 
+export type CustomersCopy = {
+  kicker: string
+  title: string
+  description: string
+  action: Link
+  secondary: Link
+  heroPanelLabel: string
+  statsTitle: string
+  logosTitle: string
+  logosDescription: string
+  storiesTitle: string
+  storiesDescription: string
+  featuredBadge: string
+  readStory: string
+  directoryTitle: string
+  directoryDescription: string
+  website: string
+  ctaTitle: string
+  ctaDescription: string
+  ctaPrimary: Link
+  ctaSecondary: Link
+}
+
+export type AwardsCopy = {
+  kicker: string
+  title: string
+  description: string
+  action: Link
+  secondary: Link
+  featuredLabel: string
+  awardsTitle: string
+  awardsDescription: string
+  awardBadge: string
+  qualificationsTitle: string
+  qualificationsDescription: string
+  qualificationBadge: string
+  ctaTitle: string
+  ctaDescription: string
+  ctaPrimary: Link
+  ctaSecondary: Link
+}
+
+export type CertificatesCopy = {
+  kicker: string
+  title: string
+  description: string
+  action: Link
+  secondary: Link
+  featuredLabel: string
+  listTitle: string
+  listDescription: string
+  openImage: string
+  featuresLink: string
+  ctaTitle: string
+  ctaDescription: string
+  ctaPrimary: Link
+  ctaSecondary: Link
+}
+
+export type SuccessStoriesCopy = {
+  kicker: string
+  title: string
+  description: string
+  listTitle: string
+  listDescription: string
+  readStory: string
+  empty: string
+  ctaTitle: string
+  ctaDescription: string
+  ctaPrimary: Link
+  ctaSecondary: Link
+}
+
+export type EventsCopy = {
+  kicker: string
+  title: string
+  description: string
+  browseSchedule: string
+  scheduleTitle: string
+  emptyTitle: string
+  emptyDescription: string
+  archiveTitle: string
+  readRecap: string
+  recap: {
+    year: string
+    title: string
+    description: string
+  }
+}
+
+export type AboutCopy = {
+  seoTitle: string
+  kicker: string
+  mission: string
+  description: string
+  storyLink: string
+  belief: {
+    kicker: string
+    title: string
+    paragraphs: string[]
+    figureLabel: string
+    people: string
+    ai: string
+    environment: string
+    environmentItems: string[]
+    outcome: string
+  }
+  story: {
+    kicker: string
+    title: string
+    paragraphs: string[]
+    question: string
+  }
+  officeAlt: string
+  journey: {
+    kicker: string
+    title: string
+    items: { period: string; title: string; body: string }[]
+    link: string
+  }
+  recognition: {
+    kicker: string
+    title: string
+    allLink: string
+    openImage: string
+  }
+  culture: {
+    kicker: string
+    title: string
+    intro: string
+    principles: { title: string; body: string }[]
+    link: string
+  }
+  contact: {
+    title: string
+    body: string
+  }
+}
+
 export type SiteCopy = {
   description: string
   fallbackHeroTitle: string
+  about: AboutCopy
   announcement: AnnouncementCopy
+  customers: CustomersCopy
+  awards: AwardsCopy
+  certificates: CertificatesCopy
+  successStories: SuccessStoriesCopy
+  events: EventsCopy
   home: HomeCopy
   pages: Record<PageKey, PageText>
   pricingPlans: PricingPlan[]
@@ -146,6 +291,187 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       message: '通过控制台、API、MCP 或 AI 助手执行可重复的部署与运维操作。',
       linkLabel: '查看功能',
       linkUrl: '/features',
+    },
+    customers: {
+      kicker: '客户案例',
+      title: '与客户一起，把应用和基础设施管好',
+      description:
+        '从初创企业到全球 500 强，Websoft9 帮助不同规模的团队部署、连接并持续管理他们的应用与服务器。',
+      action: { label: '查看客户故事', url: '#stories' },
+      secondary: { label: '联系 Websoft9', url: '/contact-us' },
+      heroPanelLabel: '部分客户与组织',
+      statsTitle: '用服务赢得信任',
+      logosTitle: '客户的共同选择',
+      logosDescription: '我们的客户覆盖制造、科技、教育、金融、医疗与公共服务等领域。',
+      storiesTitle: '客户故事',
+      storiesDescription: '看看团队如何用 Websoft9 解决部署、迁移与日常运维问题。',
+      featuredBadge: '精选案例',
+      readStory: '阅读案例',
+      directoryTitle: '客户与组织',
+      directoryDescription: '部分使用 Websoft9 产品与服务的客户和组织。',
+      website: '访问网站',
+      ctaTitle: '也来分享你的故事',
+      ctaDescription:
+        '告诉我们你在运行哪些应用、遇到什么问题，我们看看 Websoft9 能帮上什么忙。',
+      ctaPrimary: { label: '提交服务需求', url: '/demand' },
+      ctaSecondary: { label: '浏览应用', url: '/apps' },
+    },
+    awards: {
+      kicker: '荣誉与认可',
+      title: '来自云平台与行业的认可',
+      description:
+        'Websoft9 与全球主流云平台保持长期合作，产品与服务获得来自云平台和客户的认可。',
+      action: { label: '查看全部奖项', url: '#awards' },
+      secondary: { label: '了解合作伙伴计划', url: '/partner' },
+      featuredLabel: '精选荣誉',
+      awardsTitle: '奖项与荣誉',
+      awardsDescription: '来自云平台和行业活动的认可，见证了 Websoft9 在云原生应用交付领域的持续投入。',
+      awardBadge: '奖项',
+      qualificationsTitle: '资质证书',
+      qualificationsDescription: '软件著作权与专利证书。',
+      qualificationBadge: '资质',
+      ctaTitle: '与 Websoft9 一起服务更多客户',
+      ctaDescription: '了解合作伙伴计划，或与我们聊聊你的应用与基础设施环境。',
+      ctaPrimary: { label: '成为合作伙伴', url: '/partner' },
+      ctaSecondary: { label: '联系我们', url: '/contact-us' },
+    },
+    certificates: {
+      kicker: '资质证书',
+      title: '软件著作权与专利证书',
+      description: 'Websoft9 持续投入产品研发，并取得软件著作权与专利证书。',
+      action: { label: '查看证书', url: '#certificates' },
+      secondary: { label: '了解 Websoft9', url: '/about-us' },
+      featuredLabel: '企业资质',
+      listTitle: '证书与资质',
+      listDescription: '以下证书图片可点击查看原图。',
+      openImage: '查看大图',
+      featuresLink: '查看产品功能',
+      ctaTitle: '需要了解资质或合规信息？',
+      ctaDescription: '联系我们获取更多关于产品、服务与企业资质的信息。',
+      ctaPrimary: { label: '联系我们', url: '/contact-us' },
+      ctaSecondary: { label: '查看荣誉奖项', url: '/awards' },
+    },
+    successStories: {
+      kicker: '客户故事',
+      title: '看看客户如何用 Websoft9 管理应用与基础设施',
+      description:
+        '从内容营销平台到双语学校网站，了解不同团队如何部署、迁移并持续维护他们的应用。',
+      listTitle: '全部客户故事',
+      listDescription: '来自不同行业与场景的真实实践。',
+      readStory: '阅读案例',
+      empty: '暂无客户故事',
+      ctaTitle: '也来分享你的故事',
+      ctaDescription:
+        '告诉我们你在运行哪些应用、遇到什么问题，我们看看 Websoft9 能帮上什么忙。',
+      ctaPrimary: { label: '联系 Websoft9', url: '/contact-us' },
+      ctaSecondary: { label: '查看客户与组织', url: '/customers' },
+    },
+    events: {
+      kicker: '活动与交流',
+      title: 'Websoft9 活动',
+      description: '查看 Websoft9 近期活动安排，回顾往期活动。',
+      browseSchedule: '查看活动日程',
+      scheduleTitle: '近期活动',
+      emptyTitle: '暂无已公布的活动安排',
+      emptyDescription: '新的活动日程确认后将在此公布。',
+      archiveTitle: '往期回顾',
+      readRecap: '阅读活动报道',
+      recap: {
+        year: '2017',
+        title: '阿里云云栖大会 · 深圳站',
+        description: 'Websoft9 在云栖大会深圳站获得阿里云市场新锐奖。',
+      },
+    },
+    about: {
+      seoTitle: '关于我们：使命与发展历程',
+      kicker: '关于 Websoft9',
+      mission: '让业务在 AI 与人的协作中流畅运行',
+      description:
+        '我们为 AI 和人构建统一的应用与基础设施环境，让应用、资源与工作流程彼此连接，让每一项业务都能顺畅地开展。',
+      storyLink: '我们的故事',
+      belief: {
+        kicker: '我们的理念',
+        title: 'AI 和人，需要在\n同一个环境里工作',
+        paragraphs: [
+          '一项业务的背后，往往有许多应用、服务器、数据和工作流程。它们分散在不同的系统中，人们需要在这些系统之间切换、传递信息、协调工作。',
+          '当 AI 也参与其中时，我们需要重新思考这些系统应该如何连接。',
+          '我们相信，AI 和人应该能够在同一个环境中理解业务、使用资源、协同完成工作。',
+        ],
+        figureLabel: 'AI 和人共享统一环境，共同支撑业务运行的概念示意',
+        people: '人',
+        ai: 'AI',
+        environment: '统一环境',
+        environmentItems: ['应用', '工作流程', '基础设施'],
+        outcome: '业务持续运行',
+      },
+      story: {
+        kicker: '我们的故事',
+        title: '一切，从帮助客户\n用好软件开始',
+        paragraphs: [
+          '创立 Websoft9 之前，我们的团队已经在企业管理软件行业工作了十多年。',
+          '在与客户一起工作的过程中，我们发现，选好一款软件只是开始。准备运行环境、安装配置、维护更新，以及让它与其他系统协同工作，往往需要投入更多的时间和精力。',
+          '2016 年，我们成立了微聚云，从开源软件的安装与交付开始，希望让更多人能够轻松地使用软件。随着服务的深入，我们越来越关注一个更长远的问题：',
+        ],
+        question: '如何让支撑业务的软件持续、稳定地运行下去？',
+      },
+      officeAlt: '微聚云办公室的入口与公司标志',
+      journey: {
+        kicker: '我们的发展历程',
+        title: '从应用镜像到统一环境',
+        items: [
+          {
+            period: '2016',
+            title: '从软件安装开始',
+            body: '我们从开源软件的安装与配置做起，帮助客户准备运行环境，解决软件使用过程中遇到的技术问题。',
+          },
+          {
+            period: '2017–2020',
+            title: '通过云平台交付软件',
+            body: '我们将应用和运行环境打包成云镜像，通过云市场交付软件，让用户可以更快地在云上使用应用。',
+          },
+          {
+            period: '2021 起',
+            title: '构建云原生应用商店',
+            body: '容器技术让应用的交付和管理有了新的可能。我们的工作也逐步从安装软件延伸到应用的部署、运行与维护。',
+          },
+          {
+            period: '今天',
+            title: '为 AI 和人构建统一环境',
+            body: '我们将应用与基础设施联系起来，持续探索如何让 AI 和人共同参与应用管理、资源使用与业务工作流程。',
+          },
+        ],
+        link: '了解 Websoft9 产品',
+      },
+      recognition: {
+        kicker: '行业认可',
+        title: '来自云平台的认可',
+        allLink: '查看全部荣誉',
+        openImage: '打开荣誉图片：{title}',
+      },
+      culture: {
+        kicker: '我们的文化',
+        title: '我们也在实践\n自己相信的工作方式',
+        intro: '我们希望 AI 和人能够更好地协作，这也影响着我们自己每天的工作。',
+        principles: [
+          {
+            title: '让知识可以被共享',
+            body: '我们把解决问题的经验整理成文档，让下一位遇到相同问题的人可以接着往前走。',
+          },
+          {
+            title: '让重复工作可以被自动化',
+            body: '当一项工作需要反复执行时，我们会思考，能否将它变成一个工具、一段程序或一个自动化流程。',
+          },
+          {
+            title: '探索与 AI 一起工作',
+            body: '我们希望 AI 能够融入日常工作，与团队共同解决问题，探索更好的协作方式。',
+          },
+        ],
+        link: '了解团队与职位',
+      },
+      contact: {
+        title: '一起探索更好的业务运行方式',
+        body: '无论你正在寻找合适的应用运行环境，还是希望与 Websoft9 开展合作，我们都愿意听听你的想法。',
+      },
     },
     home: {
       hero: {
@@ -346,6 +672,189 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         'Run repeatable deployment and operations tasks from the console, API, MCP or an AI assistant.',
       linkLabel: 'Explore features',
       linkUrl: '/features',
+    },
+    customers: {
+      kicker: 'Customer stories',
+      title: 'Running applications and infrastructure, together with our customers',
+      description:
+        'From start-ups to the Global 500, Websoft9 helps teams of every size deploy, connect and keep managing their applications and servers.',
+      action: { label: 'Explore customer stories', url: '#stories' },
+      secondary: { label: 'Contact Websoft9', url: '/contact-us' },
+      heroPanelLabel: 'Selected customers and organizations',
+      statsTitle: 'Trusted through service',
+      logosTitle: 'Chosen by teams across industries',
+      logosDescription:
+        'Our customers work across manufacturing, technology, education, finance, healthcare and public services.',
+      storiesTitle: 'Customer stories',
+      storiesDescription:
+        'See how teams use Websoft9 to solve deployment, migration and day-to-day operations challenges.',
+      featuredBadge: 'Featured story',
+      readStory: 'Read story',
+      directoryTitle: 'Customers and organizations',
+      directoryDescription: 'A selection of customers and organizations using Websoft9 products and services.',
+      website: 'Visit website',
+      ctaTitle: 'Share your story too',
+      ctaDescription:
+        'Tell us what applications you run and where the work gets stuck. We will take a look at how Websoft9 can help.',
+      ctaPrimary: { label: 'Request a service', url: '/demand' },
+      ctaSecondary: { label: 'Browse applications', url: '/apps' },
+    },
+    awards: {
+      kicker: 'Awards & recognition',
+      title: 'Recognition from cloud platforms and industry',
+      description:
+        'Websoft9 works with major cloud platforms and has received recognition from cloud providers and customers.',
+      action: { label: 'View all awards', url: '#awards' },
+      secondary: { label: 'Explore the partner program', url: '/partner' },
+      featuredLabel: 'Featured recognition',
+      awardsTitle: 'Awards and honors',
+      awardsDescription: 'Recognition from cloud platforms and industry programs reflects our continued work on cloud-native application delivery.',
+      awardBadge: 'Award',
+      qualificationsTitle: 'Qualifications',
+      qualificationsDescription: 'Software copyright and patent certificates.',
+      qualificationBadge: 'Qualification',
+      ctaTitle: 'Serve more customers with Websoft9',
+      ctaDescription: 'Explore the partner program, or tell us about your applications and infrastructure.',
+      ctaPrimary: { label: 'Become a partner', url: '/partner' },
+      ctaSecondary: { label: 'Contact us', url: '/contact-us' },
+    },
+    certificates: {
+      kicker: 'Certificates',
+      title: 'Software copyright and patent certificates',
+      description: 'Websoft9 continues to invest in product development and holds software copyright and patent certificates.',
+      action: { label: 'View certificates', url: '#certificates' },
+      secondary: { label: 'About Websoft9', url: '/about-us' },
+      featuredLabel: 'Company qualification',
+      listTitle: 'Certificates and qualifications',
+      listDescription: 'Select a certificate image to view the original.',
+      openImage: 'View larger image',
+      featuresLink: 'Explore product features',
+      ctaTitle: 'Need qualification or compliance information?',
+      ctaDescription: 'Contact us for more information about our products, services and company qualifications.',
+      ctaPrimary: { label: 'Contact us', url: '/contact-us' },
+      ctaSecondary: { label: 'View awards', url: '/awards' },
+    },
+    successStories: {
+      kicker: 'Success stories',
+      title: 'See how customers run applications and infrastructure with Websoft9',
+      description:
+        'From content marketing platforms to bilingual school websites, learn how teams deploy, migrate and maintain their applications.',
+      listTitle: 'All success stories',
+      listDescription: 'Real practices from different industries and scenarios.',
+      readStory: 'Read story',
+      empty: 'No customer stories yet.',
+      ctaTitle: 'Share your story too',
+      ctaDescription:
+        'Tell us what applications you run and where the work gets stuck. We will take a look at how Websoft9 can help.',
+      ctaPrimary: { label: 'Contact Websoft9', url: '/contact-us' },
+      ctaSecondary: { label: 'View customers and organizations', url: '/customers' },
+    },
+    events: {
+      kicker: 'Events and community',
+      title: 'Websoft9 events',
+      description: 'Find upcoming Websoft9 events and catch up on past ones.',
+      browseSchedule: 'View the schedule',
+      scheduleTitle: 'Upcoming events',
+      emptyTitle: 'No upcoming events listed',
+      emptyDescription: 'New event details will appear here when confirmed.',
+      archiveTitle: 'Past events',
+      readRecap: 'Read the recap (in Chinese)',
+      recap: {
+        year: '2017',
+        title: 'Alibaba Cloud Yunqi Conference, Shenzhen',
+        description: 'Websoft9 received an award from Alibaba Cloud Marketplace at the Shenzhen stop of the conference.',
+      },
+    },
+    about: {
+      seoTitle: 'Our mission and story',
+      kicker: 'About Websoft9',
+      mission: 'Helping people and AI work together to keep business running smoothly',
+      description:
+        'We bring applications and infrastructure together in one environment, connecting the apps, resources, and workflows that people and AI rely on to run a business.',
+      storyLink: 'Our story',
+      belief: {
+        kicker: 'What we believe',
+        title: 'People and AI need a\nshared environment',
+        paragraphs: [
+          'Behind every business are applications, servers, data, and workflows. When they are scattered across different systems, people spend time switching tools, sharing information, and coordinating work.',
+          'As AI becomes part of that work, we need to rethink how these systems connect.',
+          'We believe people and AI should be able to understand the work, access resources, and collaborate in one shared environment.',
+        ],
+        figureLabel: 'A conceptual view of people and AI sharing one environment to keep business running',
+        people: 'People',
+        ai: 'AI',
+        environment: 'Unified environment',
+        environmentItems: ['Applications', 'Workflows', 'Infrastructure'],
+        outcome: 'Business keeps running',
+      },
+      story: {
+        kicker: 'Our story',
+        title: 'It started with helping\npeople use software',
+        paragraphs: [
+          'Before founding Websoft9, our team spent more than a decade working with enterprise software.',
+          'Working alongside customers, we learned that choosing the right software was only the beginning. Preparing infrastructure, installing applications, maintaining them, and connecting them to other systems often took even more effort.',
+          'In 2016, we founded Websoft9 and began by making open-source software easier to install and use. Over time, a bigger question emerged:',
+        ],
+        question: 'How can we keep the software that businesses depend on running reliably?',
+      },
+      officeAlt: 'The entrance to the Websoft9 office with the company sign',
+      journey: {
+        kicker: 'Our journey',
+        title: 'From cloud images to\na unified environment',
+        items: [
+          {
+            period: '2016',
+            title: 'Making software easier to install',
+            body: 'We began by installing and configuring open-source software, helping customers prepare their environments and solve the technical problems they encountered along the way.',
+          },
+          {
+            period: '2017–2020',
+            title: 'Bringing software to the cloud',
+            body: 'We packaged applications with their runtime environments as cloud images and delivered them through cloud marketplaces, so users could start using applications sooner.',
+          },
+          {
+            period: 'Since 2021',
+            title: 'Building a cloud-native app catalog',
+            body: 'Containers opened new possibilities for delivering and managing applications. Our work grew from installation to deployment, operation, and maintenance.',
+          },
+          {
+            period: 'Today',
+            title: 'Building a shared environment for people and AI',
+            body: 'We connect applications with infrastructure and continue exploring how people and AI can work together across application management, resource use, and business workflows.',
+          },
+        ],
+        link: 'Explore Websoft9 products',
+      },
+      recognition: {
+        kicker: 'Recognition',
+        title: 'Recognized by cloud providers',
+        allLink: 'View all recognition',
+        openImage: 'Open award image: {title}',
+      },
+      culture: {
+        kicker: 'Our culture',
+        title: 'We put our beliefs\ninto practice',
+        intro: 'The way we think about collaboration between people and AI shapes how we work as a team.',
+        principles: [
+          {
+            title: 'Share what we learn',
+            body: 'We turn experience into documentation so others can build on what we have learned.',
+          },
+          {
+            title: 'Automate repetitive work',
+            body: 'When a task keeps coming back, we look for ways to turn it into a tool, a script, or an automated workflow.',
+          },
+          {
+            title: 'Explore working with AI',
+            body: 'We want AI to become part of everyday work and help us discover better ways to collaborate.',
+          },
+        ],
+        link: 'Explore our team and careers',
+      },
+      contact: {
+        title: "Let's explore better ways to run your business",
+        body: "Whether you're looking for a better environment for your applications or exploring a partnership with Websoft9, we'd love to hear from you.",
+      },
     },
     home: {
       hero: {

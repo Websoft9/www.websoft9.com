@@ -7,7 +7,7 @@ FORCE ?= 0
 
 .PHONY: help install develop build serve clean test connector connectors lint \
 	cms-install cms-env cms-dev cms-build cms-start cms-preview cms-lint \
-	cms-types cms-migrate cms-migrate-create contentful-export skills skills-install clear-opencode
+	cms-types cms-migrate cms-migrate-create contentful-export skills skills-install clear-opencode blocks
 
 CMS_ENV := set -a && . $(CURDIR)/.secrets/.env.cms && set +a
 CMS_REQUIRED := @test -f .secrets/.env.cms || (echo "Missing .secrets/.env.cms; run: make connector NAME=cms"; exit 1)
@@ -100,6 +100,10 @@ skills-install: ## Install recommended AI skill(s): make skills-install NAME=<sk
 ##@ Quality
 test: ## Run checks in tests/
 	bash tests/smoke.sh
+
+blocks: ## Generate shared component usage inventory
+	node scripts/component-usage.mjs --write
+	@echo "  docs/component-usage.md"
 
 lint: ## Run ESLint checks
 	cd source && $(YARN) eslint "src/**/*.{js,jsx}"

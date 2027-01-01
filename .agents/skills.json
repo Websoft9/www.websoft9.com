@@ -26,6 +26,14 @@
       }
     },
     {
+      "id": "websoft9-page",
+      "description": "Plan, prototype and review bilingual Websoft9 pages with Deckplane, optional shadcn MCP candidates and verified content integration after design approval.",
+      "source": {
+        "type": "local",
+        "path": ".agents/skills/websoft9-page"
+      }
+    },
+    {
       "id": "frontend-design",
       "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one.",
       "source": {
@@ -76,6 +84,7 @@
       "skills": [
         "websoft9-design",
         "websoft9-marketing",
+        "websoft9-page",
         "frontend-design",
         "design-taste-frontend",
         "web-design-guidelines",

@@ -1,9 +1,10 @@
 import { Websoft9Logo } from '@websoft9/brand'
 import { Button } from '@websoft9/ui'
 import { navigation, siteSettings, type Nav } from '@/data/site'
-import { type Locale, localLink, other, pathFor } from '@/data/routes'
+import { type Locale, localLink, pathFor } from '@/data/routes'
 import { ui } from '@/data/ui'
 import { AnnouncementBar } from './AnnouncementBar'
+import { LanguageSwitcher } from './LanguageSwitcher'
 import { SiteNav } from './SiteNav'
 
 function FooterColumn({ item }: { item: Nav }) {
@@ -59,9 +60,7 @@ export async function SiteShell({
             <Websoft9Logo width={152} height={38} tone="white" title={settings.siteName} />
           </a>
           <div className="site-header-actions">
-            <a className="site-text-link" href={alternate} hrefLang={other(lang)}>
-              {t.language}
-            </a>
+            <LanguageSwitcher lang={lang} alternate={alternate} ariaLabel={t.selectLanguage} />
             <Button asChild>
               <a href={apps}>{t.apps}</a>
             </Button>
@@ -70,10 +69,17 @@ export async function SiteShell({
             items={nav.main}
             siteName={settings.siteName}
             homeHref={home}
+            lang={lang}
             alternate={alternate}
-            hrefLang={other(lang)}
             appsHref={apps}
-            labels={{ menu: t.menu, close: t.close, language: t.language, apps: t.apps }}
+            labels={{
+              menu: t.menu,
+              close: t.close,
+              apps: t.apps,
+              selectLanguage: t.selectLanguage,
+              exploreMore: t.exploreMore,
+              learnMore: t.learnMore,
+            }}
           />
         </div>
       </header>
